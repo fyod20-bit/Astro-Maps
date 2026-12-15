@@ -8,45 +8,500 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.css">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
-  <script defer src="https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.js"></script>
-  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-  <script defer src="app.js"></script>
-</head>
-<body>
-  <header class="topbar">
-    <div><h1>ASTRO<span>WINDOW</span></h1><button id="placeButton" class="location ghost">📍 Loading location…</button></div>
-    <div class="header-actions"><span id="freshness" class="muted">—</span><button id="refreshButton" title="Refresh">↻</button><button id="redButton" title="Red-light mode">◉</button><button id="langButton">HE</button></div>
-  </header>
 
-  <main>
-    <section id="dashboard" class="view active">
-      <div class="date-strip"><button id="prevDate">‹</button><input id="nightDate" type="date"><button id="nextDate">›</button></div>
-      <div id="offlineNotice" class="notice hidden">Offline — showing the last saved forecast.</div>
-      <article class="hero card">
-        <div><p class="eyebrow">TONIGHT'S DECISION</p><h2 id="decision">Calculating…</h2><p id="decisionReason" class="muted">Combining darkness, weather, Moon and your rig.</p></div>
-        <div class="score-ring"><strong id="imagingScore">—</strong><small>/100</small></div>
-      </article>
-      <div class="score-grid">
-        <article class="card metric"><span>Weather</span><strong id="weatherScore">—</strong><small id="weatherWhy">—</small></article>
-        <article class="card metric"><span>Imaging</span><strong id="targetScore">—</strong><small id="targetWhy">—</small></article>
-        <article class="card metric"><span>Confidence</span><strong id="confidenceScore">—</strong><small id="confidenceWhy">—</small></article>
-      </div>
-      <article class="card window-card"><div><p class="eyebrow">BEST USABLE WINDOW</p><h3 id="bestWindow">—</h3></div><strong id="bestDuration">—</strong></article>
-      <article class="card window-card"><div><p class="eyebrow">ASTRONOMICAL NIGHT · SUN BELOW −18°</p><h3 id="dashboardAstroNight">—</h3></div><strong id="dashboardAstroDuration">—</strong></article>
-      <article class="card main-sky-window"><div class="section-head"><div><p class="eyebrow">AVAILABLE SKY WINDOW</p><h3 id="mainWindowTitle">—</h3></div><label class="switch"><input id="mainWindowToggle" type="checkbox"><span></span></label></div><div id="mainWindowDetails" class="data-grid"></div><p id="mainWindowTarget" class="muted"></p><button id="editMainWindow" class="ghost">Measure or edit window</button></article>
-      <article class="card"><div class="section-head"><div><p class="eyebrow">SESSION TIMELINE</p><h3 id="timelineTitle">Weather + selected target</h3></div><small class="muted">Click any legend item to show or hide it</small></div><div class="chart-wrap"><canvas id="timelineChart"></canvas></div></article>
-      <article class="card warnings"><p class="eyebrow">NIGHT NOTES</p><div id="nightNotes"></div></article>
-      <h3 class="list-title">7-night outlook</h3><div id="nightList" class="night-list"></div>
-    </section>
-
-    <section id="targets" class="view">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="sky.css">
+<script defer src="vendor/sun.js"></script>
+<script defer src="vendor/chart.umd.js"></script>
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="locale.js"></script>
+<script defer src="app.js"></script>
+</head><body>
+<header><div class="bar"><button class="brand" onclick="switchView('dashboard')"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-orbit"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.341 6.484A10 10 0 0 1 10.266 21.85" />
+  <path d="M3.659 17.516A10 10 0 0 1 13.74 2.152" />
+  <circle cx="12" cy="12" r="3" />
+  <circle cx="19" cy="5" r="2" />
+  <circle cx="5" cy="19" r="2" />
+</svg>
+ AstroWindow</button>
+<nav class="bottom-nav"><button data-view="dashboard"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-layout-dashboard"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />
+</svg>
+ <span>Overview</span></button><button data-view="targets"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-crosshair"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <line x1="22" x2="18" y1="12" y2="12" />
+  <line x1="6" x2="2" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="6" y2="2" />
+  <line x1="12" x2="12" y1="22" y2="18" />
+</svg>
+ <span>Targets</span></button><button data-view="plan"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" />
+</svg>
+ <span>Planner</span></button><button data-view="journal"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-book-open"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+</svg>
+ <span>Logbook</span></button><button data-view="places"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>
+ <span>Sites</span></button><button data-view="settings"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-telescope"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" />
+  <path d="m13.56 11.747 4.332-.924" />
+  <path d="m16 21-3.105-6.21" />
+  <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" />
+  <path d="m6.158 8.633 1.114 4.456" />
+  <path d="m8 21 3.105-6.21" />
+  <circle cx="12" cy="13" r="2" />
+</svg>
+ <span>Rig</span></button></nav>
+<div class="actions"><button id="redButton" title="Red light mode"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+</button><button id="refreshButton" title="Refresh forecast"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-refresh-cw"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
+  <path d="M21 3v5h-5" />
+  <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
+  <path d="M8 16H3v5" />
+</svg>
+</button><button id="langButton" title="Switch to Hebrew"></button></div></div></header>
+<main>
+<div class="tools"><button id="placeButton"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-map-pin"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+  <circle cx="12" cy="10" r="3" />
+</svg>
+ <span id="where"></span> <!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-down"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m6 9 6 6 6-6" />
+</svg>
+</button>
+<button id="scope" onclick="switchView('settings')"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-telescope"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" />
+  <path d="m13.56 11.747 4.332-.924" />
+  <path d="m16 21-3.105-6.21" />
+  <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" />
+  <path d="m6.158 8.633 1.114 4.456" />
+  <path d="m8 21 3.105-6.21" />
+  <circle cx="12" cy="13" r="2" />
+</svg>
+ <span id="setup"></span></button>
+<div class="datebox"><button id="prevDate" aria-label="Previous night"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-left"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m15 18-6-6 6-6" />
+</svg>
+</button><button id="openMonth" title="Open calendar" aria-haspopup="dialog"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-calendar-days"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M8 2v3" />
+  <path d="M16 2v3" />
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M3 9h18" />
+  <path d="M8 13h.01" />
+  <path d="M12 13h.01" />
+  <path d="M16 13h.01" />
+  <path d="M8 17h.01" />
+  <path d="M12 17h.01" />
+  <path d="M16 17h.01" />
+</svg>
+ <span id="dateText"></span></button><input id="nightDate" type="hidden"><button id="nextDate" aria-label="Next night"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</button></div><button id="today">Tonight</button></div>
+<section id="dashboard" class="view active">
+<div class="feature"><div class="eyeline"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-sparkles"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z" />
+  <path d="M20 2v4" />
+  <path d="M22 4h-4" />
+  <circle cx="4" cy="20" r="2" />
+</svg>
+ <span id="lead">Top pick</span></div>
+<h1 id="object"></h1><div id="identity"></div>
+<div class="facts"><div><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-clock"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <path d="M12 6v6l4 2" />
+</svg>
+ <span id="windowName"></span><strong id="best"></strong></div><div><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-mountain"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M9.895 2.553a1 1 0 0 0-1.777-.021l-.061.135-6 17A1 1 0 0 0 3 21h18a1 1 0 0 0 .942-1.336l-5-14a1 1 0 0 0-1.717-.296l-1.208 1.993a1 1 0 0 1-1.752-.067z" />
+</svg>
+ <span>Peak altitude</span><strong id="peak"></strong></div><div><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-moon"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401" />
+</svg>
+ <span>Illumination</span><strong id="illum"></strong></div></div>
+<div class="actions"><button class="primary" id="addNow"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-plus"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="M12 5v14" />
+</svg>
+ Add to plan</button><button class="glass" id="frame"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-scan"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+</svg>
+ View framing</button><button id="look" class="glass"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>Preview</button></div></div>
+<div class="panels">
+<article class="card plot"><div class="section-head"><h3><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-chart-spline"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+  <path d="M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7" />
+</svg>
+ Night timeline</h3><span class="sub" id="dark"></span></div>
+<div id="legend"></div><div class="graph"><canvas id="curve"></canvas></div>
+<div class="foot"><span id="freshness"></span><button id="forecast">Conditions <!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-chevron-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="m9 18 6-6-6-6" />
+</svg>
+</button></div></article>
+<article class="card picks"><div class="section-head"><h3 id="topLabel"><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-crosshair"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="12" cy="12" r="10" />
+  <line x1="22" x2="18" y1="12" y2="12" />
+  <line x1="6" x2="2" y1="12" y2="12" />
+  <line x1="12" x2="12" y1="6" y2="2" />
+  <line x1="12" x2="12" y1="22" y2="18" />
+</svg>
+ Top targets</h3><button onclick="switchView('targets')">View all <!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-arrow-right"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M5 12h14" />
+  <path d="m12 5 7 7-7 7" />
+</svg>
+</button></div><div id="top"></div></article></div>
+<article class="card"><div class="section-head"><h3><!-- @license lucide-static v1.92.0 - ISC -->
+<svg
+  class="lucide lucide-calendar-range"
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <rect x="3" y="3" width="18" height="18" rx="2" />
+  <path d="M16 2v3" />
+  <path d="M3 9h18" />
+  <path d="M8 2v3" />
+  <path d="M17 13h-6" />
+  <path d="M13 17H7" />
+  <path d="M7 13h.01" />
+  <path d="M17 17h.01" />
+</svg>
+ Seven-night outlook</h3><button class="monthLink" id="outlookMonth">Full calendar ↗</button></div><div id="subject" class="muted"></div><div id="nightList" class="night-list"></div><div class="key" id="weekKey"></div></article>
+<article class="card main-sky-window"><div class="section-head"><div><p class="eyebrow">AVAILABLE SKY WINDOW</p><h3 id="mainWindowTitle">—</h3></div><label class="switch"><input id="mainWindowToggle" type="checkbox"><span></span></label></div><div id="mainWindowDetails" class="data-grid"></div><p id="mainWindowTarget" class="muted"></p><button id="editMainWindow" class="ghost">Measure or edit window</button></article>
+      
+</section>
+<section id="journal" class="view"><div class="section-head"><h2>Imaging logbook</h2><button class="ghost" id="download">Export CSV</button></div>
+<form id="log" class="card form-grid"><label>Target<select id="logged"></select></label><label>Night<input required type="date" id="when"></label><label>Filter<input required id="band"></label><label>Accepted frames<input required min="1" type="number" id="frames" value="12"></label><label>Exposure (s)<input required type="number" step="any" min=".001" value="300" id="seconds"></label><label>Guiding RMS (″)<input id="rms" type="number" min="0" step=".01"></label><label>Processing<select id="stage"><option>Captured</option><option>Stacked</option><option>Processed</option></select></label><label>PixInsight / field notes<input id="memo"></label><button class="primary">Log session</button></form><div id="records"></div></section>
+<section id="targets" class="view">
       <div class="section-head"><div><p class="eyebrow">TARGET PLANNER</p><h2>What should I shoot?</h2></div><button id="planButton" class="primary">Build plan</button></div>
       <div class="filters card"><input id="targetSearch" type="search" placeholder="Search M, NGC, IC, Sh2, common name…"><select id="targetType"><option value="all">All types</option><option>Emission</option><option>Galaxy</option><option>Reflection</option><option>Dark</option><option>Planetary</option><option>SNR</option><option>Cluster</option></select><label><input id="bookmarksOnly" type="checkbox"> Bookmarks only</label></div>
-      <div id="targetList" class="target-list"></div>
+      <p class="muted">Tap a photo to browse the DSS2 survey. Select a target name to check your framing.</p><div id="targetList" class="target-list"></div>
     </section>
 
     <section id="plan" class="view">
@@ -54,7 +509,7 @@
       <article class="card astro-night"><span>Astronomical darkness (Sun below −18°)</span><strong id="astroNightHours">—</strong><small id="astroNightDuration">—</small></article>
       <div class="plan-toolbar card"><button id="autoPlanButton" class="primary">Generate auto plan</button><select id="manualTargetSelect" aria-label="Target to add"></select><button id="addPlanTarget" class="ghost">Add target</button><button id="clearPlanButton" class="ghost danger">Clear plan</button></div>
       <p class="muted">Suggestions only use astronomical darkness, then score weather, target altitude, Moon separation, light pollution, framing and your measured sky window.</p>
-      <div id="planList" class="plan-list"></div>
+      <p id="planStatus" class="muted"></p><div id="planList" class="plan-list"></div>
       <textarea id="planNotes" class="card" placeholder="Session notes, exposure plan, completed integration…"></textarea>
       <button id="savePlanButton" class="primary wide">Save plan and notes</button>
     </section>
@@ -62,7 +517,7 @@
     <section id="places" class="view">
       <p class="eyebrow">OBSERVING SITES</p><h2>Locations</h2>
       <div class="location-actions"><button id="gpsButton" class="primary">Use current GPS location</button><button id="mapPickerButton" class="ghost">Choose exact point on map</button></div>
-      <form id="placeForm" class="card form-grid"><input id="placeName" placeholder="Site name" required><input id="placeLat" type="number" step="any" placeholder="Latitude" required><input id="placeLon" type="number" step="any" placeholder="Longitude" required><input id="placeBortle" type="number" min="1" max="9" placeholder="Bortle (manual)"><input id="placeSqm" type="number" step=".01" min="10" max="23" placeholder="SQM (optional)"><button class="primary" type="submit">Add site</button></form>
+      <form id="placeForm" class="card form-grid"><input id="placeName" placeholder="Site name" required><input id="placeLat" min="-90" max="90" type="number" step="any" placeholder="Latitude" required><input id="placeLon" min="-180" max="180" type="number" step="any" placeholder="Longitude" required><input id="placeBortle" type="number" min="1" max="9" placeholder="Bortle (manual)"><input id="placeSqm" type="number" step=".01" min="10" max="23" placeholder="SQM (optional)"><button class="primary" type="submit">Add site</button></form>
       <p class="muted">Bortle is intentionally manual. Automatic estimates based on city names or latitude are not reliable.</p><div id="placeList"></div>
     </section>
 
@@ -93,10 +548,16 @@
     </section>
   </main>
 
-  <nav class="bottom-nav"><button data-view="dashboard" class="active">⌁<span>Weather</span></button><button data-view="targets">◎<span>Targets</span></button><button data-view="plan">☷<span>Plan</span></button><button data-view="places">⌖<span>Sites</span></button><button data-view="settings">⚙<span>Rig</span></button></nav>
-  <dialog id="targetDialog"><button id="closeDialog" class="dialog-close">×</button><div id="targetDetail"></div><section class="composition"><div class="section-head"><div><p class="eyebrow">COMPOSITION PREVIEW</p><h3>Survey image + your rig FOV</h3></div><select id="surveySelect"><option value="P/DSS2/color">DSS2 Color</option><option value="P/PanSTARRS/DR1/color-z-zg-g">Pan-STARRS Color</option><option value="P/2MASS/color">2MASS Infrared</option></select></div><div id="aladinContainer"><div id="aladinView"></div><div id="fovFrame"><span class="frame-label">YOUR SENSOR</span><i class="center-mark"></i></div><div class="target-marker">+</div></div><div class="composition-controls"><label>Rotation <strong id="rotationValue">0°</strong><input id="rotationSlider" type="range" min="-180" max="180" value="0"></label><button id="centerFrame" class="ghost">Center target</button><button id="saveFrame" class="primary">Save composition</button></div><p id="compositionStatus" class="muted">Drag the cyan frame over the image and rotate it to explore compositions.</p></section><div class="chart-wrap"><canvas id="targetChart"></canvas></div></dialog>
+<dialog id="conditions"><button class="dialog-close" onclick="this.parentNode.close()">×</button><h2>Observing conditions</h2><div id="conditionsBody"></div></dialog>  <dialog id="targetDialog"><button id="closeDialog" class="dialog-close">×</button><div id="targetDetail"></div><section class="composition"><div class="section-head"><div><p class="eyebrow">COMPOSITION PREVIEW</p><h3>Survey image + your rig FOV</h3></div><select id="surveySelect"><option value="P/DSS2/color">DSS2 Color</option><option value="P/PanSTARRS/DR1/color-z-zg-g">Pan-STARRS Color</option><option value="P/2MASS/color">2MASS Infrared</option></select></div><div id="aladinContainer"><div id="aladinView"></div><div id="fovFrame"><span class="frame-label">YOUR SENSOR</span><i class="center-mark"></i></div><div class="target-marker">+</div></div><div class="composition-controls"><label>Rotation <strong id="rotationValue">0°</strong><input id="rotationSlider" type="range" min="-180" max="180" value="0"></label><button id="centerFrame" class="ghost">Center target</button><button id="saveFrame" class="primary">Save composition</button></div><p id="compositionStatus" class="muted">Drag the cyan frame over the image and rotate it to explore compositions.</p></section><div class="chart-wrap"><canvas id="targetChart"></canvas></div></dialog>
   <dialog id="sensorDialog" class="sensor-dialog"><button id="cancelSensor" class="dialog-close">×</button><p class="eyebrow">SKY WINDOW CALIBRATION</p><h2 id="sensorStepTitle">Measure boundary</h2><p id="sensorInstructions" class="muted"></p><div class="sensor-readout"><strong id="sensorValue">—°</strong><span id="sensorSecondary">Waiting for phone sensors…</span></div><div class="sensor-progress" id="sensorProgress"></div><button id="captureSensor" class="primary wide">Capture this boundary</button><p class="sensor-help">Keep the phone in portrait orientation with the screen facing you and the back pointing toward the sky boundary. Compass readings can be affected by metal, the mount and the tripod—step away from them while measuring.</p></dialog>
   <dialog id="mapDialog" class="map-dialog"><button id="closeMap" class="dialog-close">×</button><p class="eyebrow">OBSERVING LOCATION</p><h2>Choose an exact point</h2><div class="map-search"><input id="mapSearchInput" type="search" placeholder="Search city or place…"><button id="mapSearchButton" class="ghost">Search</button></div><p class="muted">Tap the map or drag the marker to the exact setup position.</p><div id="locationMap"></div><div class="map-coordinates"><strong id="mapCoordinates">—</strong><button id="mapUseGPS" class="ghost">Center on my GPS</button></div><div class="form-grid"><label>Location name<input id="mapPlaceName" placeholder="e.g. Beer Milka field"></label><label>Modeled Bortle (optional)<input id="mapBortle" type="number" min="1" max="9" step=".1"></label><label>Modeled/measured SQM (optional)<input id="mapSqm" type="number" min="10" max="23" step=".01"></label></div><a id="mapLightPollutionLink" class="ghost lp-link" target="_blank" rel="noopener">Check this point on LightPollutionMap.app ↗</a><p class="sensor-help">Copy the site’s SQM and decimal Bortle here. The website uses a proprietary model, so AstroWindow stores the result instead of claiming to reproduce it.</p><button id="saveMapLocation" class="primary wide">Save as active observing site</button></dialog>
-  <div id="toast" role="status"></div>
+  <dialog id="monthDialog" aria-labelledby="monthHeading">
+<div class="monthBar"><div><p class="eyebrow" id="calendarSite"></p><h2 id="monthHeading" aria-live="polite"></h2></div>
+<div class="monthTools"><button id="monthBack" aria-label="Previous month">‹</button><button id="currentMonth">Tonight</button><button id="monthAhead" aria-label="Next month">›</button><button id="closeMonth" aria-label="Close calendar">×</button></div></div>
+<div id="coverage"></div><div id="calendarGrid"></div>
+<div class="monthBottom"><div id="dateSummary" aria-live="polite"></div><button class="primary" id="useNight">Plan this night</button></div><div class="key" id="monthKey"></div>
+</dialog>
+<dialog id="gallery" aria-labelledby="photoName"><button class="dialog-close" aria-label="Close preview" onclick="$('gallery').close()">×</button><p class="eyebrow" id="photoCount"></p><h2 id="photoName"></h2><img id="photo" width="640" height="640"><div class="photoNav"><button id="beforePhoto" class="ghost" aria-label="Previous image">‹</button><button id="photoTarget" class="primary">View target</button><button id="afterPhoto" class="ghost" aria-label="Next image">›</button></div><p id="photoInfo"></p><small>Digitized Sky Survey 2 · STScI / DSS2 · <a href="https://doi.org/10.26093/cds/aladin/ht9n-7r" target="_blank" rel="noopener">CDS Aladin</a>. Faint narrowband structures may be hard to see in optical images.</small></dialog>
+<div id="toast" role="status"></div>
 </body>
 </html>
