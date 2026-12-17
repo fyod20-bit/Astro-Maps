@@ -1,4 +1,4 @@
-const CACHE="astro-single-v350-"+self.registration.scope;
+const CACHE="astro-single-v360-"+self.registration.scope;
 const page=new URL("index.html",self.registration.scope).href;
 self.addEventListener("install",e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);

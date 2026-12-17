@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <title>AstroWindow Planner</title>
-<meta name="application-version" content="3.5.0">
+<meta name="application-version" content="3.6.0">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA3MTExZiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMjU2IDc1djM2Mk03NSAyNTZoMzYyIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii40NSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjciIGZpbGw9IiNmOGZhZmMiLz4KICA8cGF0aCBkPSJNMzUwIDEyNmwxMiAyNyAyNyAxMi0yNyAxMi0xMiAyNy0xMi0yNy0yNy0xMiAyNy0xMnoiIGZpbGw9IiNmYWNjMTUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   
@@ -2946,12 +2946,27 @@ html[dir="rtl"] .brand {
 .panFields{align-items:end}.panFields label{min-width:0;flex:1;font-size:12px}.panFields input{width:100%;margin-top:4px;direction:ltr}
 #panPrivacy{display:block;margin:8px 0;color:var(--muted)}
 @media(max-width:600px){#sweep{padding:10px}#sweep h2{font-size:18px}#sweep button{font-size:12px;padding:8px}#panMsg{font-size:12px}#panBar{margin:7px 0}.panFields{flex-wrap:wrap}.panFields label{min-width:105px}.traceRow{flex-wrap:wrap}}
+#panCanvas{touch-action:manipulation;background:linear-gradient(white,white) center/26px 2px no-repeat,linear-gradient(white,white) center/2px 26px no-repeat;filter:drop-shadow(0 1px 2px black)}
+#panCanvas:after{content:"";position:absolute;inset:0;margin:auto;width:38px;height:38px;border:1.5px solid white;border-radius:50%}
+#panStage{width:min(100%,calc(39dvh * var(--view,1.33)))}
+#panReview{gap:8px;padding:6px}
+#panMap{width:42%;cursor:pointer}
+#panList{min-width:0}
+.angles{position:relative;max-height:175px;overflow:auto;overscroll-behavior:contain;font-size:12px;font-variant-numeric:tabular-nums;color:#e4eafb}
+.angles>div,#sweep .angles>button{display:grid;grid-template-columns:20% 40% 40%;text-align:center;align-items:center;width:100%;font-size:12px;padding:6px 0;border:0;background:transparent;min-height:32px;color:inherit}
+.angles .angleHead{position:sticky;top:0;background:#111c32;color:#b4bfd9;font-size:11px}
+#sweep .angles>button[aria-pressed=true]{background:#403223;color:#ffd17c;border-radius:7px}
+#panReplace{width:100%;margin-bottom:8px!important;color:#ffd17c}
+.savedAngles{margin-top:8px;min-width:150px}.savedAngles summary{cursor:pointer;color:#b9abff}
+#panRead{font-size:11px;padding:4px;direction:ltr}
+@media(max-width:370px){#panMap{width:38%}#sweep .angles>button,.angles .angleHead{font-size:10px}}
+#panList .angles{height:clamp(135px,39vw,175px)} #sweep{height:97dvh} #panMap{max-width:220px}
 </style></head><body>
-<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 3.5.0 · Loading sky data…</div>
+<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 3.6.0 · Loading sky data…</div>
 <script>
 function bootError(err){
  const box=document.getElementById("bootStatus");
- if(!box.hidden)box.textContent="AstroWindow 3.5.0 · "+String(err?.message||err).slice(0,170);
+ if(!box.hidden)box.textContent="AstroWindow 3.6.0 · "+String(err?.message||err).slice(0,170);
 }
 window.addEventListener("error",e=>bootError(e.error||e.message));
 window.addEventListener("unhandledrejection",e=>bootError(e.reason));
@@ -3492,14 +3507,14 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
 <div id="panMsg" role="status"></div>
 <div id="panStage" dir="ltr">
 <video id="panVideo" playsinline autoplay muted></video>
-<canvas id="panCanvas"></canvas>
+<div id="panCanvas" aria-hidden="true"></div>
 <div id="panRead"></div></div>
 <div id="panBar"><button id="panUndo" class="ghost"></button><button id="panAdd" class="primary"></button><button id="panJoin" class="ghost"></button></div>
-<div id="panReview"><canvas width="320" height="320" id="panMap" dir="ltr"></canvas><div><b id="panCount"></b><p id="panDetail"></p><button id="panSave" class="primary"></button></div></div>
+<div id="panReview"><canvas width="320" height="320" id="panMap" dir="ltr"></canvas><div id="panList"></div></div><button class="ghost" id="panReplace"></button><div><b id="panCount"></b><p id="panDetail"></p><button id="panSave" class="primary"></button></div>
 <div id="panMore"><button id="panEdit" class="ghost"></button><button id="panClear" class="ghost"></button><button id="panRetry" class="ghost"></button><button id="panPhoto" class="ghost"></button></div>
 <details id="panSettings"><summary id="panTitle"></summary>
 <p id="panNote"></p>
-<div class="panFields"><label><span id="panFLabel"></span><input id="panFov" type="number" min="10" max="140" step="any" value="70"></label>
+<div class="panFields">
 <label><span id="panALabel"></span><input id="panAz" type="number" min="0" max="360" step="any" placeholder="0–360"></label><button id="panAlign" class="ghost"></button></div></details>
 <small id="panPrivacy"></small>
 </dialog>
@@ -4850,14 +4865,6 @@ function panXY([az,alt]){
 function bearingOf(v){
  return [normalizeAz(deg(Math.atan2(v[0],v[1]))),deg(Math.atan2(v[2],Math.hypot(v[0],v[1])))]
 }
-function viewAxes(p){
- const r=skyRay(p.az+90,0),u=skyRay(p.az,p.alt+90),c=Math.cos(rad(p.roll)),s=Math.sin(rad(p.roll));
- return {r:mix3(r,u,c,s),u:mix3(r,u,-s,c),f:skyRay(p.az,p.alt)}
-}
-function panTap(p,x,y){
- const {r,u,f}=viewAxes(p),k=2*Math.tan(rad(p.fov/2));
- return bearingOf(mix3(f,mix3(r,u,(x-.5)*k,(.5-y)*k/p.ratio),1,1))
-}
 function panPath(points,closed){
  const rays=points.map(p=>skyRay(...p)),line=[];
  let gap=false;
@@ -4884,31 +4891,42 @@ function panoContains(mask,az,alt){
 }
 function panoSummary(w){
  const path=panPath(w.mask.points,true).line.map(([x,y])=>[100*x,100*y].join(',')).join(' ');
- return `<div class="skyTraceSummary"><svg viewBox="0 0 100 100" dir="ltr"><circle cx="50" cy="50" r="41" fill="none" stroke="#526281"/><polygon points="${path}" fill="#50d4bd42" stroke="#6ee6ca" stroke-width="1.5"/><text x="50" y="8" fill="white" text-anchor="middle" font-size="8">${say("N","צ")}</text></svg><div><b>${say('Panorama','מתאר פנורמי')} · ${w.enabled?say('On','פעיל'):say('Off','כבוי')}</b>${w.mask.points.length} ${say('sky points · north up','נקודות בשמיים · צפון למעלה')}</div></div>`
+ return `<div class="skyTraceSummary"><svg viewBox="0 0 100 100" dir="ltr"><circle cx="50" cy="50" r="41" fill="none" stroke="#526281"/><polygon points="${path}" fill="#50d4bd42" stroke="#6ee6ca" stroke-width="1.5"/><text x="50" y="8" fill="white" text-anchor="middle" font-size="8">${say("N","צ")}</text></svg><div><b>${say('Panorama','מתאר פנורמי')} · ${w.enabled?say('On','פעיל'):say('Off','כבוי')}</b>${w.mask.points.length} ${say('sky points · north up','נקודות בשמיים · צפון למעלה')}<details class="savedAngles"><summary>${say('Point coordinates','קואורדינטות הנקודות')}</summary>${pointRows(w.mask.points)}</details></div></div>`
 }
-// Clip edges crossing the plane behind the camera before perspective division.
-function liveSegment(a,b){
- if(a[2]<=.001&&b[2]<=.001)return null;
- if(a[2]<.001||b[2]<.001){
- const t=(.001-a[2])/(b[2]-a[2]),v=mix3(a,b,1-t,t);
- if(a[2]<.001)a=v;else b=v
- }
- return [a,b]
+
+function pointRows(points,active=-1,edit=false){
+ const tag=edit?'button':'div';
+ return '<div class="angles" dir="ltr"><div class="angleHead"><span>#</span><span>'+say('Azimuth','אזימוט')+'</span><span>'+say('Altitude','גובה')+'</span></div>'+points.map(([a,h],i)=>
+ '<'+tag+(edit?' data-vertex="'+i+'" aria-pressed="'+(i===active)+'"':'')+'><span>'+(i+1)+'</span><span>'+((Math.round(a*10)%3600)/10).toFixed(1)+'°</span><span>'+h.toFixed(1)+'°</span></'+tag+'>').join('')+'</div>'
 }
 function startPan(){
  const dlg=$('sweep'),v=$('panVideo'),ink=$('panCanvas'),stage=$('panStage'),map=$('panMap'),site=place();
  if(dlg.open)return;
  const labels={
- panHeading:['Live sky outline','סימון חי של השמיים'],panUndo:['Undo','ביטול פעולה'],panAdd:['＋ Centre point','＋ נקודת מרכז'],panJoin:['Close outline','סגירת מתאר'],panSave:['Save and use','שמירה והפעלה'],panEdit:['Edit saved panorama','עריכת המתאר השמור'],panClear:['Clear points','ניקוי נקודות'],panRetry:['Restart camera','הפעלה מחדש'],panPhoto:['Single photo','תמונה יחידה'],panTitle:['Compass & camera alignment','כיול המצפן והמצלמה'],panFLabel:['Long-edge field °','שדה בצלע הארוכה °'],panALabel:['Known azimuth °','אזימוט ידוע °'],panAlign:['Align centre','כיול המרכז'],panNote:['Aim the centre at a known bearing, hold still and align before tracing. North 0°, east 90°, south 180°, west 270°. The camera field is estimated. For better accuracy align each corner with the centre crosshair and add a centre point.','לפני הסימון כוונו את המרכז לכיוון ידוע, החזיקו יציב ולחצו על כיול המרכז. צפון 0°, מזרח 90°, דרום 180°, מערב 270°. שדה המצלמה משוער. לדיוק גבוה יותר כוונו את הכוונת לכל פינה והוסיפו נקודת מרכז.'],panPrivacy:['Rotate in place at the telescope. Leave clearance around roofs and trees. Only angles are saved. No video is recorded or uploaded.','הסתובבו במקום ליד הטלסקופ והשאירו מרווח סביב גגות ועצים. רק הזוויות נשמרות. הסרטון אינו מוקלט ואינו מועלה.']};
+ panHeading:['Live sky outline','סימון חי של השמיים'],panUndo:['Undo','ביטול פעולה'],panAdd:['＋ Centre point','＋ נקודת מרכז'],panJoin:['Close outline','סגירת מתאר'],panSave:['Save and use','שמירה והפעלה'],panEdit:['Edit saved panorama','עריכת המתאר השמור'],panClear:['Clear points','ניקוי נקודות'],panRetry:['Restart camera','הפעלה מחדש'],panPhoto:['Single photo','תמונה יחידה'],panTitle:['Compass alignment','כיול המצפן'],panReplace:['Re-aim selected point','מדידה מחדש לנקודה שנבחרה'],panALabel:['Known azimuth °','אזימוט ידוע °'],panAlign:['Align centre','כיול המרכז'],panNote:['Before tracing, aim at a known bearing and align. North 0°, east 90°, south 180°, west 270°.','לפני הסימון כוונו לכיוון ידוע ולחצו על כיול המרכז. צפון 0°, מזרח 90°, דרום 180°, מערב 270°.'],panPrivacy:['Rotate in place at the telescope. Leave clearance around roofs and trees. Only angles are saved. No video is recorded or uploaded.','הסתובבו במקום ליד הטלסקופ והשאירו מרווח סביב גגות ועצים. רק הזוויות נשמרות. הסרטון אינו מוקלט ואינו מועלה.']};
  for(const [k,pair] of Object.entries(labels))$(k).textContent=say(...pair);
  $('panSite').textContent=localizedDefault(site.name);$('panExit').setAttribute('aria-label',say('Close','סגירה'));
- let points=[],closed=false,past=[],raw=null,source='',offset=0,aligned=false,stream=null,job=0,raf=0,paused=false,started=0,alive=true,drag=null,valid=false,line=[],gap=false,notice='',until=0;
+ let points=[],closed=false,past=[],raw=null,source='',offset=0,aligned=false,stream=null,job=0,raf=0,paused=false,started=0,alive=true,selected=-1,samples=[],valid=false,line=[],gap=false,notice='',until=0;
  const hasSaved=site.window?.mask?.kind==='panorama';
  $('panEdit').hidden=!hasSaved;$('panSettings').open=false;$('panAz').value='';
- $('panFov').value=site.window?.mask?.lens||70;
  function msg(t,w=false){if($('panMsg').textContent!==t)$('panMsg').textContent=t;$('panMsg').classList.toggle('warn',w)}
  function hint(en,he){notice=say(en,he);until=Date.now()+2300;draw()}
- function remember(){past.push({points:points.map(p=>p.slice()),closed});if(past.length>150)past.shift()}
+ function remember(){past.push({selected,points:points.map(p=>p.slice()),closed});if(past.length>150)past.shift()}
+ function selectPoint(i){
+ selected=i;
+ $('panList').innerHTML=pointRows(points,i,true);
+ const row=$('panList').querySelector?.('[aria-pressed=true]');
+ if(row)row.parentNode.scrollTop=row.offsetTop-row.parentNode.clientHeight/2;
+ $('panReplace').hidden=i<0;
+ $('panReplace').textContent=say('Replace #','החלפת נקודה ')+(i+1)+say(' with centre',' לפי המרכז');
+ drawMap();draw()
+ }
+ $('panList').onclick=e=>{const b=e.target.closest('[data-vertex]');if(b)selectPoint(+b.dataset.vertex)};
+ map.onclick=e=>{
+ const b=map.getBoundingClientRect();let best=24,idx=-1;
+ points.forEach((pt,i)=>{const [x,y]=panXY(pt),d=Math.hypot(e.clientX-b.left-x*b.width,e.clientY-b.top-y*b.height);if(d<best){idx=i;best=d}});
+ if(idx>=0)selectPoint(idx)
+ };
  function update(){
  ({line,gap}=panPath(points,closed));valid=closed&&!gap&&validTrace(line);
  $('panUndo').disabled=!past.length;$('panClear').disabled=!points.length;
@@ -4916,7 +4934,7 @@ function startPan(){
  $('panSave').disabled=!valid;
  $('panCount').textContent=points.length+' '+say('points · north up','נקודות · צפון למעלה');
  $('panDetail').textContent=gap?say('Gap over 110°. Add intermediate points.','פער מעל 110°. הוסיפו נקודות ביניים.'):closed&&!valid?say('Edges cross or the area is too small. Reopen or undo.','הקווים מצטלבים או שהשטח קטן מדי. פתחו מחדש או בטלו פעולה.'):valid?say('The green area is your usable sky.','השטח הירוק הוא השמיים הזמינים.'):say('Tap along the entire boundary, including the top. Close with 3 or more points.','סמנו את כל הגבולות כולל החלק העליון. לסגירה נדרשות לפחות 3 נקודות.');
- until=0;draw()
+ until=0;selectPoint(selected)
  }
  function sensor(e){
  if(paused)return;
@@ -4926,16 +4944,21 @@ function startPan(){
  if(source&&source!==type&&(source==='abs'||aligned||points.length&&raw))return;
  const p=rearPose({alpha:e.alpha,beta:e.beta,gamma:e.gamma,absolute:true},screen.orientation?.angle??window.orientation??0);
  if(!p)return;
- source=type;raw={...p,time:Date.now()};
+ const time=Date.now();
+ if(source!==type)samples=[];
+ source=type;
+ const ray=skyRay(p.az,p.alt);
+ samples=samples.filter(q=>time-q.time<220&&dot3(ray,q.ray)>Math.cos(rad(2)));
+ samples.push({time,ray});
+ const [az,alt]=bearingOf(samples.reduce((v,q)=>mix3(v,q.ray,1,1),[0,0,0]));
+ raw={az,alt,time};
  if(!raf)raf=requestAnimationFrame(()=>{raf=0;draw()})
  }
  function pose(){
  if(!raw||Date.now()-raw.time>3000||(!aligned&&source!=='abs')||!v.videoWidth||!stream||v.readyState<2)return null;
- const ratio=v.videoWidth/v.videoHeight,lens=+$('panFov').value;
- if(lens<10||lens>140)return null;
- return {...raw,az:normalizeAz(raw.az+offset),ratio,fov:deg(2*Math.atan(Math.tan(rad(lens/2))*Math.min(1,ratio)))}
+ return {...raw,az:normalizeAz(raw.az+offset)}
  }
- function drawMap(p){
+ function drawMap(){
  const c=map.getContext('2d');c.clearRect(0,0,320,320);c.strokeStyle='#455575';c.lineWidth=2;
  for(const r of [131,87,44]){c.beginPath();c.arc(160,160,r,0,Math.PI*2);c.stroke()}
  c.fillStyle='#d0d8ee';c.font='bold 23px sans-serif';c.textAlign='center';
@@ -4943,41 +4966,31 @@ function startPan(){
  c.beginPath();line.forEach(([x,y],i)=>i?c.lineTo(x*320,y*320):c.moveTo(x*320,y*320));
  if(closed){c.closePath();c.fillStyle=valid?'#5eeaca55':'#ffa08444';c.fill()}
  c.strokeStyle=gap||closed&&!valid?'#ff9b81':'#76f7d9';c.lineWidth=4;c.stroke();
- points.forEach((pt,i)=>{let [x,y]=panXY(pt);c.beginPath();c.arc(x*320,y*320,i===0?7:4,0,Math.PI*2);c.fillStyle=i?'white':'#ffc766';c.fill()});
- if(p){const [x,y]=panXY([p.az,p.alt]);c.beginPath();c.arc(x*320,y*320,10,0,Math.PI*2);c.strokeStyle='#b592ff';c.stroke()}
+ const marker=(pt,i)=>{
+ const [x,y]=panXY(pt),on=i===selected;c.beginPath();c.arc(x*320,y*320,on?17:7,0,Math.PI*2);
+ c.fillStyle=on?'#ffc766':'#a5ffeb';c.fill();c.strokeStyle='#102239';c.lineWidth=2;c.stroke();
+ if(on){c.fillStyle='#071324';c.font='bold 21px sans-serif';c.fillText(i+1,x*320,y*320+7)}
+ };
+ points.forEach((pt,i)=>{if(i!==selected)marker(pt,i)});
+ if(points[selected])marker(points[selected],selected)
  }
  function draw(){
  if(!alive)return;
- const p=pose(),w=ink.clientWidth,h=ink.clientHeight;
- drawMap(p);$('panAdd').disabled=!p||closed;
+ const p=pose();
+ $('panAdd').disabled=!p||closed;$('panReplace').disabled=!p;
  const now=Date.now();
  if(now<until)msg(notice,true);
  else if(paused)msg(say('Camera paused. Restart it to continue.','המצלמה מושהית. הפעילו מחדש כדי להמשיך.'),true);
  else if(!stream)msg(say('Allow access to the rear camera and motion sensors.','אפשרו גישה למצלמה האחורית ולחיישני התנועה.'));
  else if(!p){
- if(+ $('panFov').value<10||+$('panFov').value>140)msg(say('Set the long-edge field between 10° and 140°.','הגדירו שדה בין 10° ל־140°.'),true);
- else if(source==='rel'&&!aligned){msg(say('Relative tracking only. Align to a known azimuth below before adding points.','מעקב יחסי בלבד. כיילו למטה לפי אזימוט ידוע לפני הוספת נקודות.'),true)}
+ if(source==='rel'&&!aligned){msg(say('Relative tracking only. Align to a known azimuth below before adding points.','מעקב יחסי בלבד. כיילו למטה לפי אזימוט ידוע לפני הוספת נקודות.'),true)}
  else msg(now-started<3000?say('Waiting for orientation…','ממתינים לחיישני הכיוון…'):say('No fresh orientation. Move slightly or allow motion sensors and restart.','אין קריאת כיוון עדכנית. הזיזו מעט או אפשרו חיישני תנועה והפעילו מחדש.'),true)
- }else msg(closed?say('Pan to check the outline. Drag visible points to adjust.','הזיזו את הטלפון לבדיקת המתאר. גררו נקודות לתיקון.'):say('Tap on the live image, then pan. Points stay in the sky. Gold marks the start.','הקישו על התמונה החיה והזיזו את הטלפון. הנקודות נשארות בשמיים. ההתחלה מסומנת בזהב.'));
- $('panRead').textContent=p?round(p.az,1)+'°  /  '+round(p.alt,1)+'°  ·  '+(aligned?say('Aligned','מכויל'):say('Compass','מצפן')):'—';
- if(!w||!h)return;
- const scale=Math.min(2,devicePixelRatio||1);
- if(ink.width!==Math.round(w*scale)||ink.height!==Math.round(h*scale)){ink.width=Math.round(w*scale);ink.height=Math.round(h*scale)}
- const c=ink.getContext('2d');c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);
- c.shadowColor='#000';c.shadowBlur=3;c.strokeStyle='white';c.lineWidth=1.5;
- c.beginPath();c.moveTo(w/2-10,h/2);c.lineTo(w/2+10,h/2);c.moveTo(w/2,h/2-10);c.lineTo(w/2,h/2+10);c.stroke();
- if(!p)return;
- const axes=viewAxes(p),f=w/(2*Math.tan(rad(p.fov/2)));
- const xyz=points.map(pt=>{const q=skyRay(...pt);return [dot3(q,axes.r),dot3(q,axes.u),dot3(q,axes.f)]});
- const xy=([a,b,z])=>[w/2+f*a/z,h/2-f*b/z];
- c.lineWidth=2.5;c.strokeStyle=gap||closed&&!valid?'#ff846d':'#60ffcf';
- c.beginPath();for(let i=1;i<xyz.length+(closed?1:0);i++){
- const seg=liveSegment(xyz[i-1],xyz[i%xyz.length]);if(seg){c.moveTo(...xy(seg[0]));c.lineTo(...xy(seg[1]))}
- }c.stroke();
- xyz.forEach((q,i)=>{if(q[2]<=.001)return;const [x,y]=xy(q);c.beginPath();c.arc(x,y,i?5:7,0,Math.PI*2);c.fillStyle=i?'white':'#ffbf52';c.fill();c.strokeStyle='#071923';c.lineWidth=1.6;c.stroke()})
+ }else msg(closed?say('Select a map point or row to check its coordinates.','בחרו נקודה במפה או שורה לבדיקת הזוויות.'):say('Aim the crosshair, hold steady and tap Centre point. Pan to the next edge.','כוונו את הכוונת, החזיקו יציב ולחצו על נקודת מרכז. עברו לקצה הבא.'));
+ const read=p?say('Az ','אזימוט ')+Math.round(p.az)%360+'° · '+say('Alt ','גובה ')+Math.round(p.alt)+'°':'—';
+ if($('panRead').textContent!==read)$('panRead').textContent=read
  }
  function stop(){
- ++job;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;raw=null;aligned=false;offset=0;source='';drag=null;
+ ++job;stream?.getTracks().forEach(t=>t.stop());stream=null;v.srcObject=null;raw=null;aligned=false;offset=0;source='';samples=[];
  window.removeEventListener('deviceorientationabsolute',sensor);window.removeEventListener('deviceorientation',sensor)
  }
  function resize(){if(v.videoWidth&&v.videoHeight)stage.style.setProperty('--view',v.videoWidth/v.videoHeight);draw()}
@@ -5005,36 +5018,19 @@ function startPan(){
  if(closed)return;
  if(pt[1]<-15){hint('Point at the sky, above −15°.','כוונו אל השמיים מעל ‎−15°.');return}
  if(points.length&&dot3(skyRay(...points.at(-1)),skyRay(...pt))>Math.cos(rad(.15)))return;
- remember();points.push(pt);update()
+ remember();points.push(pt);selected=points.length-1;update()
  }
- function screenPoint(e){const b=ink.getBoundingClientRect();return [clamp((e.clientX-b.left)/b.width,0,1),clamp((e.clientY-b.top)/b.height,0,1)]}
- function dist(a,b){return Math.hypot((a[0]-b[0])*ink.clientWidth,(a[1]-b[1])*ink.clientHeight)}
- ink.onpointerdown=e=>{
- const p=pose();if(!p||drag||!e.isPrimary||e.button!==0)return;
- const tap=screenPoint(e);let found=-1,best=15;
- points.forEach((pt,i)=>{const q=projectSky(p,...pt);if(!q)return;const d=dist(q,tap);if(d<best){best=d;found=i}});
- ink.setPointerCapture(e.pointerId);drag={id:e.pointerId,tap,found,pt:panTap(p,...tap),moved:false}
- };
- ink.onpointermove=e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const p=pose(),q=screenPoint(e);if(!p||!drag.moved&&dist(q,drag.tap)<5)return;
- if(drag.found>=0){
- if(!drag.moved)remember();const pt=panTap(p,...q);if(pt[1]>=-15)points[drag.found]=pt;update()
- }
- drag.moved=true
- };
- ink.onpointerup=e=>{
- if(!drag||e.pointerId!==drag.id)return;
- const d=drag;drag=null;if(d.moved)return;
- if(!closed&&d.found===0&&points.length>=3)join();
- else if(d.found<0)add(d.pt)
- };
- ink.onpointercancel=()=>drag=null;
  $('panAdd').onclick=()=>{const p=pose();if(p)add([p.az,p.alt])};
+ ink.onclick=$('panAdd').onclick;
+ $('panReplace').onclick=()=>{
+ const p=pose();if(!p||!points[selected])return;
+ if(p.alt< -15){hint('Aim above −15°.','כוונו מעל ‎−15°.');return}
+ remember();points[selected]=[p.az,p.alt];update()
+ };
  $('panJoin').onclick=join;
- $('panUndo').onclick=()=>{if(past.length){({points,closed}=past.pop());update()}};
- $('panClear').onclick=()=>{remember();points=[];closed=false;update()};
- $('panEdit').onclick=()=>{if(hasSaved){remember();points=site.window.mask.points.map(pt=>pt.slice());closed=true;update()}};
+ $('panUndo').onclick=()=>{if(past.length){({points,closed,selected}=past.pop());update()}};
+ $('panClear').onclick=()=>{remember();points=[];selected=-1;closed=false;update()};
+ $('panEdit').onclick=()=>{if(hasSaved){remember();points=site.window.mask.points.map(pt=>pt.slice());selected=0;closed=true;update()}};
  $('panRetry').onclick=start;
  $('panExit').onclick=()=>dlg.close();
  $('panPhoto').onclick=()=>{dlg.close();openTrace()};
@@ -5046,19 +5042,19 @@ function startPan(){
  };
  $('panSave').onclick=()=>{
  if(!closed||!valid||site!==place())return;
- const prev=site.window;site.window={...skyWindow(),enabled:true,mask:{kind:'panorama',points:points.map(p=>p.slice()),lens:+$('panFov').value||70}};
+ const prev=site.window;site.window={...skyWindow(),enabled:true,mask:{kind:'panorama',points:points.map(p=>p.slice())}};
  try{localStorage.setItem(STORE,JSON.stringify(state))}catch{site.window=prev;hint('Could not save to this device.','השמירה במכשיר נכשלה.');return}
  stop();dlg.close();fillRig();renderAll();toast(say('Panorama saved and active','המתאר הפנורמי נשמר והופעל'))
  };
  const observer=new ResizeObserver(draw);observer.observe(stage);
  const timer=setInterval(()=>{if(!raw||Date.now()-raw.time>500)draw()},800);
- $('panFov').oninput=draw;v.onresize=resize;dlg.onclose=clean;
+ v.onresize=resize;dlg.onclose=clean;
  document.addEventListener('visibilitychange',onHide);window.addEventListener('pagehide',clean);
  dlg.showModal();dlg.scrollTop=0;update();start()
 }
 
 function traceButtons(){
- document.querySelectorAll('.traceButton').forEach(b=>{b.innerHTML=camIcon+say('Live pan & draw','סימון חי בתנועה');b.onclick=startPan});
+ document.querySelectorAll('.traceButton').forEach(b=>{b.innerHTML=camIcon+say('Aim & map sky','מיפוי שמיים בכוונת');b.onclick=startPan});
  $('rectLabel').textContent=say('Rectangle · manual or guided','חלון מלבני · מדידה ידנית או מודרכת');
  const w=skyWindow();
  $('rigOutline').innerHTML=w.mask?maskSummary(w):'';
