@@ -1,16 +1,37 @@
-const CACHE="astro-single-v420-"+self.registration.scope;
-const page=new URL("index.html",self.registration.scope).href;
-self.addEventListener("install",e=>e.waitUntil((async()=>{
+// One cached shell per release, scoped to the app. Only opened survey
+// photos are fetched and cached. All cards include local thumbnails.
+const root=self.registration.scope;
+const CACHE='astro-single-v500-'+root, images='astro-dss2-'+root;
+const page=new URL('index.html',root).href;
+self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- await c.add(new Request(page,{cache:"reload"}));await self.skipWaiting();
+ const res=await fetch(page+'?v=500',{cache:'no-cache'});
+ if(!res.ok||!(await res.clone().text()).includes('application-version" content="5.0.0"'))throw Error('Waiting for the new page');
+ await c.put(page,res);await self.skipWaiting();
 })()));
-self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));
-self.addEventListener("fetch",e=>{
- const req=e.request,u=new URL(req.url);
- if(req.mode!=="navigate"||![self.registration.scope,page].includes(u.origin+u.pathname))return;
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ await self.clients.claim();
+ for(const k of await caches.keys())if(k.startsWith('astro-single-v')&&k.endsWith('-'+root)&&k!==CACHE)await caches.delete(k)
+})()));
+self.addEventListener('fetch',e=>{
+ const req=e.request,url=req.url;
+ if(req.method!=='GET'||!url.startsWith(root))return;
+ const relative=url.slice(root.length);
+ if(/^dss2\/[0-9a-f]{16}\.jpg$/.test(relative)){
+   e.respondWith((async()=>{
+     const c=await caches.open(images),hit=await c.match(req);
+     if(hit)return hit;
+     const res=await fetch(req);
+     if(res.ok&&res.headers.get('content-type')?.startsWith('image/jpeg'))await c.put(req,res.clone()).catch(()=>{});
+     return res
+   })());
+   return
+ }
+ if(req.mode!=='navigate'||!['','index.html'].includes(relative.split('?')[0]))return;
  e.respondWith((async()=>{
- const c=await caches.open(CACHE);
- try{const res=await fetch(req,{cache:"no-cache"});if(res.ok){await c.put(page,res.clone()).catch(()=>{});return res}return await c.match(page)||res}
- catch{ return await c.match(page)||Response.error() }
- })())
+   const c=await caches.open(CACHE),hit=await c.match(page);
+   if(hit&&req.cache!=='reload'&&!relative.includes('?'))return hit;
+   try{ const res=await fetch(req); return res.ok?res:hit||res }
+   catch {return hit||Response.error()}
+ })());
 });
