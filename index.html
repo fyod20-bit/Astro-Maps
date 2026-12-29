@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <title>AstroWindow Planner</title>
-<meta name="application-version" content="4.0.0">
+<meta name="application-version" content="4.2.0">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA3MTExZiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMjU2IDc1djM2Mk03NSAyNTZoMzYyIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii40NSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjciIGZpbGw9IiNmOGZhZmMiLz4KICA8cGF0aCBkPSJNMzUwIDEyNmwxMiAyNyAyNyAxMi0yNyAxMi0xMiAyNy0xMi0yNy0yNy0xMiAyNy0xMnoiIGZpbGw9IiNmYWNjMTUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   
@@ -3258,12 +3258,137 @@ html[dir="rtl"] #skySim .simStats dd{text-align:right}
   .wcBody{padding:8px}
 }
 </style>
-</head><body>
-<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 4.0.0 · Loading sky data…</div>
+<style>#rankIntro42{font-size:13px;line-height:1.55;margin:0 0 16px;color:#bbc3d6}
+#rankIntro42 b{color:#89e4cd}
+#rankIntro42.blocked b{color:#ffc587}
+.rk42legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:12px;color:var(--muted)}
+.rk42legend span:before{content:"";background:#7c8cbb;display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px}
+.rk42legend span:nth-child(2):before{background:#baa2ff}
+.rk42legend span:nth-child(3):before{background:#70dec5}
+.rk42legend bdi{margin-inline-start:auto}
+.rk42{grid-template-columns:88px minmax(0,1fr) 65px;gap:12px;align-content:start;padding:16px}
+.rk42 .rk42name button{padding:0;font-weight:650;font-size:inherit;text-align:start;letter-spacing:inherit}
+.rk42name small,.rk42end small,.r42grid small,.r42metrics small{color:#aeb8cf;font-size:12px;font-weight:450}
+.rk42name h3{margin:6px 0;line-height:1.24}
+.rk42end,.rk42 .target-score{text-align:end}
+.rk42 .target-score{font-size:24px;font-weight:650;color:#74e0c5;line-height:1.25}
+.rk42 .target-score[data-kind=sky]{color:#c6afff}
+.rk42 .bookmark{padding:0 4px;line-height:1.2;font-size:23px;height:34px;min-width:36px}
+.rk42end{display:grid;justify-items:end}
+.rk42info{grid-column:1/-1}
+.r42grid,.r42metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px 8px}
+.r42grid strong,.r42metrics strong{display:block;font-size:15px;margin-top:5px;font-weight:600}
+.r42line{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:12px;color:#c5b5fa;flex-wrap:wrap;font-size:13px}
+.rk42warn{margin:9px 0 0;color:#ffcb91;font-size:12px;line-height:1.5}
+.r42bar{background:#293046;height:7px;border-radius:6px;margin-bottom:13px;position:relative;overflow:hidden}
+.r42bar i{position:absolute;height:100%;background:#7c8cbb}
+.r42bar i.frame42{background:#baa2ff}
+.r42bar i.ok42{background:#70dec5}
+.r42metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;clear:both;padding:16px 0;margin-bottom:10px;border-block:1px solid var(--line)}
+.rk42detail p{line-height:1.5}
+.rk42rank{font-size:17px;color:#cabaff;font-weight:600}
+.rk42fine{font-size:12px;color:#afb8ce}
+.rk42times{font-size:13px;line-height:1.8}
+.rk42times b{color:#86dfc5;margin-inline-end:5px}
+#awOptimize42{display:flex;align-items:center;justify-content:center;border-radius:10px;background:#221f39;color:#d2c3ff;border:1px solid #41385f;margin-top:12px;width:100%;min-height:42px;font-weight:600}
+#awOptimize42:hover{background:#373150}
+#autoPlanButton[hidden]{display:none!important}
+#plan .plan-toolbar select{max-width:100%;min-width:0}
+#planStatus{line-height:1.5}
+#optimizerFeedback:empty{display:none}
+#targets .filters>*{min-width:0}
+@media(max-width:620px){
+ .target-card.rk42{grid-template-columns:70px minmax(0,1fr) 55px;gap:10px;padding:13px}
+ .rk42name small,.r42grid small,.rk42end small{font-size:11px}
+ .r42grid strong,.r42metrics strong{font-size:13px}
+ .rk42legend{font-size:11px;gap:5px 9px}
+ .rk42legend bdi{margin-inline-start:0}
+ .rk42 .target-score{font-size:22px}
+ #targets h2{font-size:21px}
+ #plan .plan-toolbar>*{flex-basis:100%;width:100%}
+ #targetDetail .skyPhoto{width:36%}
+ #targetDetail h2{font-size:22px}
+ #rankIntro42{font-size:12px}
+}
+#sequence42{--sqDim:#b4bed2;--sqMint:#76e8cd;--sqGold:#ffcb89;background:linear-gradient(130deg,#191c31,#111622 335px);padding:clamp(13px,2.2vw,24px);overflow-wrap:anywhere;line-height:1.4}
+#sequence42 [hidden]{display:none!important}
+#sequence42 button{margin:0;font-size:13px;min-height:42px}
+#sequence42 .sq42Head,#sequence42 #seq42Notice,#sequence42 .sq42Save{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#seq42Context{color:var(--sqDim);font-size:13px;margin-top:4px}
+#sequence42 #seq42Run{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;padding-inline:18px;font-size:14px}
+#sequence42 #seq42Notice{background:#f8b3640d;border:1px solid #f8b36438;color:var(--sqGold);margin-top:13px;border-radius:11px;font-size:13px;padding:10px 13px}
+#sequence42 #seq42Test{flex:none;color:var(--sqGold);background:#221f23;border-color:#85644d}
+#sequence42 #seq42Test:hover{background:#322926}
+#optimizerFeedback:not(:empty){margin-top:12px;font-size:13px}
+#sequence42 details{border-top:1px solid #30364b;margin-top:14px}
+#sequence42 summary{display:flex;align-items:center;cursor:pointer;min-height:44px;gap:8px;padding:9px 1px;color:#d5c8ff;font-size:13px;font-weight:600}
+#sequence42 summary::-webkit-details-marker{display:none}
+#sequence42 summary::after{content:"";display:block;width:7px;height:7px;margin-inline:auto 6px;border:solid currentColor;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);align-self:center;flex:none}
+#sequence42 details[open]>summary::after{transform:rotate(-135deg)}
+#sequence42 summary small{font-weight:400;color:var(--sqDim);font-size:12px}
+#seq42Settings{background:#0c111e;border-radius:12px;padding:15px 15px 12px}
+#seq42Settings fieldset{padding:0;margin:0 0 15px;min-width:0;border:none}
+#seq42Settings legend{color:var(--text);padding:0 0 6px;font-weight:600;font-size:14px}
+#seq42Settings .sq42Fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;align-items:end}
+#seq42Settings label{color:var(--sqDim);font-size:13px;min-width:0}
+#seq42Settings input[type=number]{margin-top:4px;display:block;min-height:40px;width:100%;padding:7px 10px;font-size:16px;direction:ltr}
+#seq42Settings .sq42Check{display:flex;align-items:center;gap:10px;min-height:42px;color:var(--text)}
+#seq42Settings input[type=checkbox]{appearance:auto;width:18px;height:18px;accent-color:var(--blue);margin:0;flex:none}
+#seq42Settings .sq42Help{font-size:12px;color:var(--muted);margin:5px 0}
+#seq42Settings .sq42Save{margin-top:13px}
+#seq42Confirm{font-size:12px;color:var(--sqMint)}
+#sequence42 .sq42Totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:6px;font-variant-numeric:tabular-nums}
+#sequence42 .sq42Totals>div{display:flex;flex-direction:column;gap:5px;border-radius:10px;background:#0c111e;padding:12px}
+#sequence42 .sq42Totals small{color:var(--sqDim);font-size:12px}
+#sequence42 .sq42Totals strong{font-size:clamp(16px,2.5vw,23px);font-weight:630;line-height:1.2}
+#sequence42 .sq42Totals>div:first-child strong{color:var(--sqMint)}
+#sequence42 .sq42Rail{height:13px;border-radius:5px;position:relative;overflow:hidden;background:#252d43;margin:17px 0 6px}
+#sequence42 .sq42Rail i{position:absolute;top:0;bottom:0;min-width:2px;background:var(--tone);border-inline-end:1px solid #0c111e}
+#sequence42 .sq42Scale{display:flex;justify-content:space-between;font-size:11px;color:var(--sqDim);font-variant-numeric:tabular-nums}
+#sequence42 .sq42Targets{display:flex;gap:7px 22px;flex-wrap:wrap;margin-top:10px;list-style:none;padding:0;font-size:13px}
+#sequence42 .sq42Targets li{display:flex;align-items:center;gap:7px}
+#sequence42 .sq42Targets span{color:var(--sqDim)}
+#sequence42 .sq42Targets li::before{content:"";height:9px;width:9px;border-radius:3px;background:var(--tone);flex:none}
+#sequence42 .sq42Timeline{list-style:none;margin:2px 0 10px;padding:0}
+#sequence42 .sq42Timeline li{position:relative;display:grid;grid-template-columns:94px 1fr auto;gap:6px 30px;align-items:baseline;padding:8px 0;font-size:13px}
+#sequence42 .sq42Timeline time{font-variant-numeric:tabular-nums;color:#c2cada;font-size:12px;align-self:start;padding-top:1px;position:relative}
+#sequence42 .sq42Timeline li::before,#sequence42 .sq42Timeline li::after{content:"";position:absolute;inset-inline-start:107px}
+#sequence42 .sq42Timeline li::before{top:0;bottom:0;width:1px;background:#424961}
+#sequence42 .sq42Timeline li:first-child::before{top:17px}
+#sequence42 .sq42Timeline li:last-child::before{bottom:calc(100% - 17px)}
+#sequence42 .sq42Timeline li::after{top:13px;inset-inline-start:103px;width:9px;height:9px;border-radius:50%;background:var(--tone);box-shadow:0 0 0 3px #111622}
+#sequence42 .sq42Timeline b{font-weight:580}
+#sequence42 .sq42Timeline small{font-size:12px;color:var(--sqDim);display:block}
+#sequence42 .sq42Timeline strong{color:var(--tone);font-size:13px;font-weight:620}
+#sequence42 .sq42Note{font-size:12px;line-height:1.5;color:var(--sqDim);margin:4px 0 0}
+#sequence42 .sq42Note[data-warn]{color:var(--sqGold)}
+@media(max-width:690px){
+ #sequence42 .sq42Head,#sequence42 #seq42Notice{flex-direction:column;align-items:stretch;gap:9px}
+ #sequence42 #seq42Run{width:100%}
+ #sequence42 summary{font-size:13px;gap:6px}
+ #sequence42 summary small{font-size:11px}
+ #sequence42 .sq42Totals{gap:6px}
+ #sequence42 .sq42Totals>div{padding:10px 7px;justify-content:space-between}
+ #sequence42 .sq42Totals small{font-size:11px}
+ #sequence42 .sq42Timeline li{grid-template-columns:94px 1fr;gap:1px 26px}
+ #sequence42 .sq42Timeline strong{grid-column:2;font-size:12px}
+ #seq42Settings{padding:12px}
+ #seq42Settings .sq42Fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #seq42Settings label{font-size:12px}
+ #sequence42 .sq42Targets{flex-direction:column}
+ #sequence42 .sq42Targets span{margin-inline-start:auto}
+}
+@media(max-width:368px){
+ #sequence42 .sq42Totals strong{font-size:14px}
+ #sequence42 summary small{display:none}
+ #sequence42 .sq42Timeline li{font-size:12px}
+}
+</style></head><body>
+<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 4.2.0 · Loading sky data…</div>
 <script>
 function bootError(err){
  const box=document.getElementById("bootStatus");
- if(!box.hidden)box.textContent="AstroWindow 4.0.0 · "+String(err?.message||err).slice(0,170);
+ if(!box.hidden)box.textContent="AstroWindow 4.2.0 · "+String(err?.message||err).slice(0,170);
 }
 window.addEventListener("error",e=>bootError(e.error||e.message));
 window.addEventListener("unhandledrejection",e=>bootError(e.reason));
@@ -3718,7 +3843,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
   <line x1="12" x2="12" y1="6" y2="2" />
   <line x1="12" x2="12" y1="22" y2="18" />
 </svg>
- Top targets</h3><button onclick="switchView('targets')">View all <!-- @license lucide-static v1.92.0 - ISC -->
+ Top targets</h3><button onclick="viewAll42()">View all <!-- @license lucide-static v1.92.0 - ISC -->
 <svg
   class="lucide lucide-arrow-right"
   xmlns="http://www.w3.org/2000/svg"
@@ -3734,7 +3859,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
   <path d="M5 12h14" />
   <path d="m12 5 7 7-7 7" />
 </svg>
-</button></div><div id="top"></div></article></div>
+</button></div><div id="top"></div><button id="awOptimize42" data-verbatim type="button"></button></article></div>
 <article class="card"><div class="section-head"><h3><!-- @license lucide-static v1.92.0 - ISC -->
 <svg
   class="lucide lucide-calendar-range"
@@ -3766,13 +3891,35 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
 <section id="targets" class="view">
       <div class="section-head"><div><p class="eyebrow">TARGET PLANNER</p><h2>What should I shoot?</h2></div><button id="planButton" class="primary">Build plan</button></div>
       <div id="targetsTools4" class="awShortcuts" data-verbatim></div><div class="filters card"><input id="targetSearch" type="search" placeholder="Search M, NGC, IC, Sh2, common name…"><select id="targetType"><option value="all">All types</option><option>Emission</option><option>Galaxy</option><option>Reflection</option><option>Dark</option><option>Planetary</option><option>SNR</option><option>Cluster</option></select><label><input id="bookmarksOnly" type="checkbox"> Bookmarks only</label></div>
-      <p class="muted">Tap a photo to browse the DSS2 survey. Select a target name to check your framing.</p><div id="targetList" class="target-list"></div>
+      <div id="rankIntro42" data-verbatim></div><div id="targetList" class="target-list"></div>
     </section>
 
     <section id="plan" class="view">
       <div class="section-head"><div><p class="eyebrow">NIGHT PLAN</p><h2 id="planTitle">Capture sequence</h2></div><button id="exportButton" class="ghost">Export CSV</button></div>
       <article class="card astro-night"><span>Astronomical darkness (Sun below −18°)</span><strong id="astroNightHours">—</strong><small id="astroNightDuration">—</small></article>
-      <div class="plan-toolbar card"><button id="autoPlanButton" class="primary">Generate auto plan</button><select id="manualTargetSelect" aria-label="Target to add"></select><button id="addPlanTarget" class="ghost">Add target</button><button id="clearPlanButton" class="ghost danger">Clear plan</button></div>
+      <article id="sequence42" class="card" data-verbatim aria-labelledby="seq42Title">
+  <div class="sq42Head">
+    <div>
+      <h3 id="seq42Title"></h3>
+      <div id="seq42Context"></div>
+    </div>
+    <button id="seq42Run" class="primary" type="button">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" aria-hidden="true"><path d="M9 4c0 6 2 9 8 9-6 0-8 3-8 8 0-5-2-8-7-8 5 0 7-3 7-9Z M18 2v7m-3.5-3.5h7M19 17v5m-2.5-2.5h5"/></svg>
+      <span></span>
+    </button>
+  </div>
+  <div id="optimizerFeedback" role="status"></div>
+  <div id="seq42Notice" hidden>
+    <span></span>
+    <button id="seq42Test" type="button" class="ghost"></button>
+  </div>
+  <details id="seq42Prefs">
+    <summary></summary>
+    <form id="seq42Settings" novalidate></form>
+  </details>
+  <div id="seq42Results"></div>
+</article>
+<div class="plan-toolbar card"><button id="autoPlanButton" hidden class="primary">Generate auto plan</button><select id="manualTargetSelect" aria-label="Target to add"></select><button id="addPlanTarget" class="ghost">Add target</button><button id="clearPlanButton" class="ghost danger">Clear plan</button></div>
       <p class="muted">Suggestions only use astronomical darkness, then score weather, target altitude, Moon separation, light pollution, framing and your measured sky window.</p>
       <p id="planStatus" class="muted"></p><div id="planList" class="plan-list"></div>
       <textarea id="planNotes" class="card" placeholder="Session notes, exposure plan, completed integration…"></textarea>
@@ -6568,11 +6715,8 @@ function bind() {
   $("targetType").onchange = renderTargets;
   $("bookmarksOnly").onchange = renderTargets;
   $("closeDialog").onclick = () => $("targetDialog").close();
-  $("planButton").onclick = () => {
-    buildPlan();
-    switchView("plan");
-  };
-  $("autoPlanButton").onclick = buildPlan;
+  $("planButton").onclick=$("awOptimize42").onclick=showOptimizer42;
+  $("autoPlanButton").onclick=()=>runOptimize42();
   $("addPlanTarget").onclick = addManualPlanTarget;
   $("clearPlanButton").onclick = clearPlan;
   $("savePlanButton").onclick = savePlan;
@@ -6924,7 +7068,7 @@ function renderMainWindow(e) {
     ? "Window filtering active"
     : "Window filtering disabled";
   $("mainWindowDetails").innerHTML =
-    `<div><span>Horizontal opening</span><strong>${Math.round(w.left)}° → ${Math.round(w.right)}°</strong><small>${Math.round(azSpan)}° wide</small></div><div><span>Vertical opening</span><strong>${Math.round(w.bottom)}° → ${Math.round(w.top)}°</strong><small>${Math.round(w.top - w.bottom)}° high</small></div><div><span>Selected target</span><strong>${e.target.name}</strong></div><div><span>Inside tonight</span><strong>${entry ? skyIntervals(e.rows) : "Never"}</strong></div>`;
+    `<div><span>Horizontal opening</span><strong>${Math.round(w.left)}° → ${Math.round(w.right)}°</strong><small>${Math.round(azSpan)}° wide</small></div><div><span>Vertical opening</span><strong>${Math.round(w.bottom)}° → ${Math.round(w.top)}°</strong><small>${Math.round(w.top - w.bottom)}° high</small></div><div><span>Selected target</span><strong>${e.target.name}</strong></div><div><span>Inside tonight</span><strong>${traceSpans42(e,captureOptions().fullFrame&&w.enabled?2:1)}</strong></div>`;
   $("mainWindowTarget").textContent = w.enabled
     ? entry
       ? tr(e.target.name)+" · "+skyIntervals(e.rows)+say(" · Edge clearance "," · מרווח מהקצה ")+windowMargin(w)+"°"
@@ -6945,18 +7089,10 @@ function renderTargets() {
       (type === "all" || e.target.type === type) &&
       (!bm || state.bookmarks.includes(e.target.name)),
   );
+  rankIntro42();
   $("targetList").innerHTML =
     evaluations
-      .map((e) => {
-        const windowRows = e.rows.filter(
-            (x) => x.insideWindow && x.alt >= x.minAlt,
-          ),
-          entry = windowRows[0]?.time,
-          exit = windowRows.length
-            ? new Date(windowRows.at(-1).time.getTime() + STEP)
-            : null;
-        return `<article class="target-card card" data-id="${e.target.id}">${previewButton(e.target, true)}<div><span class="pill">${e.target.type}</span><h3>${e.target.name}</h3><div class="target-meta">${e.framing.label} · rank ${e.score}/100 · ${round(e.hours, 1)}h ${e.mode} · max ${Math.round(e.maxAlt)}°</div><div class="target-meta ${entry ? "inside-window" : "outside-window"}">${entry ? `Inside your sky window ${skyIntervals(e.rows)}` : "Not inside your sky window tonight"}</div><div class="target-meta">${e.reason}</div></div><div><button class="bookmark" data-bookmark="${e.target.id}">${state.bookmarks.includes(e.target.name) ? "★" : "☆"}</button><div class="target-score">${e.score}</div></div></article>`;
-      })
+      .map(rankCard42)
       .join("") || '<article class="card muted">No matching targets.</article>';
   document.querySelectorAll(".target-card").forEach(
     (c) =>
@@ -7000,6 +7136,10 @@ function initComposition(target) {
     (target.w / 60) * 1.15,
     (target.h / 60) * 1.15 * aspect,
   );
+  if(saved?.viewFov&&saved?.viewAspect){
+    const factor=saved.viewFov/compositionViewFov;
+    frameState.x=50+(saved.x-50)*factor;frameState.y=50+(saved.y-50)*factor*aspect/saved.viewAspect;
+  }
   const frame = $("fovFrame");
   frame.style.width = `${Math.min(88, (o.fovW / compositionViewFov) * 100)}%`;
   frame.style.height = `${Math.min(88, (o.fovH / (compositionViewFov / aspect)) * 100)}%`;
@@ -7104,9 +7244,14 @@ function saveComposition() {
   state.compositions ||= {};
   state.compositions[compositionKey(compositionTarget)] = {
     ...frameState,
+    ...frameCompositionMetrics(),
     savedAt: new Date().toISOString(),
   };
   save();
+  renderAll();
+  const fresh=nights[0].evals.find(e=>e.target.id===compositionTarget.id);
+  if(fresh)$("targetDetail").innerHTML=details42(fresh);
+  $("selectTarget").onclick=()=>{$("targetDialog").close();selectObject(compositionTarget.id)};
   toast("Composition saved for this target and rig");
   updateCompositionStatus();
 }
@@ -7130,11 +7275,11 @@ function showTarget(id) {
     exit = windowRows.length
       ? new Date(windowRows.at(-1).time.getTime() + STEP)
       : null;
-  $("targetDetail").innerHTML =
-    `<p class="eyebrow">${e.target.type}</p><h2>${e.target.name}</h2>${previewButton(e.target, false)}<p class="muted">Rank ${e.score}/100 · ${e.framing.label} · ${round(e.hours, 1)} hours ${e.mode} · peak ${e.transit ? siteFmt(e.transit) : "—"} at ${Math.round(e.maxAlt)}°.</p><p class="${e.hours ? "inside-window" : "outside-window"}">${e.reason}</p><div class="data-grid"><div><span>Inside measured window</span><strong>${entry ? skyIntervals(e.rows) : "Never tonight"}</strong></div><div><span>Apparent size</span><strong>${e.target.w}' × ${e.target.h}'</strong></div><div><span>Your FOV</span><strong>${round(optics().fovW, 2)}° × ${round(optics().fovH, 2)}°</strong></div><div><span>Best interval</span><strong>${e.best ? siteFmt(e.best.start) + "–" + siteFmt(e.best.end) : "None"}</strong></div></div><div class="awShortcuts" data-verbatim>${skyLinks(id,"targetDialog")}</div><button class="primary wide" id="selectTarget">Use as selected target</button>`;
+  $("targetDetail").innerHTML=details42(e);
   $("targetDialog").showModal();
   $("targetDialog").scrollTop = 0;
   setTimeout(() => {
+    if(!$("targetDialog").open)return;
     $("selectTarget").onclick = () => {
       $("targetDialog").close();
       selectObject(id);
@@ -7243,10 +7388,14 @@ function planItemDates(g) {
     transit: g.transit ? new Date(g.transit) : null,
   };
 }
+let currentNotesKey42;
 function openPlan() {
   const saved = state.plans[planKey()];
+  if(currentNotesKey42!==planKey()){
+    $("planNotes").value=saved?.notes||"";
+    currentNotesKey42=planKey();
+  }
   if (state.currentPlanDate !== planKey()) {
-    $("planNotes").value = saved?.notes || "";
     state.currentPlan = (saved?.items || []).map(planItemDates);
     state.currentPlanDate = planKey();
   }
@@ -7263,45 +7412,29 @@ function renderPlan() {
   $("astroNightDuration").textContent = s
     ? `${round((s.night.dawn - s.night.dusk) / 3600000, 1)} hours available; targets outside this period receive no suggestion.`
     : "—";
+  const manualChoice=$("manualTargetSelect").value;
   $("manualTargetSelect").innerHTML = (s?.evals || [])
     .map(
       (e) =>
-        `<option value="${e.target.id}">${e.target.name} · ${e.score}/100</option>`,
+        `<option value="${e.target.id}">${e.target.name} · ${rankScore42(e)} · ${rankKind42(e)}</option>`,
     )
     .join("");
+  if(manualChoice && [...$("manualTargetSelect").options].some(o=>o.value===manualChoice))$("manualTargetSelect").value=manualChoice;
+  if(s) for(const block of plan){
+    const ev=s.evals.find(x=>x.target.name===block.target);
+    if(ev)block.transit=ev.transit
+  }
+  const options=captureOptions(),sequence=sequence42(plan,options);
+  renderSequence42(s,plan,options,sequence);
   $("planList").innerHTML = plan.length
     ? plan
         .map(
           (g, i) =>
-            `<article class="plan-item editable"><time>${siteFmt(g.start)}–${siteFmt(g.end)}</time><div><strong>${g.target}</strong><p class="muted">${g.filter} · score ${g.score ?? "manual"} · ${round((g.end - g.start) / 3600000, 1)} hours${g.transit && g.transit >= g.start && g.transit <= g.end ? " · peak altitude at " + siteFmt(g.transit) : ""}</p></div><div class="plan-actions"><button class="ghost" data-plan-shift="${i},-30" title="30 minutes earlier">−30m</button><button class="ghost" data-plan-shift="${i},30" title="30 minutes later">+30m</button><button class="ghost" data-plan-up="${i}" title="Move up">↑</button><button class="ghost" data-plan-down="${i}" title="Move down">↓</button><button class="ghost danger" data-plan-delete="${i}">Delete</button></div></article>`,
+            `<article class="plan-item editable"><time>${siteFmt(g.start)}–${siteFmt(g.end)}</time><div><strong>${escapeText(g.target)}</strong><p class="muted">${escapeText(g.filter)} · score ${g.score ?? "manual"} · ${round((g.end - g.start) / 3600000, 1)} hours${g.transit && g.transit >= g.start && g.transit <= g.end ? say(" · Transit "," · מעבר במרידיאן ") + siteFmt(g.transit) : ""}</p></div><div class="plan-actions"><button class="ghost" data-plan-shift="${i},-30" title="30 minutes earlier">−30m</button><button class="ghost" data-plan-shift="${i},30" title="30 minutes later">+30m</button><button class="ghost" data-plan-up="${i}" title="Move up">↑</button><button class="ghost" data-plan-down="${i}" title="Move down">↓</button><button class="ghost danger" data-plan-delete="${i}">Delete</button></div></article>`,
         )
         .join("")
     : '<article class="card muted">No targets in this plan. Generate an automatic plan or add a target manually.</article>';
-  $("planStatus").textContent = s
-    ? (s.night.known
-        ? "Forecast applied · "
-        : "Visibility only · Check the weather before imaging. ") +
-      "Minimum auto block " +
-      state.limits.window +
-      " h" +
-      (plan.some((g, i) =>
-        plan.some((h, j) => i !== j && g.start < h.end && g.end > h.start),
-      )
-        ? " · Warning — overlapping sessions"
-        : "") +
-      (plan.some((g) => {
-        let x = s.evals.find((y) => y.target.name === g.target);
-        return (
-          !x ||
-          x.rows.filter((r) => r.ok && r.time >= g.start && r.time < g.end)
-            .length *
-            STEP <
-            g.end - g.start
-        );
-      })
-        ? " · Check times outside the current limits"
-        : "")
-    : "";
+  planWarnings42(s,plan,sequence);
   document.querySelectorAll("[data-plan-delete]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -7349,6 +7482,7 @@ function addTargetToPlan(name) {
     start: new Date(start),
     end: new Date(end),
     score: e.score,
+    source42: s.night.known?"weather":"visibility",
     transit: e.transit,
   });
   state.currentPlan.sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -7379,33 +7513,200 @@ function savePlan() {
   save();
   toast("Plan and notes saved on this device");
 }
+function showOptimizer42(){
+  switchView('plan');
+  $('seq42Run').click();
+}
+function runOptimize42(rehearse=false){
+  const s=nights[0],opt=captureOptions();
+  if(!s)return;
+  const feedback=msg=>$('optimizerFeedback').textContent=msg;
+  if(fetching&&!s.night.known&&!rehearse){
+    feedback(say('Checking the forecast. Try again when it finishes.','התחזית בבדיקה. נסו שוב לאחר סיום הבדיקה.'));return
+  }
+  // A forecast failure must never be converted into an eligible imaging slot.
+  const simulation=rehearse===true;
+  const review=simulation?{...s,evals:s.evals.map(e=>({...e,score:e.skyScore,best:e.visible,rows:e.rows.map(x=>({...x,ok:x.insideWindow,score:x.skyQuality}))}))}:s;
+  const first=new Date(Math.ceil((Date.now()+60000*(opt.setup+opt.focus))/60000)*60000);
+  const earliest=simulation?s.night.dusk:first;
+  const list=optimize42(review,opt,earliest);
+  if(!list.length){
+    let msg;
+    if(earliest>=s.night.dawn)msg=say('No darkness remains after setup. Choose a later night.','לא נשארה חשכה אחרי ההכנה. בחרו לילה מאוחר יותר.');
+    else if(!simulation&&s.night.known&&!s.evals.some(e=>e.best)&&s.evals.some(e=>e.visible))
+      msg=say('No weather-qualified session. Try another date or use the rehearsal below.','אין מקטע שמתאים לתחזית. נסו תאריך אחר או עברו להדמיה שבהמשך.');
+    else msg=say('No remaining session fits your window, exposure length and minimum block of ','אין מקטע שנותר ומתאים לחלון, לאורך החשיפה ולמשך המינימלי של ')+fmtM42(state.limits.window*60)+'.';
+    feedback(msg+(state.currentPlan?.length?say(' Existing plan kept.',' התוכנית הקיימת נשמרה.'):''));return
+  }
+  if(state.currentPlan?.length&&!confirm(say('Replace the current draft? Previously saved plans remain unchanged until you save.','להחליף את הטיוטה הנוכחית? התוכנית השמורה לא תוחלף עד לשמירה.')))return;
+  state.currentPlan=list.map(g=>({...g,source42:simulation?'rehearsal':s.night.known?'weather':'visibility'}));
+  state.currentPlanDate=planKey();renderPlan();
+  if(!simulation)feedback(say('Draft ready. Review the timeline, then save below. ','הטיוטה מוכנה. בדקו את ציר הזמן ושמרו למטה. ')+$('optimizerFeedback').textContent);
+}
+function planWarnings42(s,plan,sequence){
+  if(!s)return;
+  const warnings=[];
+  if(s.night.known&&plan.some(b=>b.source42==='visibility'))warnings.push(say('Draft generated without a forecast. Recheck conditions.','הטיוטה נוצרה ללא תחזית. בדקו שוב את התנאים.'));
+  if(plan.some((g,i)=>plan.some((h,j)=>i!==j&&g.start<h.end&&g.end>h.start)))
+    warnings.push(say('Overlapping sessions. Check the editable blocks.','מקטעים חופפים. בדקו את זמני הצילום.'));
+  if(plan.some((g,i)=>{
+    const e=s.evals.find(e=>e.target.name===g.target);
+    if(!e||!sequence.blocks[i]?.frames)return true;
+    const spans=g.source42==='rehearsal'?e.visibleGroups:e.availableGroups;
+    return !spans.some(b=>g.start>=b.start&&g.end<=b.end)
+  }))warnings.push(say('Some blocks are outside the current limits or cannot fit a full exposure.','מקטעים מסוימים חורגים מהמגבלות הנוכחיות או קצרים מחשיפה מלאה.'));
+  if(s.night.partial)warnings.push(say('Partial forecast. Only complete weather slots are used for optimization.','תחזית חלקית. התכנון מתחשב רק במקטעים עם תחזית מלאה.'));
+  $('optimizerFeedback').textContent=warnings.join(' ');
+  $('planStatus').textContent=say('Editable blocks · minimum auto block ','מקטעים לעריכה · משך מינימלי בתכנון אוטומטי ')+fmtM42(state.limits.window*60);
+}
 function exportPlan() {
-  const rows = [
-    ["Start", "End", "Target", "Filter", "Score"].map(tr),
-    ...(state.currentPlan || []).map((g) => [
-      siteFmt(g.start),
-      siteFmt(g.end),
-      tr(g.target),
-      tr(g.filter),
-      g.score,
-    ]),
+  const plan=(state.currentPlan||[]).map(planItemDates),opt=captureOptions(),result=sequence42(plan,opt);
+  if(!plan.length)return toast(say('Create a plan first','צרו תוכנית תחילה'));
+  const mode=plan.some(b=>b.source42==='rehearsal')?say('Rehearsal','הדמיה'):plan.some(b=>b.source42==='visibility')||!nights[0]?.night.known?say('Visibility only','נראות בלבד'):say('Forecast','תחזית');
+  const events={setup:say('Setup & cooling','הכנה וקירור'),change:say('Change target','החלפת מטרה'),focus:say('Autofocus','מיקוד אוטומטי'),flip:say('Meridian flip','היפוך מרידיאן'),capture:say('Capture','צילום'),park:say('Park','חניה')};
+  const stamp=d=>siteFmt(d,{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  const rows=[[say('Mode','מצב'),say('Zone','אזור זמן'),say('Start','התחלה'),say('End','סיום'),say('Activity','פעולה'),say('Target','מטרה'),say('Filter','מסנן'),say('Score','ציון'),say('Frames','חשיפות'),say('Exposure (s)','חשיפה בשניות'),say('Integration (s)','צילום נטו בשניות')]];
+  for(const ev of result.events){
+    const b=plan[ev.index];
+    rows.push([mode,zone(),stamp(ev.start),stamp(ev.end),events[ev.kind],tr(b.target),tr(b.filter),b.score??'',ev.frames,ev.frames?opt.sub:'',ev.netSec])
+  }
+  if(!result.frames)return toast(say('No complete exposures to export','אין חשיפות מלאות לייצוא'));
+  const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+  const blob=new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='astrowindow-'+state.selectedDate+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+
+// The sequence is a planning estimate. It never sends commands to the mount.
+function renderSequence42(s, plan, options, result) {
+  const t=say, prefs=$('seq42Prefs'), form=$('seq42Settings');
+  const enc=val=>escapeText(String(val));
+  const min=t('min','דק׳'), sec=t('s','שנ׳');
+  const full=t('Whole frame','כל הפריים'), centre=t('Target centre','מרכז המטרה');
+  const knobs=[
+    ['sub','Exposure','חשיפה',1,3600,sec],
+    ['ditherEvery','Dither every','הסטה כל',0,50,t('frames','חשיפות')],
+    ['settle','Settling','התייצבות',0,600,sec],
+    ['setup','Setup & cooling','הכנה וקירור',0,180,min],
+    ['focus','Autofocus','מיקוד אוטומטי',0,60,min],
+    ['refocus','Refocus every','מיקוד חוזר כל',0,360,min],
+    ['change','Target change','החלפת מטרה',0,60,min],
+    ['flip','Flip & recentre','היפוך ומרכוז',1,60,min],
+    ['delay','After transit','אחרי המעבר',0,60,min]
   ];
-  const blob = new Blob(
-      [
-        "\uFEFF",
-        rows
-          .map((r) =>
-            r.map((x) => '"' + String(x).replaceAll('"', '""') + '"').join(","),
-          )
-          .join("\n"),
-      ],
-      { type: "text/csv" },
-    ),
-    a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = `astrowindow-${state.selectedDate}.csv`;
-  a.click();
-  URL.revokeObjectURL(a.href);
+  const check=(key,label)=>'<label class="sq42Check"><input type="checkbox" name="'+key+'" '+(options[key]?'checked':'')+'>'+label+'</label>';
+  const fields=list=>'<div class="sq42Fields">'+list.map(([key,en,he,low,high,unit])=>
+    '<label>'+t(en,he)+' ('+unit+')<input type="number" name="'+key+'" required inputmode="numeric" min="'+low+'" max="'+high+'" step="1" value="'+Number(options[key])+'"></label>').join('')+'</div>';
+  const help=copy=>'<p class="sq42Help">'+copy+'</p>';
+  const group=(label,chunk)=>'<fieldset><legend>'+label+'</legend>'+chunk+'</fieldset>';
+  const summary=prefs.querySelector('summary');
+  const put=(el,value)=>{if(el.textContent!==value)el.textContent=value};
+  put($('seq42Title'),t('Night optimizer','תכנון לילה מיטבי'));
+  put($('seq42Context'),localizedDefault(rig().name)+' · '+options.sub+' '+sec+' · '+(!skyWindow().enabled?t('Window off','החלון כבוי'):options.fullFrame?full:centre));
+  put($('seq42Run').querySelector('span'),state.selectedDate===localNight()?t('Optimize tonight','תכנון להלילה'):t('Optimize this night','תכנון ללילה הנבחר'));
+  const known=s?.night?.known;
+  const blocked=known&&!s.evals.some(e=>e.best);
+  const notice=$('seq42Notice'),test=$('seq42Test');
+  notice.hidden=!s||(known&&!blocked);
+  put(notice.querySelector('span'),!known
+    ?t('Visibility only. Check the weather before imaging.','נראות בלבד. יש לבדוק את מזג האוויר לפני הצילום.')
+    :t('No interval meets the forecast and sky limits.','אין פרק זמן שעומד בתנאי התחזית ובמגבלות השמיים.'));
+  test.hidden=!(blocked&&s.evals.some(e=>e.visible));
+  put(test,t('Rehearse without weather','הדמיה ללא תחזית'));
+  summary.innerHTML=t('Capture settings','הגדרות צילום')+'<small> · '+(options.autoFlip?t('Meridian flip on','היפוך מרידיאן פעיל'):t('Meridian flip off','היפוך מרידיאן כבוי'))+'</small>';
+  // Preserve pending inputs when a weather request completes in the background.
+  const formKey=JSON.stringify([state.lang,rig().id,options]);
+  if(form.dataset.key!==formKey){
+    form.dataset.key=formKey;
+    form.innerHTML=
+      group(t('Exposure & guiding','חשיפה ועקיבה'),fields(knobs.slice(0,3))+help(t('Set dither frequency to 0 to skip dithering.','לביטול ההסטה הגדירו תדירות 0.')))+
+      group(t('Time between exposures','זמני הכנה ומיקוד'),fields(knobs.slice(3,7))+help(t('Set the refocus interval to 0 to skip periodic autofocus.','לביטול מיקוד אוטומטי מחזורי הגדירו מרווח 0.')))+
+      check('autoFlip',t('Reserve time for a meridian flip','הקצאת זמן להיפוך מרידיאן'))+
+      '<div id="seq42Flip">'+fields(knobs.slice(7))+
+      help(t('Match the delay and flip duration to your mount settings.','התאימו את ההשהיה ואת משך ההיפוך להגדרות החצובה.'))+'</div>'+
+      check('fullFrame',t('Require the entire camera frame to clear the opening','דרישה שכל הפריים יהיה בתוך חלון השמיים'))+
+      '<div class="sq42Save"><button type="submit" class="ghost">'+t('Save for this rig','שמירה למערך זה')+'</button><span role="status" id="seq42Confirm"></span></div>';
+    const flipToggle=()=>{
+      const active=form.elements.autoFlip.checked;
+      $('seq42Flip').hidden=!active;
+      for(const key of ['flip','delay'])form.elements[key].disabled=!active;
+    };
+    form.oninput=()=>{flipToggle();put($('seq42Confirm'),t('Unsaved changes','שינויים שטרם נשמרו'))};
+    flipToggle()
+  }
+  function apply(run=false, rehearsal=false) {
+    if(!form.checkValidity()){
+      prefs.open=true;
+      form.reportValidity();return
+    }
+    const next={...options};
+    for(const [key] of knobs)if(!form.elements[key].disabled)next[key]=Number(form.elements[key].value);
+    for(const key of ['autoFlip','fullFrame'])next[key]=form.elements[key].checked;
+    const changed=Object.keys(next).some(k=>next[k]!==options[k]);
+    if(changed&&!saveOptions42(next))return;
+    put($('seq42Confirm'),t('Settings saved','ההגדרות נשמרו'));
+    if(run){
+      prefs.open=false;
+      if(rehearsal)runOptimize42(true);else runOptimize42();
+    }
+  }
+  form.onsubmit=ev=>{ev.preventDefault();apply()};
+  $('seq42Run').onclick=()=>apply(true);
+  test.onclick=()=>apply(true,true);
+  const host=$('seq42Results');
+  const titles={
+    setup:t('Setup & cooling','הכנה וקירור'),
+    focus:t('Autofocus','מיקוד אוטומטי'),
+    change:t('Change target & filter','החלפת מטרה ומסנן'),
+    flip:t('Meridian flip','היפוך מרידיאן'),
+    park:t('Park mount','החניית החצובה')
+  };
+  const fmtTime=new Intl.DateTimeFormat('en-GB',{timeZone:zone(),hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+  const stamp=d=>fmtTime.format(new Date(d));
+  const length=seconds=>{
+    const n=Math.max(0,Math.round(seconds)),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;
+    return [h?h+t('h','\u00a0ש׳'):'',m?m+t('m','\u00a0דק׳'):'',s?s+t('s','\u00a0שנ׳'):''].filter(Boolean).join(' ')||'0 '+min;
+  };
+  const disclaimer=t('Estimates only. Verify the sequence and meridian flip settings on your mount.','אומדן בלבד. יש לבדוק את הרצף ואת הגדרות היפוך המרידיאן בחצובה.');
+  const note=txt=>'<p class="sq42Note">'+txt+'</p>';
+  const evs=result?.events||[];
+  if(!s||!plan.length||!evs.length){
+    host.innerHTML=note(plan.length?t('No complete exposures in these blocks. Check times and capture settings.','אין חשיפות מלאות במקטעים אלו. בדקו את הזמנים והגדרות הצילום.'):t('Build a suggested sequence from the selected rig and sky window.','יצירת רצף צילום מוצע לפי מערך הצילום וחלון השמיים שנבחרו.'));
+    return
+  }
+  const old=host.querySelector('details'),opened=old?old.open:evs.length<=12;
+  const targetName=row=>enc(tr(row?.target||''));
+  const color=(kind,index)=>{
+    if(kind==='capture')return ['#76e8cd','#8ecbff','#bcafff','#f3a9dc'][(index||0)%4];
+    return kind==='flip'?'#ffcb89':kind==='focus'?'#b99cff':'#96a3bf'
+  };
+  const start=Math.min(...evs.map(e=>+new Date(e.start))),end=Math.max(...evs.map(e=>+new Date(e.end)));
+  const elapsed=Math.max(1,end-start);
+  const bar=evs.map(e=>{
+    const a=+new Date(e.start),b=+new Date(e.end);
+    return a===b?'':'<i style="--tone:'+color(e.kind,e.index)+';left:'+((a-start)*100/elapsed)+'%;width:'+((b-a)*100/elapsed)+'%"></i>'
+  }).join('');
+  const item=(label,n)=>'<div><small>'+label+'</small><strong>'+n+'</strong></div>';
+  const totals=item(t('Net integration','צילום נטו'),length(result.netSec))+item(t('Exposures','חשיפות'),result.frames)+item(t('Elapsed','זמן כולל'),length(elapsed/1000));
+  const targets=plan.map((row,i)=>{
+    const block=result.blocks?.[i];
+    if(!block?.frames)return '';
+    return '<li style="--tone:'+color('capture',i)+'"><bdi>'+targetName(row)+'</bdi><span>'+length(block.netSec)+'</span></li>'
+  }).join('');
+  const events=evs.map(e=>{
+    const row=plan[e.index],capture=e.kind==='capture';
+    const label=capture?targetName(row):titles[e.kind]||'';
+    const detail=capture?enc(tr(row?.filter||'')):e.kind==='change'?targetName(row):'';
+    const duration=capture?'<bdi dir="ltr">'+e.frames+' × '+options.sub+' '+sec+'</bdi>':e.kind==='park'?'':length((new Date(e.end)-new Date(e.start))/1000);
+    const range=stamp(e.start)+(e.kind==='park'?'':'–'+stamp(e.end));
+    return '<li style="--tone:'+color(e.kind,e.index)+'"><time dir="ltr">'+range+'</time><div><b>'+label+'</b>'+(detail?'<small>'+detail+'</small>':'')+'</div><strong>'+duration+'</strong></li>'
+  }).join('');
+  const mode=plan.some(b=>b.source42==='rehearsal')?t('Rehearsal only · forecast ignored.','הדמיה בלבד · ללא התחשבות בתחזית.'):null;
+  host.innerHTML=(mode?'<p class="rk42warn">'+mode+'</p>':'')+'<div class="sq42Totals">'+totals+'</div>'+
+   '<div dir="ltr" class="sq42Rail" aria-hidden="true">'+bar+'</div>'+
+   '<div dir="ltr" class="sq42Scale"><span>'+stamp(start)+'</span><span>'+stamp(start+elapsed/2)+'</span><span>'+stamp(end)+'</span></div>'+
+   '<ul class="sq42Targets">'+targets+'</ul>'+
+   '<details '+(opened?'open':'')+'><summary>'+t('Session timeline','ציר הזמן')+'<small> · '+t('Site time','זמן מקומי')+'</small></summary>'+
+   '<ol class="sq42Timeline">'+events+'</ol></details>'+note(disclaimer);
 }
 
 function fillPlaces() {
@@ -7903,144 +8204,531 @@ function hoursForNight(n) {
     const h = {
       time: new Date(t),
       ...(i >= 0 && {
-        cloud: w.cloud_cover[i],
-        gust: w.wind_gusts_10m[i],
-        wind: w.wind_speed_10m[i],
-        humidity: w.relative_humidity_2m[i],
-        temp: w.temperature_2m[i],
-        dew: w.dew_point_2m[i],
-        precip: w.precipitation[i],
-        precipProb: w.precipitation_probability[i],
-        visibility: w.visibility[i],
+        cloud: w.cloud_cover?.[i],
+        gust: w.wind_gusts_10m?.[i],
+        wind: w.wind_speed_10m?.[i],
+        humidity: w.relative_humidity_2m?.[i],
+        temp: w.temperature_2m?.[i],
+        dew: w.dew_point_2m?.[i],
+        precip: w.precipitation?.[i],
+        precipProb: w.precipitation_probability?.[i],
+        visibility: w.visibility?.[i],
       }),
     };
     h.moon = moonAt(h.time);
     a.push(h);
   }
-  n.known =
-    a.length > 0 &&
-    a.every((h) =>
-      [
-        h.cloud,
-        h.temp,
-        h.dew,
-        h.wind,
-        h.gust,
-        h.precip,
-        h.precipProb,
-        h.visibility,
-        h.humidity,
-      ].every(Number.isFinite),
-    ) &&
-    Date.now() - weather.fetchedAt < 6 * hour;
+  const recent=Date.now()-weather.fetchedAt<6*hour;
+  for(const h of a)h.complete=recent&&[h.cloud,h.temp,h.dew,h.wind,h.gust,h.precip,h.precipProb,h.visibility,h.humidity].every(Number.isFinite);
+  n.known=recent&&a.some(h=>[h.cloud,h.temp,h.dew,h.wind,h.gust,h.precip,h.precipProb,h.visibility,h.humidity].some(Number.isFinite));
+  n.partial=n.known&&!a.every(h=>h.complete);
   return a;
 }
-function evaluateTarget(o, n, hs) {
-  const fr = framing(o),
-    lp = lightPollutionFit(o),
-    min = state.limits.minAlt;
-  const rows = hs.map((h) => {
-    const pos = azAlt(h.time, o),
-      end = azAlt(new Date(+h.time + STEP), o),
-      sep = separation(pos, h.moon);
-    let inside = [pos, end].every(
-      (v) => insideSkyWindow(v.az, v.alt) && v.alt >= min,
-    );
-    if(inside&&skyWindow().enabled){
-      for(let k=1;k<30;k++){
-        const v=azAlt(new Date(+h.time+k*60000),o);
-        if(v.alt<min||!insideSkyWindow(v.az,v.alt)){inside=false;break}
+// Upper culmination nearest the centre of this night. Use the same sidereal
+// model and east-positive longitude as azAlt, independent of visibility.
+function exactTransit(target, night) {
+  const mid = night.midpoint;
+  const angle = normalizeAz(target.ra - place().lon - getGMST(mid) + 180) - 180;
+  return new Date(Math.round(+mid + angle * DAY / 360.98564736629));
+}
+
+function captureClock42(options = {}) {
+  const number = (key, fallback, min = 0, max = 86400) => {
+    const v = options[key];
+    return v == null || v === '' || !Number.isFinite(+v) ? fallback : clamp(+v, min, max);
+  };
+  const minutes = (key, fallback, min = 0) => Math.round(number(key, fallback, min, 1440) * 60000);
+  const sub = Math.round(number('sub', 300, .001) * 1000);
+  const every = Math.floor(number('ditherEvery', 3));
+  const settle = every ? Math.round(number('settle', 15) * 1000) : 0;
+  const focus = minutes('focus', 5);
+  const refocus = focus ? minutes('refocus', 120) : 0;
+  return {
+    sub, every, settle, cycle: sub * every + settle, focus,
+    refocus: refocus ? Math.max(60000, refocus) : 0,
+    setup: minutes('setup', 20), change: minutes('change', 5),
+    flip: minutes('flip', 10), delay: minutes('delay', 0, -1440),
+    autoFlip: options.autoFlip !== false
+  };
+}
+
+// The optimizer and detailed timeline share this clock. With no emit
+// callback we only count frames and allocate no event objects.
+function runBlock42(start, end, previousEnd, transit, c, emit) {
+  const first = previousEnd === null, prep = first ? c.setup : c.change;
+  const begin = Math.max(start - prep - c.focus, first ? -Infinity : previousEnd);
+  let t = begin + prep + c.focus;
+  if (end - t < c.sub) return 0;
+  if (emit && prep) emit(first ? 'setup' : 'change', begin, begin + prep);
+  if (emit && c.focus) emit('focus', begin + prep, t);
+
+  let frames = 0;
+  // A new acquisition already past the flip time starts on the new pier side.
+  const flipAt = c.autoFlip && transit != null ? +transit + c.delay : NaN;
+  let limit = flipAt > t && flipAt < end ? flipAt : end;
+  while (t < end) {
+    // No sub crosses a flip or the end of a window. Periodic focus follows
+    // the last sub started before it was due. Settle only BETWEEN groups.
+    let available = limit - t;
+    if (c.refocus) available = Math.min(available, c.refocus + c.sub - 1);
+    let count = Math.floor(available / c.sub);
+    if (c.settle) {
+      count = Math.floor(available / c.cycle) * c.every
+        + Math.min(c.every, Math.floor((available % c.cycle) / c.sub));
+    }
+    if (count > 0) {
+      const elapsed = count * c.sub + (c.settle ? Math.floor((count - 1) / c.every) * c.settle : 0);
+      if (emit) emit('capture', t, t + elapsed, count);
+      frames += count;
+      t += elapsed;
+      if (c.refocus && t + c.focus + c.sub <= limit &&
+          t + c.sub + (c.settle && count % c.every === 0 ? c.settle : 0) <= limit) {
+        if (emit) emit('focus', t, t + c.focus);
+        t += c.focus;
+        continue;
       }
     }
-    const fit = filterFit(o, h.moon.alt > 0 ? n.illum.fraction : 0, sep);
-    const geometry =
-      clamp((pos.alt - min) * 2 + 40) * 0.42 +
-      fit * 0.28 +
-      fr.score * 0.15 +
-      lp * 0.15;
-    const score = inside
-      ? Math.round(
-          n.known ? geometry * 0.6 + weatherQuality(h) * 0.4 : geometry,
-        )
-      : 0;
-    const ok =
-      inside &&
-      (!n.known ||
-        (h.cloud <= state.limits.cloud &&
-          h.gust <= rig().wind &&
-          h.wind <= rig().wind &&
-          h.temp - h.dew >= state.limits.dew &&
-          h.precip === 0 &&
-          h.precipProb <= 20 &&
-          score >= 60));
-    return {
-      ...h,
-      ...pos,
-      moonAlt: h.moon.alt,
-      moonSep: sep,
-      minAlt: min,
-      insideWindow: inside,
-      ok,
-      score,
-    };
-  });
-  const usable = rows.filter((x) => x.ok),
-    blocks = [];
-  for (const x of usable) {
-    let b = blocks.at(-1);
-    if (!b || +b.end !== +x.time) {
-      b = { start: x.time, duration: 0, total: 0 };
-      blocks.push(b);
-    }
-    b.duration += 0.5;
-    b.end = new Date(+x.time + STEP);
-    b.total += x.score;
-    b.avg = Math.round(b.total / (2 * b.duration));
+    if (limit === end || limit + c.flip + c.sub > end) break;
+    // The flip allowance includes recentering, settling and a fresh focus.
+    if (emit) emit('flip', limit, limit + c.flip);
+    t = limit + c.flip;
+    limit = end;
   }
-  const best = blocks.sort(
-      (a, b) => b.duration - a.duration || b.avg - a.avg,
-    )[0],
-    peak = rows.slice().sort((a, b) => b.alt - a.alt)[0];
-  const mode = n.known ? "within limits" : "visibility only";
-  return {
-    target: o,
-    rows,
-    best,
-    score: best
-      ? Math.round(best.avg * 0.86 + Math.min(14, best.duration * 3))
-      : 0,
-    hours: usable.length / 2,
-    maxAlt: peak?.alt || 0,
-    transit: peak?.time,
-    framing: fr,
-    mode,
-    reason: best
-      ? spanTime(best) + " · " + mode
-      : rows.some((x) => x.insideWindow)
-        ? "Forecast outside your limits"
-        : "No full 30-minute slot above your altitude limit inside the sky window",
-  };
+  return frames;
 }
-function summarizeNight(n) {
-  const hours = hoursForNight(n),
-    evals = DSO.map((o) => {
-      const e = evaluateTarget(o, n, hours);
-      const v = n.known ? evaluateTarget(o, { ...n, known: false }, hours) : e;
-      e.skyScore = v.score;
-      e.visible = v.best;
-      return e;
-    }).sort(
-      (a, b) =>
-        b.score - a.score || b.hours - a.hours || b.skyScore - a.skyScore,
-    );
-  return {
-    night: n,
-    hours,
-    evals,
-    chosen:
-      evals.find((e) => e.target.name === state.selectedTarget) || evals[0],
-  };
+
+function sequence42(plan, options) {
+  const c = captureClock42(options);
+  const events = [], blocks = plan.map(() => ({frames:0, netSec:0}));
+  const ms = t => t == null ? NaN : typeof t === 'string' ? Date.parse(t) : +t;
+  const ordered = plan.map((g,index) => ({
+    index, start:ms(g.start), end:ms(g.end), transit:ms(g.transit)
+  })).filter(g=>Number.isFinite(g.start+g.end) && g.end>g.start && g.end-g.start<=2*DAY)
+    .sort((a,b) => a.start-b.start);
+  let previous = null, frames = 0;
+  for (const g of ordered) {
+    const index = g.index, prior = events.length;
+    const emit = (kind, a, b, n=0) => events.push({
+      kind,index,start:new Date(a),end:new Date(b),frames:n,netSec:n*c.sub/1000
+    });
+    const count = runBlock42(g.start, g.end, previous, g.transit, c, emit);
+    if (!count) { events.length=prior; continue; }
+    blocks[index] = {frames:count,netSec:count*c.sub/1000};
+    frames += count;
+    previous = g.end;
+  }
+  if (events.length) {
+    const last = events.at(-1);
+    events.push({kind:'park',index:last.index,start:last.end,end:last.end,frames:0,netSec:0});
+  }
+  return {events,blocks,frames,netSec:frames*c.sub/1000};
 }
+
+// Weighted interval scheduling over contiguous eligible slots. Incremental
+// value is net exposure time times quality, with a small bookmark bonus and
+// a five-minute switching cost to avoid chasing marginal score differences.
+function optimize42(s, options, after) {
+  const slots = s.hours.map(h=>+h.time), n = slots.length, c = captureClock42(options);
+  const targets = s.evals.map(e=>({ e, transit: e.transit==null ? NaN : +e.transit,
+    bonus: state.bookmarks.includes(e.target.name)?4:0 }));
+  const earliest = after!=null && Number.isFinite(+after) ? +after : -Infinity;
+  const required = Math.max(0, Number(state.limits.window)||0)*3600000;
+  const tails = Array.from({length:n+1},()=>[]);
+  const best = [null];
+  function add(j, v) {
+    const pair = tails[j];
+    if(pair.length===2 && pair[1].value>=v.value)return;
+    const same=pair.findIndex(p=>p.e===v.e);
+    if(same>=0) {
+      if(pair[same].value>=v.value)return;
+      pair.splice(same,1);
+    }
+    if(!pair.length||pair[0].value<v.value)pair.unshift(v);
+    else if(pair.length===1||pair[1].value<v.value)pair[1]=v;
+    pair.length=Math.min(2,pair.length);
+  }
+  for(let i=0;i<n;i++) {
+    const start = Math.max(slots[i],earliest);
+    if(start < slots[i] + STEP) {
+      for(const {e,transit,bonus} of targets) {
+        if(!e.rows[i]?.ok)continue;
+        // Only the most recent boundary can require a different predecessor
+        // to avoid splitting a continuous run of the same target.
+        const prior=[null];
+        for(let h=i;h>0;h--){
+          const gap=start-(slots[h-1] + STEP);
+          if(gap>0 && gap>=c.change+c.focus){
+            // If this gap covers all prep, the best earlier sequence
+            // and a cold start achieve exactly the same frame count.
+            if(best[h]?.value>300000)prior[0]=best[h];
+            break;
+          }
+          const prev=tails[h].find(p=>gap>0||p.e!==e);
+          if(prev)prior.push(prev);
+        }
+        let total=0;
+        for(let j=i;j<n && e.rows[j]?.ok;j++) {
+          const t=slots[j], end=t+STEP;
+          if(j>i && t!==slots[j-1]+STEP)break;
+          total+=(end-Math.max(start,t))*(e.rows[j].score??e.score);
+          if(end-start<required)continue;
+          const quality=(.85*total/(end-start)+.15*e.score+bonus)/100;
+          for(const p of prior){
+            const count=runBlock42(start,end,p?p.end:null,transit,c);
+            if(!count)continue;
+            const value=quality*count*c.sub+(p?p.value-300000:0);
+            if(value>0)add(j+1,{value,start,end,e,p});
+          }
+        }
+      }
+    }
+    const v=tails[i+1][0];
+    best[i+1]=v&&(!best[i]||v.value>best[i].value)?v:best[i];
+  }
+  const result=[];
+  for(let a=best[n];a;a=a.p){
+    const e=a.e;
+    result.push({target:e.target.name,filter:recommendFilter(e.target),score:e.score,
+      start:new Date(a.start),end:new Date(a.end),transit:e.transit});
+  }
+  return result.reverse();
+}
+
+// Percentages in older compositions lack the original preview aspect.
+// Preserve the angular scale on save so the camera centre survives screen rotation.
+function frameCompositionMetrics() {
+  const box = $("aladinContainer");
+  return { viewFov: compositionViewFov, viewAspect: box.clientWidth / box.clientHeight || 1 };
+}
+
+function makeFrameCheck(target) {
+  const { fovW, fovH } = optics(), site = place(), w = skyWindow();
+  const saved = state.compositions?.[compositionKey(target)] || {};
+  const aspect = saved.viewAspect || 1;
+  const field = saved.viewFov || Math.max(fovW * 1.65, fovH * 1.65 * aspect,
+    target.w * 1.15 / 60, target.h * 1.15 * aspect / 60);
+  // Match the existing north-up, east-left survey's centre-offset convention.
+  const ra = normalizeAz(target.ra - ((saved.x ?? 50) - 50) * field /
+      (100 * Math.max(.15, Math.cos(rad(target.dec)))));
+  const dec = clamp(target.dec + (50 - (saved.y ?? 50)) * field / (100 * aspect), -90, 90);
+  const rotation = +saved.rotation || 0;
+  const meta = { ra, dec, rotation, fovW, fovH };
+  if (!w.enabled) return { ...meta, fits: () => true };
+
+  // Rectilinear camera. Coordinates on the sensor are direction ratios x/z,y/z.
+  const X = Math.tan(rad(fovW/2)), Y = Math.tan(rad(fovH/2));
+  const X2 = 1 + X*X, Y2 = 1 + Y*Y, diagonal = Math.sqrt(X2 + Y*Y);
+  const margin = windowMargin(w), cosM = Math.cos(rad(margin)), sinM = Math.sin(rad(margin));
+  const radius = Math.atan(Math.hypot(X,Y)) + rad(margin);
+  const cosR = Math.cos(radius), sinR = Math.sin(radius);
+  const ph = rad(site.lat), sp = Math.sin(ph), cp = Math.cos(ph);
+  const sd = Math.sin(rad(dec)), cd = Math.cos(rad(dec));
+  const cr = Math.cos(rad(rotation)), sr = Math.sin(rad(rotation));
+  const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+
+  // Maximum dot product from a unit direction to the entire spherical footprint.
+  // The closest direction is inside, on one of the finite edges, or at a corner.
+  function nearest(x,y,z) {
+    x = Math.abs(x); y = Math.abs(y);
+    if (x <= X*z && y <= Y*z) return 1;
+    const u = z + X*x, v = z + Y*y;
+    if (u*Y > X2*y) return Math.sqrt(u*u/X2 + y*y);
+    if (v*X > Y2*x) return Math.sqrt(v*v/Y2 + x*x);
+    return (u + Y*y)/diagonal;
+  }
+  function arc(a,b) {
+    const n = cross(a,b), norm = Math.hypot(...n);
+    if (norm < 1e-12) return null;
+    for(let i=0;i<3;i++) n[i] /= norm;
+    return {a,b,n,start:cross(n,a),end:cross(b,n)};
+  }
+  function nearArc(p,e,cap,width) {
+    return dot3(p,e.a) >= cap || dot3(p,e.b) >= cap ||
+      (Math.abs(dot3(p,e.n)) <= width && dot3(p,e.start) >= 0 && dot3(p,e.end) >= 0);
+  }
+  // Clip the finite obstruction arc against the four camera half-spaces.
+  // Positive combinations of the endpoints trace the shorter great-circle arc.
+  function crosses(a,b) {
+    let first=0, last=1;
+    for(let i=0;i<4;i++){
+      const k=i>>1, sign=i%2?1:-1, extent=k?Y:X;
+      const v=a[2]*extent+sign*a[k], u=b[2]*extent+sign*b[k];
+      if(v<0 && u<0)return false;
+      if(v<0)first=Math.max(first,v/(v-u));
+      if(u<0)last=Math.min(last,v/(v-u));
+      if(first>last)return false;
+    }
+    return true;
+  }
+  const areas = w.mask ?
+    (w.mask.kind==='multi'? w.mask.areas : w.mask.kind==='panorama'?[w.mask]:windowAreas(w)) : [null];
+  const outlines = areas.map(area=>{
+    if (!area) {
+      // Altitude bounds are small circles. Handle them separately from the meridians.
+      const edges = w.left===0 && w.right===360 ? [] :
+        [w.left,w.right].flatMap(a=>[arc([0,0,-1],skyRay(a,0)),arc(skyRay(a,0),[0,0,1])]);
+      return {area,edges};
+    }
+    const vertices = area.points.map(p=>skyRay(...p));
+    return {area,edges:vertices.map((p,i)=>arc(p,vertices[(i+1)%vertices.length])).filter(Boolean)};
+  });
+  const low = Math.sin(rad(w.bottom + margin)), high = Math.sin(rad(w.top - margin));
+
+  function fits(date) {
+    const h = rad(getGMST(date instanceof Date ? date : new Date(date)) + site.lon - ra);
+    const ch = Math.cos(h), sh = Math.sin(h);
+    const f = [-cd*sh,sd*cp-cd*ch*sp,sd*sp+cd*ch*cp];
+    const [az,alt] = bearingOf(f);
+    // Equatorial tracking. Positive angle rotates clockwise in the survey.
+    const west = [-ch,sh*sp,-sh*cp], north = [sd*sh,cd*cp+sd*ch*sp,cd*sp-sd*ch*cp];
+    const r = mix3(west,north,cr,-sr), u = mix3(west,north,sr,cr);
+    if (!w.mask && (!insideSkyWindow(az,alt) || -nearest(r[2],u[2],-f[2]) < low ||
+        (w.top<90 && nearest(r[2],u[2],f[2]) > high))) return false;
+    const camera = v=>[dot3(v,r),dot3(v,u),dot3(v,f)];
+    let corners;
+    opening: for(const {area,edges} of outlines) {
+      // Do not join disconnected windows just because each corner is visible.
+      if(area && !skyContains(area,az,alt,0)) continue;
+      for(const e of edges) {
+        if(!nearArc(f,e,cosR,sinR)) continue;
+        const a = camera(e.a), b = camera(e.b);
+        if(crosses(a,b)) continue opening;
+        if(!margin) continue;
+        // For disjoint finite great-circle segments the closest pair includes
+        // at least one endpoint. Test both directions to apply angular clearance.
+        if(nearest(...a) >= cosM || nearest(...b) >= cosM) continue opening;
+        corners ||= [[X,Y],[X,-Y],[-X,Y],[-X,-Y]].map(([x,y])=>
+          mix3(f,mix3(r,u,x,y),1/diagonal,1/diagonal));
+        for(const q of corners) if(nearArc(q,e,cosM,sinM)) continue opening;
+      }
+      return true;
+    }
+    return false;
+  }
+  return {...meta, fits};
+}
+
+// Visibility and weather are independent. The ranked views share rank42() and
+// never feed a visibility fallback to the automatic scheduler.
+function captureOptions(){
+ return {sub:rig().filter==='siioiii'?600:300,ditherEvery:3,settle:15,setup:20,focus:5,refocus:120,change:5,flip:10,delay:0,autoFlip:true,fullFrame:true,...rig().timing42}
+}
+function saveOptions42(next){
+ const limits={sub:[1,3600],ditherEvery:[0,50],settle:[0,600],setup:[0,180],focus:[0,60],refocus:[0,360],change:[0,60],flip:[1,60],delay:[0,60]};
+ const values={...captureOptions(),...next};
+ for(const [key,[a,b]] of Object.entries(limits)){
+   const v=Number(values[key]);
+   if(!Number.isInteger(v)||v<a||v>b)return false;
+   values[key]=v
+ }
+ if(typeof values.fullFrame!=='boolean'||typeof values.autoFlip!=='boolean')return false;
+ rig().timing42=values;save();renderAll();return true
+}
+function fmtM42(minutes) {
+ const m=Math.round(minutes),h=Math.floor(m/60),r=m%60;
+ return (h?h+say('h',' ש׳'):'')+(r||!h?(h?' ':'')+r+say('m',' דק׳'):'')
+}
+const rank42=e=>e.best?e.score:e.skyScore;
+function rankKind42(e){
+ return (e.best&&e.forecast)?say('Forecast','תחזית'):say('Visibility','נראות')
+}
+function rankScore42(e){return rank42(e)||'—'}
+function captureRanges42(rows,flag) {
+ const groups=[];
+ for(const x of rows)if(x[flag]){
+    const k=flag==='ok'?x.score:x.skyQuality;
+    let b=groups.at(-1);
+    if(!b|| +b.end!==+x.time){b={start:x.time,duration:0,total:0};groups.push(b)}
+    b.duration+=.5;b.end=new Date(+x.time+STEP);b.total+=k;b.avg=Math.round(b.total/(2*b.duration))
+ }
+ return groups
+}
+function bestGroup42(groups){return groups.reduce((a,b)=>!a||b.duration>a.duration||b.duration===a.duration&&b.avg>a.avg?b:a,null)}
+function rated42(groups,sec){
+ const best=bestGroup42(groups);
+ if(!best)return 0;
+ return Math.max(1,Math.round(.78*best.avg+Math.min(14,3*best.duration)+Math.min(8,sec/1800)))
+}
+function inWeather42(h) {
+ return h.cloud<=state.limits.cloud&&h.wind<=rig().wind&&h.gust<=rig().wind&&h.temp-h.dew>=state.limits.dew&&h.precip===0&&h.precipProb<=20
+}
+const windowTracks42=new Map();
+function traceNight42(o,n) {
+ const w=skyWindow(),r=rig(),site=place(),limit=state.limits.minAlt;
+ const key=[o.id,+n.dusk,+n.dawn,site.lat,site.lon,limit,r.id,r.focal,r.sensorW,r.sensorH,w.enabled,JSON.stringify(state.compositions?.[compositionKey(o)])].join('|');
+ const prev=windowTracks42.get(key);
+ if(prev&&prev.win===site.window)return prev;
+ const count=Math.max(0,Math.floor((n.dawn-n.dusk)/60000)),ticks=new Uint8Array(count),sensor=w.enabled?makeFrameCheck(o):null;
+ let seen=0,clear=0;
+ const d=new Date(n.dusk);
+ for(let i=0;i<count;i++){
+   d.setTime(+n.dusk+i*60000+30000);
+   const v=azAlt(d,o);
+   if(v.alt<limit||!insideSkyWindow(v.az,v.alt))continue;
+   seen++;ticks[i]=1;
+   if(!sensor||sensor.fits(d)){ticks[i]=2;clear++}
+ }
+ const out={win:site.window,ticks,seen,clear};
+ if(windowTracks42.size>840)windowTracks42.delete(windowTracks42.keys().next().value);
+ windowTracks42.set(key,out);return out
+}
+function traceSpans42(e,required){
+ const result=[];
+ let active=null;
+ const track=e.track;
+ for(let i=0;i<track.ticks.length;i++){
+   if(track.ticks[i]<required){active=null;continue}
+   if(!active){active={start:new Date(+e.dusk+i*60000)};result.push(active)}
+   active.end=new Date(+e.dusk+(i+1)*60000)
+ }
+ return result.map(spanTime).join(' / ')||'—'
+}
+function estimate42(groups,o,transit,opt){
+ if(!groups.length)return {frames:0,netSec:0,events:[]};
+ return sequence42(groups.map(b=>({start:b.start,end:b.end,target:o.name,filter:recommendFilter(o),transit})),opt)
+}
+function evaluateTarget(o,n,hs) {
+ const fr=framing(o),lp=lightPollutionFit(o),min=state.limits.minAlt,opt=captureOptions(),track=traceNight42(o,n);
+ const transit=exactTransit(o,n);
+ const peakTime=new Date(clamp(+transit,+n.dusk,+n.dawn));
+ const peak=[peakTime,n.dusk,n.dawn].map(time=>({time,...azAlt(time,o)})).sort((a,b)=>b.alt-a.alt)[0];
+ const rows=hs.map((h,index)=>{
+   const pos=azAlt(h.time,o),sep=separation(pos,h.moon);
+   let centre=true,frame=true;
+   for(let i=index*30;i<(index+1)*30;i++){
+     if(track.ticks[i]<1)centre=false;
+     if(track.ticks[i]<2)frame=false
+   }
+   const inside=opt.fullFrame?frame:centre;
+   const fit=filterFit(o,h.moon.alt>0?n.illum.fraction:0,sep);
+   const glare=h.moon.alt>0?n.illum.fraction*clamp((90-sep)/90,0,1)*(o.signal==='broadband'?30:13):0;
+   const skyQuality=inside?Math.round(clamp(clamp((pos.alt-min)*2+40)*.35+fit*.26+fr.score*.14+lp*.13+(frame?12:4)-glare,1,100)):0;
+   const quality=n.known&&h.complete?Math.round(.65*skyQuality+.35*weatherQuality(h)):skyQuality;
+   const ok=inside&&(!n.known||(h.complete&&inWeather42(h)));
+   return {...h,...pos,moonAlt:h.moon.alt,moonSep:sep,minAlt:min,insideWindow:inside,centre,frame,skyQuality,score:inside?quality:0,ok}
+ });
+ const visibleGroups=captureRanges42(rows,'insideWindow'),availableGroups=n.known?captureRanges42(rows,'ok'):visibleGroups;
+ const best=bestGroup42(availableGroups),visible=bestGroup42(visibleGroups);
+ const predicted=estimate42(visibleGroups,o,transit,opt),actual=n.known?estimate42(availableGroups,o,transit,opt):predicted;
+ const score=rated42(availableGroups,actual.netSec),skyScore=rated42(visibleGroups,predicted.netSec);
+ const mode=n.known?'within limits':'visibility only';
+ const reason=best?spanTime(best)+' · '+mode:visible?'Forecast outside your limits':track.seen>=30&&opt.fullFrame&&track.clear<track.seen?say('No full-frame slot','אין מקטע לכל הפריים'):'No full 30-minute slot above your altitude limit inside the sky window';
+ return {target:o,rows,best,visible,skyScore,score,hours:rows.filter(x=>x.ok).length/2,maxAlt:peak.alt,peakAt:peak.time,transit,framing:fr,mode,reason,forecast:n.known,track,dusk:n.dusk,visibleGroups,availableGroups,estimate:best?actual:predicted,moonPct:Math.round(100*n.illum.fraction)}
+}
+function summarizeNight(n){
+ const hours=hoursForNight(n);
+ const evals=DSO.map(o=>evaluateTarget(o,n,hours)).sort((a,b)=>Number(!!b.best)-Number(!!a.best)||rank42(b)-rank42(a)||b.estimate.netSec-a.estimate.netSec||b.track.seen-a.track.seen);
+ return {night:n,hours,evals,chosen:evals.find(e=>e.target.name===state.selectedTarget)||evals[0]}
+}
+
+function viewAll42(){
+ $('targetSearch').value='';
+ $('targetType').value='all';
+ $('bookmarksOnly').checked=false;
+ switchView('targets')
+}
+function metric42(label,value){
+ return '<div><small>'+label+'</small><strong>'+value+'</strong></div>'
+}
+function intervals42(e){
+ const count=e.track.ticks.length;
+ if(!count)return '';
+ let lines='';
+ function add(a,b,k){
+   lines+='<i class="'+k+'" style="left:'+100*a/count+'%;width:'+100*(b-a)/count+'%"></i>'
+ }
+ for(let start=0;start<count;){
+   let j=start+1;
+   while(j<count&&e.track.ticks[j]===e.track.ticks[start])j++;
+   if(e.track.ticks[start])add(start,j,e.track.ticks[start]===2&&skyWindow().enabled?'frame42':'centre42');
+   start=j
+ }
+ if(e.forecast)for(const b of e.availableGroups)add((b.start-e.dusk)/60000,(b.end-e.dusk)/60000,'ok42');
+ return '<div class="r42bar" dir="ltr" aria-hidden="true">'+lines+'</div>'
+}
+function warn42(e){
+ if(!e.track.seen)return say('Outside your window or too low','מחוץ לחלון או נמוך מדי');
+ if(!e.visible)return captureOptions().fullFrame&&e.track.clear<e.track.seen?say('No full 30 min with the whole frame clear','אין חצי שעה מלאה לכל הפריים'):say('No full 30-minute slot','אין מקטע מלא של חצי שעה');
+ if(!e.best){
+   const rr=e.rows.filter(x=>x.insideWindow&&x.complete);
+   if(!rr.length)return say('Incomplete forecast','תחזית חלקית');
+   const why=[];
+   if(rr.some(x=>x.cloud>state.limits.cloud))why.push(say('clouds','עננות'));
+   if(rr.some(x=>x.wind>rig().wind||x.gust>rig().wind))why.push(say('wind','רוח'));
+   if(rr.some(x=>x.temp-x.dew<state.limits.dew))why.push(say('dew','טל'));
+   if(rr.some(x=>x.precip>0||x.precipProb>20))why.push(say('rain','גשם'));
+   return say('Weather blocked','מזג האוויר חוסם')+' · '+why.join(', ')
+ }
+ if(!e.estimate.frames)return say('Exposure too long for these slots','החשיפה ארוכה מדי למקטעים');
+ return ''
+}
+function netLabel42(e){
+ return e.forecast&&!e.best?say('If clear','אם יתבהר'):say('Est. exposure','זמן צילום משוער')
+}
+function rankCard42(e){
+ const o=e.target, mark=state.bookmarks.includes(o.name),best=e.best||e.visible,warn=warn42(e);
+ return `<article data-verbatim class="card target-card rk42" data-id="${o.id}">
+ ${previewButton(o,true)}
+ <div class="rk42name"><span class="pill">${tr(o.type)}</span>
+ <h3><button type="button">${tr(o.name)}</button></h3>
+ <small>${tr(recommendFilter(o))} · ${tr(e.framing.label)}</small></div>
+ <div class="rk42end"><button class="bookmark" data-bookmark="${o.id}" aria-pressed="${mark}" aria-label="${say('Bookmark','שמירה במועדפים')}">${mark?'★':'☆'}</button>
+ <div class="target-score" data-kind="${e.best&&e.forecast?'wx':'sky'}">${rankScore42(e)}</div>
+ <small>${rank42(e)?rankKind42(e):say('No slot','אין מקטע')}</small></div>
+ <div class="rk42info">
+ ${intervals42(e)}<div class="r42grid">
+ ${metric42(say('Centre visible','מרכז גלוי'),fmtM42(e.track.seen))}
+ ${metric42(say('Whole frame','פריים מלא'),skyWindow().enabled?fmtM42(e.track.clear):say('Map off','מפה כבויה'))}
+ ${metric42(netLabel42(e),fmtM42(e.estimate.netSec/60))}</div>
+ ${best?'<div class="r42line"><bdi dir="ltr">'+spanTime(best)+'</bdi><span>'+e.estimate.frames+' × '+captureOptions().sub+say('s',' שנ׳')+'</span></div>':''}
+ ${warn?'<p class="rk42warn">'+warn+'</p>':''}</div></article>`
+}
+function rankIntro42(){
+ const s=nights[0], n=s.night, blocked=n.known&&!s.evals.some(e=>e.best)&&s.evals.some(e=>e.visible);
+ const title=blocked||!n.known?say('Visibility ranking','דירוג נראות'):say('Forecast ranking','דירוג לפי התחזית');
+ $('rankIntro42').innerHTML='<b>'+title+'</b> · '+(blocked?say('No interval meets the forecast limits. Scores and exposure estimates assume clear skies.','אין מקטע שעומד במגבלות התחזית. הציונים וזמני הצילום מניחים שמיים נקיים.'):n.known?say('Weather-qualified targets first. Visibility scores ignore weather.','מטרות שעומדות במגבלות תחילה. ציוני הנראות אינם כוללים מזג אוויר.'):say('No current forecast. Check the weather before imaging.','אין תחזית עדכנית. בדקו את מזג האוויר לפני הצילום.'))+
+ (n.partial?say(' Partial forecast.',' תחזית חלקית.'):'')+
+ '<div class="rk42legend"><span>'+say('Centre','מרכז')+'</span><span '+(skyWindow().enabled?'':'hidden')+'>'+say('Full frame','פריים מלא')+'</span>'+(n.known?'<span>'+say('Within limits','במגבלות')+'</span>':'')+
+ '<bdi dir="ltr">'+siteFmt(n.dusk)+' – '+siteFmt(n.dawn)+'</bdi></div>';
+ $('rankIntro42').classList.toggle('blocked',blocked);
+ $('planButton').textContent=say('Optimize night','תכנון מיטבי')
+}
+function details42(e){
+ const o=e.target, options=captureOptions(), best=e.best||e.visible, warn=warn42(e);
+ const n=nights[0].night;
+ const sel=e.rows.filter(x=>e.best?x.ok:x.insideWindow), above=sel.filter(x=>x.moonAlt>0);
+ const angle=above.length?round(Math.min(...above.map(x=>x.moonSep)))+'°':sel.length?say('Below horizon','מתחת לאופק'):'—';
+ const flip=new Date(+e.transit+options.delay*60000);
+ const when=flip>=n.dusk&&flip<n.dawn&&options.autoFlip?siteFmt(flip):options.autoFlip?say('Outside darkness','מחוץ לחשכה'):say('Off','כבוי');
+ const metrics=makeFrameCheck(o),m=options.fullFrame&&skyWindow().enabled;
+ const wt=sel.filter(x=>x.complete),wx=wt.length?Math.round(wt.reduce((v,x)=>v+x.cloud,0)/wt.length)+'% · '+round(Math.max(...wt.map(x=>x.gust)))+say(' km/h',' קמ״ש'):'—';
+ return `<div data-verbatim class="rk42detail"><p class="eyebrow">${tr(o.type)}</p><h2>${tr(o.name)}</h2>
+ ${previewButton(o,false)}
+ <p class="rk42rank">${rank42(e)?rankKind42(e)+' · <bdi>'+rank42(e)+'/100</bdi>':say('No ranked interval','אין מקטע לדירוג')}</p>
+ <p>${tr(e.framing.label)} · ${tr(recommendFilter(o))}</p>
+ <p class="muted">${say('Peak','שיא')} ${round(e.maxAlt)}° · ${siteFmt(e.peakAt)}</p>
+ ${warn?'<p class="rk42warn">'+warn+'</p>':''}
+ <div class="r42metrics">
+ ${metric42(say('Centre visible','מרכז גלוי'),fmtM42(e.track.seen))}
+ ${metric42(say('Whole frame clear','פריים מלא גלוי'),skyWindow().enabled?fmtM42(e.track.clear):say('Map off','מפה כבויה'))}
+ ${metric42(say('Weather-qualified','בתנאי התחזית'),e.forecast?fmtM42(e.hours*60):'—')}
+ ${metric42(netLabel42(e),e.estimate.frames+' × '+options.sub+say('s',' שנ׳')+' · '+fmtM42(e.estimate.netSec/60))}
+ ${metric42(say('Moon · closest when up','ירח · מרחק מזערי כשהוא גלוי'),e.moonPct+'% · '+angle)}
+ ${metric42(say('Mean clouds · peak gust','עננות ממוצעת · שיא משב'),wx)}
+ ${metric42(say('Upper transit','מעבר במרידיאן'),siteFmt(e.transit))}
+ ${metric42(say('Flip if tracking','היפוך בזמן מעקב'),when)}
+ ${metric42(say('Object size','גודל המטרה'),o.w+'′ × '+o.h+'′')}
+ ${metric42(say('Field of view','שדה ראייה'),round(metrics.fovW,2)+'° × '+round(metrics.fovH,2)+'°')}
+ </div><div class="rk42times">
+ <b>${say('Visible centre','מרכז גלוי')}</b> <bdi dir="ltr">${traceSpans42(e,1)}</bdi><br>
+ ${skyWindow().enabled?'<b>'+say('Full frame','פריים מלא')+'</b> <bdi dir="ltr">'+traceSpans42(e,2)+'</bdi><br>':''}
+ <b>${e.forecast&&!e.best?say('Best if clear','מיטבי אם יתבהר'):say('Best interval','מקטע מיטבי')}</b> <bdi dir="ltr">${best?spanTime(best):'—'}</bdi>
+ </div>
+ <p class="rk42fine">${m?say('Full-frame clearance required.','נדרש פריים מלא פנוי.'):say('Target centre only.','מרכז המטרה בלבד.')} ${say('The map is sampled every minute. Exposure totals use complete 30-minute slots for the entire night, including time already passed, minus configured overheads.','המפה נבדקת בכל דקה. סך החשיפות מבוסס על מקטעים מלאים של חצי שעה לאורך הלילה כולו, כולל זמן שכבר עבר, בניכוי זמני התפעול.')}</p>
+ <p class="rk42fine">${say('Equatorial tracking · saved frame angle','מעקב משווני · זווית הפריים השמורה')} ${round(metrics.rotation)}° · ${say('Check boundaries and flip timing on the mount.','בדקו את הגבולות ואת תזמון ההיפוך בחצובה.')}</p>
+ <div class="awShortcuts">${skyLinks(o.id,'targetDialog')}</div><button type="button" class="primary wide" id="selectTarget">${say('Use as selected target','בחירת מטרה זו')}</button></div>`
+}
+
 const spanTime = (b) =>
   b ? siteFmt(b.start) + " – " + siteFmt(b.end) : "No window";
 function selectObject(id) {
@@ -8049,51 +8737,7 @@ function selectObject(id) {
   switchView("dashboard");
   renderAll();
 }
-function buildPlan() {
-  const s = nights[0],
-    a = s.hours,
-    N = a.length,
-    k = Math.max(1, Math.ceil(state.limits.window * 2)),
-    dp = Array(N + 1).fill(0),
-    choice = [];
-  for (let i = N - 1; i >= 0; i--) {
-    dp[i] = dp[i + 1];
-    for (const e of s.evals) {
-      let sum = -65;
-      for (let j = i; j < N && e.rows[j].ok; j++) {
-        sum +=
-          e.rows[j].score + (state.bookmarks.includes(e.target.name) ? 6 : 0);
-        if (j - i + 1 >= k && sum + dp[j + 1] > dp[i]) {
-          dp[i] = sum + dp[j + 1];
-          choice[i] = { e, j };
-        }
-      }
-    }
-  }
-  const list = [];
-  for (let i = 0; i < N; ) {
-    if (!choice[i]) {
-      i++;
-      continue;
-    }
-    const { e, j } = choice[i];
-    list.push({
-      target: e.target.name,
-      start: a[i].time,
-      end: new Date(+a[j].time + STEP),
-      filter: recommendFilter(e.target),
-      score: e.score,
-      transit: e.transit,
-    });
-    i = j + 1;
-  }
-  if (!list.length)
-    return toast("No interval meets the minimum session length");
-  state.currentPlan = list;
-  state.currentPlanDate = planKey();
-  renderPlan();
-  if (!list.length) toast("No interval meets the minimum session length");
-}
+
 let surveyStarted = false;
 function loadSurvey(target) {
   if (surveyStarted) return;
@@ -8116,7 +8760,7 @@ function renderDashboard(s) {
   const e = s.chosen,
     n = s.night,
     o = e.target,
-    blocked = n.known && !s.evals[0].best && s.evals[0].visible,
+    blocked = n.known && !e.best && !!e.visible,
     m = Math.round(n.illum.fraction * 100);
   $("where").textContent = place().name;
   $("setup").textContent = rig().name;
@@ -8146,7 +8790,7 @@ function renderDashboard(s) {
     ]),
   ].join("   ·   ");
   $("peak").textContent =
-    Math.round(e.maxAlt) + "°" + (e.transit ? " at " + siteFmt(e.transit) : "");
+    Math.round(e.maxAlt) + "°" + (e.peakAt ? " at " + siteFmt(e.peakAt) : "");
   $("illum").textContent = m + "%";
   $("windowName").textContent = blocked
     ? "Visibility only"
@@ -8171,7 +8815,8 @@ function renderDashboard(s) {
       ? " Next usable night"
       : " No interval";
   $("addNow").querySelector("svg").style.display = e.best ? "" : "none";
-  $("topLabel").lastChild.textContent = blocked
+  $("awOptimize42").textContent=state.selectedDate===localNight()?say("Optimize tonight","תכנון להלילה"):say("Optimize this night","תכנון ללילה הנבחר");
+  $("topLabel").lastChild.textContent = !n.known||!s.evals[0].best
     ? " Visibility ranking"
     : " Top targets";
   $("lead").nextElementSibling?.remove();
@@ -8206,7 +8851,7 @@ function renderDashboard(s) {
     .slice(0, 4)
     .map(
       (x) =>
-        `<button class="pick ${x === e ? "current" : ""}" onclick="selectObject(${x.target.id})"><img src="${embeddedPhotos[x.target.id]}" width="47" height="47" alt=""><span>${shortName(x.target)}<small>${code(x.target)} &nbsp;·&nbsp; ${x.best ? round(x.best.duration, 1) + " h" : x.visible ? x.visible.duration + " h visible" : "Unavailable"}</small></span><b title="Suitability out of 100">${blocked ? x.skyScore : x.score}</b></button>`,
+        `<button class="pick ${x === e ? "current" : ""}" onclick="selectObject(${x.target.id})"><img src="${embeddedPhotos[x.target.id]}" width="47" height="47" alt=""><span>${shortName(x.target)}<small>${code(x.target)} &nbsp;·&nbsp; ${x.best||x.visible?fmtM42((x.best||x.visible).duration*60)+" · "+rankKind42(x):tr("Unavailable")}</small></span><b title="Suitability out of 100">${rankScore42(x)}</b></button>`,
     )
     .join("");
   $("look").onclick = () => gallery(o.id);
@@ -8215,13 +8860,17 @@ function renderDashboard(s) {
   skyLaunch(e);
   renderMainWindow(e);
   drawGraph(e, n);
+  if(skyWindow().enabled){
+    const full=captureOptions().fullFrame;
+    $("mainWindowTarget").textContent=tr(o.name)+" · "+(full?say("Whole frame","פריים מלא"):say("Centre","מרכז"))+" · "+traceSpans42(e,full?2:1)
+  }
   $("forecast").onclick = () => {
     $("conditionsBody").innerHTML =
       `<p>${escapeText(place().name)} · ${weather.timezone} · ${$("freshness").textContent}</p><p class="muted">Scores combine altitude, Moon separation, filter, framing, light pollution and interval length. Forecasts also apply your cloud, wind and dew limits. Visibility alone does not account for weather.</p><table><thead><tr><th>Time</th><th>Alt</th><th>Az</th><th>Moon gap</th>${n.known ? "<th>Cloud</th><th>Gust km/h</th><th>Temp °C</th><th>Dew gap °C</th>" : ""}</tr></thead><tbody>` +
       e.rows
         .map(
           (x) =>
-            `<tr class="${x.ok ? "ok" : ""}"><td>${siteFmt(x.time)}</td><td>${round(x.alt)}°</td><td>${round(x.az)}°</td><td>${round(x.moonSep)}°</td>${n.known ? `<td>${x.cloud}%</td><td>${x.gust}</td><td>${x.temp}</td><td>${round(x.temp - x.dew, 1)}</td>` : ""}</tr>`,
+            `<tr class="${x.ok ? "ok" : ""}"><td>${siteFmt(x.time)}</td><td>${round(x.alt)}°</td><td>${round(x.az)}°</td><td>${round(x.moonSep)}°</td>${n.known&&!x.complete ? '<td colspan="4">—</td>' : n.known ? `<td>${x.cloud}%</td><td>${x.gust}</td><td>${x.temp}</td><td>${round(x.temp - x.dew, 1)}</td>` : ""}</tr>`,
         )
         .join("") +
       "</tbody></table>";
@@ -8239,7 +8888,7 @@ function renderDashboard(s) {
 }
 
 function previewButton(o, list) {
-  return `<button class="skyPhoto" aria-label="Preview ${o.name}" onclick="gallery(${o.id},${list})"><img src="${embeddedPhotos[o.id]}" width="640" height="640" loading="${list ? "lazy" : "eager"}" alt="DSS2 field around ${o.name}"><span>${list ? "↗" : "DSS2 · Enlarge ↗"}</span></button>`;
+  return `<button class="skyPhoto" aria-label="${say('Preview','תצוגה מקדימה')} ${tr(o.name)}" onclick="gallery(${o.id},${list})"><img src="${embeddedPhotos[o.id]}" width="640" height="640" loading="${list ? "lazy" : "eager"}" alt="${say('DSS2 field around','שדה DSS2 סביב')} ${tr(o.name)}"><span>${list ? "↗" : say("DSS2 · Enlarge ↗","DSS2 · הגדלה ↗")}</span></button>`;
 }
 function gallery(id, filtered = false) {
   const dlg = $("gallery"),
