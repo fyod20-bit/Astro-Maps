@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#07111f">
   <title>AstroWindow Planner</title>
-<meta name="application-version" content="5.0.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Plan your night of astrophotography. Map your visible sky, rank targets and frame a shot with your telescope and camera.">
+<meta name="application-version" content="5.1.0">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA3MTExZiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMjU2IDc1djM2Mk03NSAyNTZoMzYyIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii40NSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjciIGZpbGw9IiNmOGZhZmMiLz4KICA8cGF0aCBkPSJNMzUwIDEyNmwxMiAyNyAyNyAxMi0yNyAxMi0xMiAyNy0xMi0yNy0yNy0xMiAyNy0xMnoiIGZpbGw9IiNmYWNjMTUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   
@@ -3680,12 +3682,71 @@ html[dir=rtl] #phd5 :is(#phdStats,#phdInfo) strong{text-align:right}
  #mapDialog .map-search{min-width:0;grid-template-columns:minmax(0,1fr) auto}
  #mapDialog .map-search input{min-width:0}
 }
-</style></head><body>
-<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 5.0.0 · Loading sky data…</div>
+</style><style>
+:where(a,button,select,input,summary,textarea,[tabindex]):focus-visible{outline:3px solid #b3e9ff!important;outline-offset:2px}
+#skip51{position:fixed;z-index:9999;top:-220px;inset-inline-start:14px;color:#171126;background:#d8c9ff;border-radius:12px;padding:12px}
+#skip51:focus{top:12px}
+#main51:focus{outline:none!important}
+.bar #guide51,.bar #music51{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:35px;min-width:35px;border:1px solid #303648;border-radius:9px;color:#d8ccff;background:#141927;text-decoration:none;font-size:13px;font-weight:600}
+.bar #guide51{padding:0 11px}
+#music51 svg,#guide51 svg{width:18px;height:18px}
+.bar #music51.on51{background:#133332;color:#86f5d7;border-color:#34796b}
+.bar #music51:hover,.bar #guide51:hover{border-color:#c8afff}
+#links51{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 21px;margin-top:28px;padding:14px 0 0;border-top:1px solid var(--line)}
+#links51 a,#links51 button,#links51 small{display:inline-flex;align-items:center;min-height:38px;font:500 13px Inter,sans-serif;text-decoration:none;color:#c6cbe1;padding:0}
+#links51 small{color:#a7aec5;font-size:12px}#links51 button{color:#c5acfd}
+#links51 a:hover,#links51 button:hover{text-decoration:underline}
+#intro51:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:13px;padding:15px 18px;margin:17px 0 0;border:1px solid #3d385c;border-radius:17px;background:linear-gradient(115deg,#1b1d35,#111724)}
+#intro51>div:first-child,.track51,.volume51,.top51,.buttons51,#play51{display:flex;gap:12px;align-items:center}
+#intro51>div:first-child>svg{flex:none;color:#b9a3ff}
+#intro51 p,#privacy51 p,.choice51 small,.track51 small{display:block;color:#bfcae1;line-height:1.53;font-size:13px;margin:4px 0 0;font-weight:400}
+#intro51 a,#privacy51 a{color:#cdbaff;text-underline-offset:3px}
+#intro51 b,.choice51 b{font-weight:650;font-size:14px}
+.buttons51{gap:8px;flex:none}
+.buttons51 button,#netSurvey51,#allowMap51,#play51{font-size:13px;min-height:42px;border-radius:10px;padding:8px 14px}
+#intro51 .buttons51 button{color:#dacbff;background:#242640;border-color:#494868}
+#intro51 .buttons51 button:hover{background:#323456}
+#privacy51{background:#101421;width:min(590px,95vw);max-height:90dvh;padding:0 20px 18px;overscroll-behavior:contain;scrollbar-width:thin}
+.top51{position:sticky;top:0;z-index:1;background:#101421;justify-content:space-between;padding:16px 0 8px}
+.top51 h2{margin:0;font-size:23px;letter-spacing:-.025em}
+#exit51{display:grid;place-items:center;padding:6px}
+#privacy51 .choice51{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#171e2e;border:1px solid #31384b;border-radius:13px;margin:11px 0 0;cursor:pointer;color:var(--text)}
+#privacy51 .choice51:has(:checked){border-color:#6c64a2;background:#1d2039}
+#privacy51 .choice51.hint51{border-color:#bfa6ff}
+.choice51 input{flex:none;width:21px;height:21px;accent-color:#bda3ff;margin:1px 0}
+#privacy51 .buttons51{display:grid;grid-template-columns:1fr 1fr;margin-top:14px}
+#privacy51 details{margin-top:17px;border-top:1px solid var(--line)}
+#privacy51 summary{padding:14px 0 5px;color:#c6c8ea;cursor:pointer;font-weight:600;font-size:13px}
+#erase51{color:#ffb3b3;border-color:#663949}
+.track51{background:radial-gradient(ellipse at top left,#352a5c,transparent 68%),#181e30;border-radius:16px;padding:18px;margin:5px 0 20px}
+.track51 b{font-size:17px}
+.album51{display:grid;place-items:center;flex:none;width:48px;height:48px;color:#e0caff;background:#d4bbff12;border:1px solid #c8a8ff49;border-radius:50%}
+#play51{justify-content:center;margin-inline-start:auto;min-width:110px;gap:6px}
+#play51 svg{width:18px;fill:currentColor;stroke:none}
+#panel5 .volume51{display:flex;align-items:center;margin:10px 0 14px;font-size:14px;color:#dbdcf4}
+#volume51{width:auto;min-width:0;flex:1;accent-color:#bda3ff;padding:0}
+#level51{min-width:40px;font-variant-numeric:tabular-nums}
+#aladinView img{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:auto;max-height:none;max-width:none}
+#netSurvey51[hidden],#manualMap51[hidden],#mapDialog.manual51 :is(.map-search,.map-coordinates,#locationMap,#lpControls5,.map-search+p){display:none!important}
+#manualMap51:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}#manualMap51 button{grid-column:1/-1}
+#atlas5 #a5indicator{border:none;min-height:30px;font:inherit;color:#d6c8ff;max-width:94%}
+@media(max-width:1190px){.bar #guide51{padding:0}.bar #guide51 span{display:none}.bar .actions{gap:5px}.bar .bottom-nav{gap:4px}.bar .bottom-nav button{padding-inline:7px}}
+@media(min-width:891px) and (max-width:1020px){.bar .brand{font-size:18px}.bar .bottom-nav button{gap:4px;font-size:12px;padding-inline:4px}.bar .bottom-nav svg{width:16px}}
+@media(max-width:800px){#intro51:not([hidden]){display:block;padding:14px;margin-top:13px}#intro51>div:first-child{align-items:flex-start;gap:9px}#intro51>div:first-child svg{width:18px;height:18px}#intro51 .buttons51{margin-top:11px}#intro51 .buttons51 button{flex:1;padding-inline:5px}#links51{gap:2px 17px}}
+@media(max-width:550px){#privacy51{padding:0 13px 15px}#privacy51 .choice51{padding:11px;gap:9px}.track51{display:grid;grid-template-columns:40px auto;padding:14px}.album51{width:40px;height:40px}#play51{grid-column:1/-1;width:100%}.bar .actions{gap:4px}}
+@media(max-width:420px){.bar .brand{font-size:17px;gap:5px}.bar .brand svg{width:28px;height:28px}}
+@media(max-width:363px){.bar .brand{font-size:15px;letter-spacing:-.6px}.bar .brand svg{width:23px;height:23px}.bar .actions button,.bar #guide51,.bar #music51{min-width:32px;width:32px}.bar{gap:3px}}
+@media(max-width:319px){.bar .brand{font-size:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation-duration:.001ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+#manualMap51 label,#manualMap51 input{min-width:0;width:100%}
+#netSurvey51{margin:12px 0 5px}
+@media(max-width:340px){.bottom-nav button{padding-inline:0}}
+</style></head><body><a id="skip51" data-verbatim href="#main51"></a>
+<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 5.1.0 · Loading sky data…</div>
 <script>
 function bootError(err){
  const box=document.getElementById("bootStatus");
- if(!box.hidden)box.textContent="AstroWindow 5.0.0 · "+String(err?.message||err).slice(0,170);
+ if(!box.hidden)box.textContent="AstroWindow 5.1.0 · "+String(err?.message||err).slice(0,170);
 }
 window.addEventListener("error",e=>bootError(e.error||e.message));
 window.addEventListener("unhandledrejection",e=>bootError(e.reason));
@@ -3825,7 +3886,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
   <circle cx="12" cy="13" r="2" />
 </svg>
  <span>Rig</span></button></nav>
-<div class="actions"><button id="redButton" title="Red light mode"><!-- @license lucide-static v1.92.0 - ISC -->
+<div class="actions"><a data-verbatim id="guide51" href="./guide.html" aria-label="Guide"></a><button data-verbatim id="music51" aria-haspopup="dialog" aria-label="Stargazing music"></button><button id="redButton" title="Red light mode"><!-- @license lucide-static v1.92.0 - ISC -->
 <svg
   class="lucide lucide-moon"
   xmlns="http://www.w3.org/2000/svg"
@@ -3859,7 +3920,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
   <path d="M8 16H3v5" />
 </svg>
 </button><button id="langButton" title="Switch to Hebrew"></button></div></div></header>
-<main>
+<main id="main51" tabindex="-1"><aside id="intro51" data-verbatim hidden></aside>
 <div class="tools"><button id="placeButton"><!-- @license lucide-static v1.92.0 - ISC -->
 <svg
   class="lucide lucide-map-pin"
@@ -4258,7 +4319,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
       </article>
       <article class="card"><p class="eyebrow">SCORING LIMITS</p><div class="form-grid"><label>Minimum target altitude (°)<input id="minTargetAlt" type="number" min="0" max="80"></label><label>Preferred cloud ≤ %<input id="cloudLimit" type="number"></label><label>Dew warning gap °C<input id="dewLimit" type="number" step=".5"></label><label>Minimum window hours<input id="windowLimit" type="number" step=".5"></label></div></article>
     </section>
-  </main>
+  <footer id="links51" data-verbatim></footer></main><dialog data-verbatim id="privacy51" aria-labelledby="privacyTitle51"></dialog>
 
 <dialog id="sweep" aria-labelledby="panHeading" data-verbatim>
   <div class="traceHead">
@@ -4425,9 +4486,9 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
 </form>
 <small id="tracePrivacy"></small>
 </dialog>
-<dialog id="conditions"><button class="dialog-close" onclick="this.parentNode.close()">×</button><h2>Observing conditions</h2><div id="conditionsBody"></div></dialog>  <dialog id="targetDialog"><button id="closeDialog" class="dialog-close">×</button><div id="targetDetail"></div><section class="composition"><div class="section-head"><div><p class="eyebrow">COMPOSITION PREVIEW</p><h3>Survey image + your rig FOV</h3></div><select id="surveySelect"><option value="P/DSS2/color">DSS2 Color</option><option value="P/PanSTARRS/DR1/color-z-zg-g">Pan-STARRS Color</option><option value="P/2MASS/color">2MASS Infrared</option></select></div><div id="aladinContainer"><div id="aladinView"></div><div id="fovFrame"><span class="frame-label">YOUR SENSOR</span><i class="center-mark"></i></div><div class="target-marker">+</div></div><div class="composition-controls"><label>Rotation <strong id="rotationValue">0°</strong><input id="rotationSlider" type="range" min="-180" max="180" value="0"></label><button id="centerFrame" class="ghost">Center target</button><button id="saveFrame" class="primary">Save composition</button></div><p id="compositionStatus" class="muted">Drag the cyan frame over the image and rotate it to explore compositions.</p></section><div class="chart-wrap"><canvas id="targetChart"></canvas></div></dialog>
+<dialog id="conditions"><button class="dialog-close" onclick="this.parentNode.close()">×</button><h2>Observing conditions</h2><div id="conditionsBody"></div></dialog>  <dialog id="targetDialog"><button id="closeDialog" class="dialog-close">×</button><div id="targetDetail"></div><section class="composition"><div class="section-head"><div><p class="eyebrow">COMPOSITION PREVIEW</p><h3>Survey image + your rig FOV</h3></div><select id="surveySelect"><option value="P/DSS2/color">DSS2 Color</option><option value="P/PanSTARRS/DR1/color-z-zg-g">Pan-STARRS Color</option><option value="P/2MASS/color">2MASS Infrared</option></select></div><div id="aladinContainer"><div id="aladinView"></div><div id="fovFrame" tabindex="0" role="group"><span class="frame-label">YOUR SENSOR</span><i class="center-mark"></i></div><div class="target-marker">+</div></div><div class="composition-controls"><label>Rotation <strong id="rotationValue">0°</strong><input id="rotationSlider" type="range" min="-180" max="180" value="0"></label><button id="centerFrame" class="ghost">Center target</button><button id="saveFrame" class="primary">Save composition</button></div><button class="ghost" type="button" id="netSurvey51" data-verbatim hidden></button><p data-verbatim id="compositionStatus" class="muted">Drag the cyan frame over the image and rotate it to explore compositions.</p></section><div class="chart-wrap"><canvas id="targetChart"></canvas></div></dialog>
   <dialog id="sensorDialog" class="sensor-dialog"><button id="cancelSensor" class="dialog-close">×</button><p class="eyebrow">SKY WINDOW CALIBRATION</p><h2 id="sensorStepTitle">Measure boundary</h2><p id="sensorInstructions" class="muted"></p><div class="sensor-readout"><strong id="sensorValue">—°</strong><span id="sensorSecondary">Waiting for phone sensors…</span></div><div class="sensor-progress" id="sensorProgress"></div><button id="captureSensor" class="primary wide">Capture this boundary</button><p class="sensor-help">Keep the phone in portrait orientation with the screen facing you and the back pointing toward the sky boundary. Compass readings can be affected by metal, the mount and the tripod—step away from them while measuring.</p></dialog>
-  <dialog id="mapDialog" class="map-dialog"><button id="closeMap" class="dialog-close">×</button><p class="eyebrow">OBSERVING LOCATION</p><h2>Choose an exact point</h2><div class="map-search"><input id="mapSearchInput" type="search" placeholder="Search city or place…"><button id="mapSearchButton" class="ghost">Search</button></div><p class="muted">Tap the map or drag the marker to the exact setup position.</p><div id="locationMap" dir="ltr"></div><div id="lpControls5" data-verbatim></div><div class="map-coordinates"><strong id="mapCoordinates">—</strong><button id="mapUseGPS" class="ghost">Center on my GPS</button></div><div class="form-grid"><label>Location name<input id="mapPlaceName" placeholder="e.g. Beer Milka field"></label><label>Modeled Bortle (optional)<input id="mapBortle" type="number" min="1" max="9" step=".1"></label><label>Modeled/measured SQM (optional)<input id="mapSqm" type="number" min="10" max="23" step=".01"></label></div><a id="mapLightPollutionLink" class="ghost lp-link" target="_blank" rel="noopener">Check this point on LightPollutionMap.app ↗</a><p class="sensor-help">Copy the site’s SQM and decimal Bortle here. The website uses a proprietary model, so AstroWindow stores the result instead of claiming to reproduce it.</p><button id="saveMapLocation" class="primary wide">Save as active observing site</button></dialog>
+  <dialog id="mapDialog" class="map-dialog"><button id="closeMap" class="dialog-close">×</button><p class="eyebrow">OBSERVING LOCATION</p><h2>Choose an exact point</h2><div id="manualMap51" hidden data-verbatim></div><div class="map-search"><input id="mapSearchInput" type="search" placeholder="Search city or place…"><button id="mapSearchButton" class="ghost">Search</button></div><p class="muted">Tap the map or drag the marker to the exact setup position.</p><div id="locationMap" dir="ltr"></div><div id="lpControls5" data-verbatim></div><div class="map-coordinates"><strong id="mapCoordinates">—</strong><button id="mapUseGPS" class="ghost">Center on my GPS</button></div><div class="form-grid"><label>Location name<input id="mapPlaceName" placeholder="e.g. Beer Milka field"></label><label>Modeled Bortle (optional)<input id="mapBortle" type="number" min="1" max="9" step=".1"></label><label>Modeled/measured SQM (optional)<input id="mapSqm" type="number" min="10" max="23" step=".01"></label></div><button id="saveMapLocation" class="primary wide">Save as active observing site</button></dialog>
   <dialog id="monthDialog" aria-labelledby="monthHeading">
 <div class="monthBar"><div><p class="eyebrow" id="calendarSite"></p><h2 id="monthHeading" aria-live="polite"></h2></div>
 <div class="monthTools"><button id="monthBack" aria-label="Previous month">‹</button><button id="currentMonth">Tonight</button><button id="monthAhead" aria-label="Next month">›</button><button id="closeMonth" aria-label="Close calendar">×</button></div></div>
@@ -5561,8 +5622,7 @@ let state = loadState(),
 let sensorStep = 0,
   sensorHeading = null,
   sensorAltitude = null;
-let aladin = null,
-  compositionTarget = null,
+let compositionTarget = null,
   compositionViewFov = 1,
   frameState = null;
 let locationMap = null,
@@ -5618,6 +5678,7 @@ function merge(a, b) {
   return a;
 }
 function save() {
+  if(erasing51)return;
   try { localStorage.setItem(STORE, JSON.stringify(state)); } catch { toast("Device storage unavailable. Changes are temporary."); }
 }
 const place = () =>
@@ -6313,12 +6374,15 @@ function openWindowCalendar(targetId,dateKey=state.selectedDate){
 
 document.addEventListener("DOMContentLoaded", init);
 async function init() {
+  const language=new URLSearchParams(location.search).get('lang');
+  if(['en','he'].includes(language))state.lang=language;
   state.selectedDate = localNight();
   wire();
   bind();
   applyPrefs();
   renderStatic();
   const loading5=refresh(true);
+  init51();
   if ("serviceWorker" in navigator && ["https:","http:"].includes(location.protocol))
     navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(() => {});
   await loading5;
@@ -6978,7 +7042,7 @@ function bind() {
   document
     .querySelectorAll(".bottom-nav button")
     .forEach((b) => (b.onclick = () => switchView(b.dataset.view)));
-  $("refreshButton").onclick = refresh;
+  $("refreshButton").onclick = () => prefs51.weather ? refresh() : privacy51('weather');
   $("redButton").onclick = () => {
     state.red = !state.red;
     save();
@@ -7079,6 +7143,7 @@ function applyPrefs() {
   setLanguage();
   document.body.classList.toggle("red-mode", state.red);
   $("langButton").textContent = state.lang === "en" ? "HE" : "EN";
+  labels51();
 }
 function switchView(id) {
   state.activeView = id;
@@ -7483,47 +7548,18 @@ function initComposition(target) {
     `${rig().name} · ${round(o.fovW, 2)}° × ${round(o.fovH, 2)}°`;
   applyFrame();
   bindFrameDrag();
-  $("compositionStatus").textContent = "Loading astronomical survey image…";
-  if (!window.A) {
-    loadSurvey(target);
-    $("compositionStatus").textContent =
-      "Survey requires internet. Dashed ellipse shows approximate target dimensions.";
-    const view = $("aladinView");
-    view.innerHTML = '<div class="approx"></div>';
-    Object.assign(view.firstChild.style, {
-      width: (100 * target.w) / 60 / compositionViewFov + "%",
-      height: (((100 * target.h) / 60) * aspect) / compositionViewFov + "%",
-    });
-    return;
-  }
-  $("aladinView").querySelector(".approx")?.remove();
-  A.init.then(() => {
-    try {
-      if (!aladin) {
-        aladin = A.aladin("#aladinView", {
-          survey: frameState.survey,
-          target: `${target.ra} ${target.dec}`,
-          fov: compositionViewFov,
-          showLayersControl: false,
-          showFullscreenControl: false,
-          showReticle: false,
-          showCooGridControl: false,
-          showSimbadPointerControl: false,
-        });
-      } else {
-        aladin.gotoRaDec(target.ra, target.dec);
-        aladin.setFov(compositionViewFov);
-        changeSurvey();
-      }
-      updateCompositionStatus();
-    } catch {
-      $("compositionStatus").textContent =
-        "The survey image is temporarily unavailable.";
-    }
-  });
+  loadComposition51(target);
 }
 function bindFrameDrag() {
   const frame = $("fovFrame");
+  frame.onkeydown=e=>{
+    const dir={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+    if(!Array.isArray(dir))return;
+    e.preventDefault();
+    const box=$('aladinContainer'),x=50*frame.offsetWidth/box.clientWidth,y=50*frame.offsetHeight/box.clientHeight;
+    frameState.x=clamp(frameState.x+dir[0],x,100-x);
+    frameState.y=clamp(frameState.y+dir[1],y,100-y);applyFrame();updateCompositionStatus()
+  };
   frame.onpointerdown = (e) => {
     e.preventDefault();
     frame.setPointerCapture(e.pointerId);
@@ -7571,9 +7607,7 @@ function updateCompositionStatus() {
     dx = ((frameState.x - 50) / 100) * compositionViewFov,
     dy = (-(frameState.y - 50) / 100) * (compositionViewFov / aspect),
     raOffset = -dx / Math.max(0.15, Math.cos(rad(compositionTarget.dec)));
-  $("compositionStatus").textContent =
-    (window.A ? "" : "Approximate dimensions only. ") +
-    `Frame centre offset: ΔRA ${raOffset >= 0 ? "+" : ""}${round(raOffset, 2)}°, ΔDec ${dy >= 0 ? "+" : ""}${round(dy, 2)}° · position angle ${Math.round(frameState.rotation)}°. Drag to compose, then save.`;
+  $("compositionStatus").textContent=compositionLabel51+say("Frame centre offset","היסט מרכז הפריים")+" · ΔRA "+(raOffset>=0?"+":"")+round(raOffset,2)+"°, ΔDec "+(dy>=0?"+":"")+round(dy,2)+"° · "+say("Position angle ","זווית מיקום ")+Math.round(frameState.rotation)+"°. "+say("Drag the frame or use the arrow keys, then save.","גררו את המסגרת או הזיזו אותה במקשי החצים ושמרו.");
 }
 function saveComposition() {
   if (!compositionTarget) return;
@@ -7594,14 +7628,7 @@ function saveComposition() {
 function changeSurvey() {
   if (!frameState) return;
   frameState.survey = $("surveySelect").value;
-  if (!aladin) return;
-  try {
-    if (typeof aladin.setImageSurvey === "function")
-      aladin.setImageSurvey(frameState.survey);
-    else if (typeof aladin.setBaseImageLayer === "function")
-      aladin.setBaseImageLayer(frameState.survey);
-  } catch {}
-  updateCompositionStatus();
+  loadComposition51(compositionTarget);
 }
 function showTarget(id) {
   const e = nights[0].evals.find((x) => x.target.id === id),
@@ -8061,7 +8088,7 @@ function fillPlaces() {
           : p.bortle
             ? `Bortle ${p.bortle}`
             : "Light pollution not set";
-      return `<article class="saved-site card ${p.id === state.activePlace ? "active" : ""}"><div class="saved-site-head"><div><h3>${escapeText(p.name)}</h3><small>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</small></div><span class="pill">${p.id === state.activePlace ? "ACTIVE" : "SAVED"}</span></div><div class="site-data"><div><span>Light pollution</span><strong>${lp}</strong></div><div><span>Custom sky window</span><strong>${w.enabled ? w.mask ? openingCount(w) : `${Math.round(w.left)}°→${Math.round(w.right)}° · ${Math.round(w.bottom)}°→${Math.round(w.top)}°` : "Not active"}</strong></div></div><div class="site-actions"><button class="primary" data-place="${p.id}">Use site</button><button class="ghost" data-window-place="${p.id}">Sky window</button><button class="ghost" data-edit-place="${p.id}">Edit / map</button><a class="ghost" target="_blank" rel="noopener" href="${lightPollutionUrl(p.lat, p.lon)}">LP estimate ↗</a>${state.places.length > 1 ? `<button class="ghost danger" data-remove-place="${p.id}">Delete</button>` : ""}</div></article>`;
+      return `<article class="saved-site card ${p.id === state.activePlace ? "active" : ""}"><div class="saved-site-head"><div><h3>${escapeText(p.name)}</h3><small>${p.lat.toFixed(5)}, ${p.lon.toFixed(5)}</small></div><span class="pill">${p.id === state.activePlace ? "ACTIVE" : "SAVED"}</span></div><div class="site-data"><div><span>Light pollution</span><strong>${lp}</strong></div><div><span>Custom sky window</span><strong>${w.enabled ? w.mask ? openingCount(w) : `${Math.round(w.left)}°→${Math.round(w.right)}° · ${Math.round(w.bottom)}°→${Math.round(w.top)}°` : "Not active"}</strong></div></div><div class="site-actions"><button class="primary" data-place="${p.id}">Use site</button><button class="ghost" data-window-place="${p.id}">Sky window</button><button class="ghost" data-edit-place="${p.id}">Edit / map</button><button data-verbatim class="ghost" onclick="openMapPicker(${p.id},true)">${say("Sky brightness","בהירות השמיים")}</button>${state.places.length > 1 ? `<button class="ghost danger" data-remove-place="${p.id}">Delete</button>` : ""}</div></article>`;
     })
     .join("");
   document.querySelectorAll("[data-place]").forEach(
@@ -8098,9 +8125,6 @@ function fillPlaces() {
         refresh();
       }),
   );
-}
-function lightPollutionUrl(lat, lon) {
-  return `https://lightpollutionmap.app/?lat=${encodeURIComponent(lat)}&lng=${encodeURIComponent(lon)}&zoom=12`;
 }
 function addPlace(e) {
   e.preventDefault();
@@ -8145,6 +8169,10 @@ function useGPS() {
 }
 
 function openMapPicker(editId = null, withSky=false) {
+  const manual=!prefs51.maps;
+  if(manual&&(withSky||!editId))return privacy51('maps',()=>openMapPicker(editId,withSky));
+  $('mapDialog').classList.toggle('manual51',manual);
+  $('manualMap51').hidden=!manual;
   if (!window.L) {
     toast("Map library could not load");
     return;
@@ -8160,14 +8188,16 @@ function openMapPicker(editId = null, withSky=false) {
     ? "Update observing site"
     : "Save as active observing site";
   $("mapDialog").showModal();$("mapDialog").scrollTop=0;
+  if(manual){manualMap51(p);return}
   setTimeout(() => {
+    if(!prefs51.maps||!$('mapDialog').open)return;
     if (!locationMap) {
       locationMap = L.map("locationMap", { zoomControl: true }).setView(
         [p.lat, p.lon],
         10,
       );
       L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
+        maxZoom: 19,crossOrigin:'anonymous',
         attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
       }).addTo(locationMap);
       locationMap.on("click", (e) =>
@@ -8200,12 +8230,13 @@ function setMapPoint(lat, lon, clearName = false) {
   sampleLight5();
   if (locationMarker) locationMarker.setLatLng([lat, lon]);
   $("mapCoordinates").textContent = `${lat.toFixed(6)}, ${lon.toFixed(6)}`;
-  $("mapLightPollutionLink").href = lightPollutionUrl(lat, lon);
+
   if (clearName && !$("mapPlaceName").value)
     $("mapPlaceName").placeholder =
       `Map point ${lat.toFixed(3)}, ${lon.toFixed(3)}`;
 }
 async function searchMapPlace() {
+  if(!prefs51.maps)return;
   const q = $("mapSearchInput").value.trim();
   if (!q) return;
   const button = $("mapSearchButton");
@@ -8213,9 +8244,10 @@ async function searchMapPlace() {
   button.textContent = "Searching…";
   try {
     const r = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=${state.lang}&format=json`,
+        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=${state.lang}&format=json`,{credentials:"omit",referrerPolicy:"no-referrer"},
       ),
       j = await r.json();
+    if(!prefs51.maps||!$('mapDialog').open)return;
     if (!j.results?.length) {
       toast("Location not found");
       return;
@@ -8243,6 +8275,7 @@ function centerMapOnGPS() {
   }
   navigator.geolocation.getCurrentPosition(
     (pos) => {
+      if(!prefs51.maps||!$('mapDialog').open)return;
       setMapPoint(pos.coords.latitude, pos.coords.longitude, false);
       locationMap.setView([pos.coords.latitude, pos.coords.longitude], 15);
       if (!$("mapPlaceName").value)
@@ -8253,6 +8286,10 @@ function centerMapOnGPS() {
   );
 }
 function saveMapLocation() {
+  if($('mapDialog').classList.contains('manual51')){
+    if(!$('editLat51').reportValidity()||!$('editLon51').reportValidity())return;
+    mapSelection={lat:+$('editLat51').value,lon:+$('editLon51').value};
+  }
   if(!$("mapSqm").reportValidity()||!$("mapBortle").reportValidity())return;
   if (!mapSelection) {
     toast("Choose a point on the map first");
@@ -8279,6 +8316,7 @@ function saveMapLocation() {
         top: 90,
       },
     };
+  if(old&&(old.lat!==p.lat||old.lon!==p.lon))delete old.zone;
   if (old) Object.assign(old, p);
   else state.places.push(p);
   state.activePlace = p.id;
@@ -8507,6 +8545,7 @@ async function refresh(onBoot=false) {
   const ticket = ++serial,
     p = place(),
     key = "astrowindow.v3." + p.lat + "," + p.lon;
+  if(!prefs51.weather||erasing51){fetching=false;weather={timezone:zone()};renderAll();return}
   fetching = true;
   try {weather = JSON.parse(localStorage.getItem(key) || "null");} catch {weather=null}
   if(!weather?.hourly?.time?.length) weather={timezone:zone()};
@@ -8522,13 +8561,13 @@ async function refresh(onBoot=false) {
   try {
     const r = await fetch(
       "https://api.open-meteo.com/v1/forecast?latitude=" +
-        p.lat +
+        Number(p.lat).toFixed(2) +
         "&longitude=" +
-        p.lon +
+        Number(p.lon).toFixed(2) +
         "&hourly=" +
         vars +
         "&timezone=auto&timeformat=unixtime&past_days=1&forecast_days=16",
-      { signal: AbortSignal.timeout(8500) },
+      {signal:signal51(8500),credentials:'omit',referrerPolicy:'no-referrer'},
     );
     const j = await r.json();
     if (!r.ok || !j.hourly?.time || ticket !== serial) return;
@@ -9093,25 +9132,10 @@ function selectObject(id) {
   renderAll();
 }
 
-let surveyStarted = false;
-function loadSurvey(target) {
-  if (surveyStarted) return;
-  surveyStarted = true;
-  let css = document.createElement("link"),
-    js = document.createElement("script"),
-    base = "https://aladin.cds.unistra.fr/AladinLite/api/v3/latest/aladin.";
-  css.rel = "stylesheet";
-  css.href = base + "css";
-  js.src = base + "js";
-  js.onload = () => {
-    if (window.A) initComposition(compositionTarget);
-  };
-  js.onerror = () => (surveyStarted = false);
-  document.head.append(css, js);
-}
 const shortName = (o) => o.name.split(" (")[0],
   code = (o) => o.name.split(" (")[1]?.slice(0, -1) || o.type;
 function updateWeatherLabel42(n){
+  if(!prefs51.weather){$("freshness").textContent=say("Visibility only","נראות בלבד")+' · '+zone();return}
   $("freshness").textContent = fetching
     ? "Checking forecast…"
     : n.known
@@ -9734,7 +9758,7 @@ function icon5(key){
 function panel5(name,html){
  let d=$('panel5');
  if(!d){d=document.createElement('dialog');d.id='panel5';d.dataset.verbatim='';d.setAttribute('aria-labelledby','title5');document.body.appendChild(d)}
- d.innerHTML='<div class="bar5"><div><div class="eyebrow">AstroWindow · 5.0</div><h2 id="title5">'+name+'</h2></div><button type="button" class="ghost" id="close5" aria-label="'+say('Close','סגירה')+'">'+icon5('close')+'</button></div>'+html;
+ d.innerHTML='<div class="bar5"><div><div class="eyebrow">AstroWindow · 5.1</div><h2 id="title5">'+name+'</h2></div><button type="button" class="ghost" id="close5" aria-label="'+say('Close','סגירה')+'">'+icon5('close')+'</button></div>'+html;
  $('close5').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0;return d
 }
 function hub5(){
@@ -9745,9 +9769,11 @@ function hub5(){
  ['phd',t('PHD2 guiding','עקיבה ב־PHD2'),t('Inspect your guide log on this device','ניתוח יומן עקיבה במכשיר'),openPHD5],
  ['map',t('Light pollution','זיהום אור'),t('Explore dark skies and save a site','איתור שמיים חשוכים ושמירת אתר'),()=>openMapPicker(null,true)],
  ['plan',t('ASIAIR export','ייצוא ל־ASIAIR'),t('Copy target positions from your plan','העתקת מיקומי מטרות מהתוכנית'),planExport5],
+ ['shield51',t('Privacy settings','הגדרות פרטיות'),t('Online services and local data','שירותים מקוונים ונתונים במכשיר'),()=>privacy51()],
+ ['book51',t('User guide','מדריך למשתמש'),t('From your first site to a full plan','מאתר התצפית הראשון לתוכנית מלאה'),()=>location.href='./guide.html?lang='+state.lang],
  ['backup',t('Offline & backup','גיבוי ועבודה ללא רשת'),t('Save photos, back up or restore data','שמירת תמונות, גיבוי ושחזור נתונים'),storagePanel5]
  ];
- const d=panel5(t('My observatory','המצפה שלי'),'<div class="obsMeta5"><b>'+escapeText(localizedDefault(place().name))+'</b><span>'+escapeText(localizedDefault(rig().name))+'</span></div><div class="obsGrid5">'+actions.map(([k,title,desc],i)=>'<button data-tool5="'+k+'" style="--ic:'+['#c3abff','#7ae6cb','#90ceff','#ffd59b','#faafd7','#acbdff'][i]+'">'+icon5(k)+'<span><b>'+title+'</b><small>'+desc+'</small></span>'+icon5('arrow')+'</button>').join('')+'</div>');
+ const d=panel5(t('My observatory','המצפה שלי'),'<div class="obsMeta5"><b>'+escapeText(localizedDefault(place().name))+'</b><span>'+escapeText(localizedDefault(rig().name))+'</span></div><div class="obsGrid5">'+actions.map(([k,title,desc],i)=>'<button data-tool5="'+k+'" style="--ic:'+['#c3abff','#7ae6cb','#90ceff','#ffd59b','#faafd7','#8eeedd','#ead39e','#acbdff'][i]+'">'+icon5(k)+'<span><b>'+title+'</b><small>'+desc+'</small></span>'+icon5('arrow')+'</button>').join('')+'</div>');
  for(const [k,,,act] of actions)d.querySelector('[data-tool5="'+k+'"]').onclick=()=>{d.close();act()}
 }
 function planExport5(){
@@ -9788,13 +9814,13 @@ function tools5(o){
 // of delta-coded zenith brightness. Only the selected point is sampled.
 const atlasGrid5=new Map();
 async function readBrightness5(lat,lon){
- if(lat< -65||lat>=75||typeof DecompressionStream==='undefined')return null;
+ if(!prefs51.maps||lat< -65||lat>=75||typeof DecompressionStream==='undefined')return null;
  const ix=Math.floor(normalizeAz(lon+180)*120),iy=Math.floor((lat+65)*120);
  const tx=Math.floor(ix/600)+1,ty=Math.floor(iy/600)+1,key=tx+'_'+ty;
  if(!atlasGrid5.has(key)){
    if(atlasGrid5.size>7)atlasGrid5.delete(atlasGrid5.keys().next().value);
    atlasGrid5.set(key,(async()=>{
-     const resp=await fetch('https://djlorenz.github.io/astronomy/binary_tiles/2025/binary_tile_'+key+'.dat.gz',{signal:AbortSignal.timeout(10500),referrerPolicy:'no-referrer'});
+     const resp=await fetch('https://djlorenz.github.io/astronomy/binary_tiles/2025/binary_tile_'+key+'.dat.gz',{signal:AbortSignal.timeout(10500),credentials:'omit',referrerPolicy:'no-referrer'});
      if(!resp.ok)throw Error('No atlas data');
      const bytes=await resp.arrayBuffer();
      const decoded=new Uint8Array(bytes)[0]===31?await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():bytes;
@@ -9818,6 +9844,7 @@ function sampleLight5(){
  clearTimeout(lpTimer5);
  if(lpAutofill5){$('mapSqm').value='';lpAutofill5=false}
  const coords=mapSelection;
+ if(!prefs51.maps)return;
  if(!$('lpSwitch5')?.checked||!coords)return;
  $('lpApply5').hidden=true;
  $('lpResult5').textContent=say('Checking the sky brightness…','בדיקת בהירות השמיים…');
@@ -9845,7 +9872,7 @@ function configureLight5(on){
  '<small><a href="https://djlorenz.github.io/astronomy/lp/" target="_blank" rel="noopener">D. Lorenz · '+t('Light Pollution Atlas','אטלס זיהום האור')+'</a> · '+t('Higher values mean darker skies. Enter Bortle separately.','ערכים גבוהים מציינים שמיים חשוכים יותר. את דירוג בורטל מזינים בנפרד.')+'</small></div>';
  if(!lpLayer5){
    lpLayer5=L.tileLayer('https://djlorenz.github.io/astronomy/image_tiles/tiles2025/tile_{z}_{x}_{y}.png',{
-     minZoom:2,maxNativeZoom:8,maxZoom:19,zoomOffset:-2,tileSize:1024,opacity:.62,attribution:'<a href="https://djlorenz.github.io/astronomy/lp/">D. Lorenz 2025</a>',bounds:[[-65,-180],[75,180]],updateWhenIdle:true,keepBuffer:1
+     minZoom:2,crossOrigin:'anonymous',maxNativeZoom:8,maxZoom:19,zoomOffset:-2,tileSize:1024,opacity:.62,attribution:'<a href="https://djlorenz.github.io/astronomy/lp/">D. Lorenz 2025</a>',bounds:[[-65,-180],[75,180]],updateWhenIdle:true,keepBuffer:1
    });
    lpLayer5.on('tileerror',()=>{if($('lpMissing5'))$('lpMissing5').textContent=say('Some sky tiles are unavailable.','חלק מאריחי המפה אינם זמינים.')});
    lpLayer5.on('loading',()=>{if($('lpMissing5'))$('lpMissing5').textContent=''});
@@ -9878,7 +9905,7 @@ function configureLight5(on){
 function makeBackup5(){
  const data=JSON.parse(JSON.stringify(state));
  if(data.currentPlanDate===planKey())data.draftNote5=$('planNotes').value;
- return {application:'AstroWindow',format:1,version:'5.0.0',created:new Date().toISOString(),data}
+ return {application:'AstroWindow',format:1,version:'5.1.0',created:new Date().toISOString(),data}
 }
 function unpack5(str){
  const ok=(b)=>{if(!b)throw Error('Invalid AstroWindow file')};
@@ -10029,6 +10056,8 @@ function storagePanel5(){
 // aerosol optical depth independently, and never holds up the first paint.
 const airStore44=new Map();
 function airFor44(load=true){
+  if(!prefs51.weather||erasing51)return null;
+  const requests=net51;
   const lat=Number(place().lat).toFixed(2),lon=Number(place().lon).toFixed(2);
   const key='astrowindow.cams.'+lat+','+lon, now=Date.now();
   let item=airStore44.get(key);
@@ -10043,10 +10072,11 @@ function airFor44(load=true){
     const url='https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+lat+'&longitude='+lon+'&hourly=dust,aerosol_optical_depth&timeformat=unixtime&past_days=1&forecast_days=5';
     (async()=>{
       try{
-        const r=await fetch(url,{signal:AbortSignal.timeout(7500)});
+        const r=await fetch(url,{signal:signal51(7500),credentials:'omit',referrerPolicy:'no-referrer'});
         if(!r.ok)return;
         const {hourly}=await r.json();
         if(!hourly?.time?.length||!Array.isArray(hourly.dust))return;
+        if(requests!==net51||!prefs51.weather||erasing51)return;
         item.data={saved:Date.now(),hourly};
         try{localStorage.setItem(key,JSON.stringify(item.data))}catch{}
         if(Number(place().lat).toFixed(2)===lat&&Number(place().lon).toFixed(2)===lon)renderWeather44(nights[0]);
@@ -10136,7 +10166,8 @@ function outlook44(s,air){
     status=warnings.length?'fair':'good';
     reason=spanTime(best);note=warnings.join(' · ')
   }
-  const label={good:t('GO','כדאי לצלם'),fair:t('MAYBE','אולי'),bad:t('NO-GO','לא מומלץ'),unknown:fetching?t('UPDATING','בעדכון'):t('NO DATA','אין נתונים')}[status];
+  if(!prefs51.weather){reason=t('Forecast off · Choose weather services','התחזית כבויה · בחירת שירותי מזג אוויר');status='unknown'}
+  const label={good:t('GO','כדאי לצלם'),fair:t('MAYBE','אולי'),bad:t('NO-GO','לא מומלץ'),unknown:!prefs51.weather?t('LOCAL','מקומי'):fetching?t('UPDATING','בעדכון'):t('NO DATA','אין נתונים')}[status];
   const index=rows.indexOf(best?.rows[0]||complete[0]||upcoming[0]||rows[0]);
   return {n,e,rows,index,free,qual,known:!!complete.length,confidence:confText,reason,note,label,status,best};
 }
@@ -10170,6 +10201,7 @@ function updateClock44(){
 setInterval(updateClock44,60000);
 document.addEventListener('visibilitychange',updateClock44);
 function openWeather44(){
+  if(!prefs51.weather)return privacy51('weather',openWeather44);
   if(!nights[0])return;
   let dlg=$('w44dialog');
   if(!dlg){
@@ -10331,7 +10363,7 @@ function openAtlas5(target=nights[0]?.chosen?.target){
       </form>
       <div id="a5sky" dir="ltr" tabindex="0" role="application" aria-label="${t('Drag or use arrows to pan. Pinch or use + and − to zoom.','גרירה או חצים להזזה. צביטה או פלוס ומינוס להגדלה ולהקטנה.')}">
         <div id="a5images"></div><canvas id="a5map"></canvas>
-        <div id="a5indicator" dir="auto"></div>
+        <button id="a5indicator" type="button" dir="auto"></button>
         <div class="a5scale"><span id="a5zoom"></span><span id="a5credit"></span></div>
       </div>
       <div class="a5nav">
@@ -10489,6 +10521,12 @@ function openAtlas5(target=nights[0]?.chosen?.target){
   }
   function survey(force=false){
     if(dead||!dialog.open)return;
+    q('survey').disabled=!prefs51.surveys;
+    if(!prefs51.surveys){
+      pending=null;
+      txt('indicator',t('Local DSS2 · Enable surveys','DSS2 מקומי · הפעלת סקרים'));
+      return
+    }
     if(!force&&layer&&layer.survey===p.survey&&layer.half<2.8*span&&
       [-1,1].every(i=>[-1,1].every(j=>{
         const q=layer.f.project(frame.ray(i*W/(2*S),j*H/(2*S)));
@@ -10515,7 +10553,7 @@ function openAtlas5(target=nights[0]?.chosen?.target){
       txt('indicator','');
     };
     img.onerror=()=>{clearTimeout(timeout);fail()};
-    img.referrerPolicy='no-referrer';img.src=url
+    img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';img.src=url
   }
   function clear(){
     txt('msg','');q('text').hidden=true
@@ -10582,7 +10620,8 @@ function openAtlas5(target=nights[0]?.chosen?.target){
     if(e.key==='+'||e.key==='=')zoom(.8);
     if(e.key==='-')zoom(1.25)
   };
-  q('indicator').onclick=()=>survey(true);
+  dialog.addEventListener('preferences',()=>{if(!prefs51.surveys)local();survey(true)});
+  q('indicator').onclick=()=>prefs51.surveys?survey(true):privacy51('surveys');
   q('out').onclick=()=>zoom(1.42);q('in').onclick=()=>zoom(1/1.42);
   q('fit').onclick=fit;q('reset').onclick=()=>{setCenter(obj);fit()};
   q('centre').onclick=()=>{
@@ -10964,6 +11003,219 @@ function openPHD5(){
   dlg.showModal();observer.observe(canvas)
 }
 
+
+// 5.1 — local planning, explicit network preferences, and on-demand audio.
+const privacyKey51='astrowindow.privacy.v1';
+function readPrefs51(){
+  try {
+    const p=JSON.parse(localStorage.getItem(privacyKey51));
+    if(p && ['weather','maps','surveys'].every(k=>typeof p[k]==='boolean'))
+      return {weather:p.weather,maps:p.maps,surveys:p.surveys,chosen:true};
+  } catch {}
+  return {weather:false,maps:false,surveys:false,chosen:false}
+}
+let prefs51=readPrefs51(), erasing51=false, net51=new AbortController();
+const weatherKey51=k=>/^astrowindow\.(v3|cams)\./.test(k);
+function clearWeather51(){
+  airStore44.clear();
+  for(const k of Object.keys(localStorage)) if(weatherKey51(k))localStorage.removeItem(k);
+}
+function signal51(ms){
+  const timeout=AbortSignal.timeout(ms);
+  return AbortSignal.any?AbortSignal.any([net51.signal,timeout]):timeout;
+}
+function setPrefs51(next,fromTab=false){
+  const old=prefs51;
+  prefs51={...next,chosen:true};
+  if(!fromTab)try{localStorage.setItem(privacyKey51,JSON.stringify(prefs51))}
+  catch {toast(say('Storage unavailable. Preferences apply to this tab only.','האחסון אינו זמין. הבחירה תקפה בלשונית זו בלבד.'))}
+  if(old.weather!==next.weather||!next.weather){
+    ++serial;net51.abort();net51=new AbortController();
+    if(!next.weather)try{clearWeather51()}catch{}
+    if(!erasing51)refresh(true)
+  }
+  if(!next.maps&&old.maps){
+    closeMapPicker();clearTimeout(lpTimer5);++lpGen5;
+    if(locationMap)locationMap.remove();
+    locationMap=locationMarker=lpLayer5=siteLayer5=null;atlasGrid5.clear()
+  }
+  if(old.surveys!==next.surveys){
+    if($('targetDialog').open&&compositionTarget)loadComposition51(compositionTarget);
+    if($('atlas5')?.open)$('atlas5').dispatchEvent(new Event('preferences'))
+  }
+  labels51();
+}
+function privacy51(wanted='',after){
+  const t=say, d=$('privacy51');
+  const choices=[
+    ['weather',t('Forecast & air quality','תחזית ואיכות אוויר'),t('Open-Meteo receives your active site coordinates rounded to two decimal places when the app checks weather, dust and haze. This can still identify your area.','בבדיקת תחזית, אבק ואובך, מיקום האתר הפעיל נשלח ל־Open-Meteo בעיגול לשתי ספרות אחרי הנקודה. עדיין אפשר לזהות את האזור.')],
+    ['maps',t('Maps & place search','מפות וחיפוש מקומות'),t('Opening a map shares the area shown with OpenStreetMap and, for light pollution, the Lorenz atlas. A close zoom can reveal a specific site. Search text goes to Open-Meteo.','פתיחת מפה משתפת את האזור המוצג עם OpenStreetMap, ובהצגת זיהום אור גם עם אטלס לורנץ. הגדלה עשויה לחשוף מיקום מדויק. מילות החיפוש נשלחות ל־Open-Meteo.')],
+    ['surveys',t('Online sky surveys','סקרי שמיים מקוונים'),t('In the atlas and framing view, CDS receives sky coordinates, survey and field size. Local DSS2 previews work without this.','באטלס ובתצוגת המסגור נשלחים ל־CDS קואורדינטות שמימיות, שם הסקר וגודל השדה. תצוגות DSS2 המקומיות זמינות גם ללא חיבור.')]
+  ];
+  const items=choices.map(([key,title,about])=>'<label class="choice51 '+(key===wanted?'hint51':'')+'"><input id="opt51'+key+'" type="checkbox" '+(prefs51[key]?'checked':'')+'><span><b>'+title+'</b><small>'+about+'</small></span></label>').join('');
+  d.innerHTML='<div class="top51"><h2 id="privacyTitle51">'+t('Privacy settings','הגדרות פרטיות')+'</h2><button class="ghost" id="exit51" aria-label="'+t('Close','סגירה')+'">'+icon5('close')+'</button></div>'+
+    '<p>'+t('Choose which services to use. Each provider also sees your IP address. Your choices are stored in this browser and can be changed here at any time.','בחרו באילו שירותים להשתמש. כל ספק רואה גם את כתובת ה־IP שלכם. הבחירה נשמרת בדפדפן זה ואפשר לשנות אותה כאן בכל עת.')+' <a href="./privacy.html?lang='+state.lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a></p>'+
+    items+'<div class="buttons51"><button id="local51" class="ghost">'+t('Local only','מקומי בלבד')+'</button><button id="save51" class="primary">'+t('Save choices','שמירת בחירה')+'</button></div>'+
+    '<details><summary>'+t('Manage data on this device','ניהול המידע במכשיר זה')+'</summary><p>'+t('A backup includes precise sites and private logbook entries. Keep it safe. Clearing data here also removes offline copies and preferences. Delete downloaded files and reset permissions separately.','הגיבוי כולל מיקומים מדויקים ורשומות אישיות מהיומן. שמרו אותו במקום בטוח. ניקוי הנתונים יסיר גם עותקים לא מקוונים והעדפות. יש למחוק קבצים שהורדו ולאפס הרשאות בנפרד.')+'</p>'+
+    '<div class="buttons51"><button id="backup51" class="ghost">'+t('Download backup','הורדת גיבוי')+'</button><button id="erase51" class="ghost">'+t('Clear app data','מחיקת נתוני היישום')+'</button></div><p id="eraseStatus51" role="status"></p></details>';
+  $('exit51').onclick=()=>d.close();
+  const done=local=>{
+    const next=Object.fromEntries(choices.map(([key])=>[key,!local&&$('opt51'+key).checked]));
+    d.close();setPrefs51(next);
+    if(after&&next[wanted])after()
+  };
+  $('local51').onclick=()=>done(true);$('save51').onclick=()=>done(false);
+  $('backup51').onclick=()=>download5('AstroWindow-backup.json',JSON.stringify(makeBackup5(),null,2),'application/json');
+  $('erase51').onclick=erase51;
+  if(!d.open)d.showModal();
+  d.scrollTop=0;
+  if(wanted)$('opt51'+wanted).focus({preventScroll:true})
+}
+async function erase51(){
+  if(erasing51||!confirm(say('Permanently delete all AstroWindow sites, sky windows, rigs, plans, logs, preferences and offline copies in this browser? This cannot be undone.','למחוק לצמיתות את כל האתרים, חלונות השמיים, מערכות הצילום, התוכניות, היומנים, ההעדפות והעותקים הלא מקוונים בדפדפן זה? אין אפשרות לבטל.')))return;
+  erasing51=true;++serial;net51.abort();prefs51=readPrefs51();prefs51.weather=prefs51.maps=prefs51.surveys=false;
+  player51?.pause();
+  $('erase51').disabled=true;
+  const scope=new URL('./',document.baseURI).href;
+  const fail=()=>{erasing51=false;$('erase51').disabled=false;$('eraseStatus51').textContent=say('Could not clear everything. Clear site data in your browser settings.','חלק מהנתונים לא הוסרו. נקו את נתוני האתר בהגדרות הדפדפן.')};
+  try {
+    localStorage.removeItem(privacyKey51);clearWeather51();localStorage.removeItem(STORE);
+    if('serviceWorker' in navigator){
+      const registration=await navigator.serviceWorker.getRegistration(scope);
+      if(registration?.scope===scope)await registration.unregister();
+    }
+    if('caches' in window)for(const key of await caches.keys()){
+      if(key==='astro-dss2-'+scope||(key.startsWith('astro-single-v')&&key.endsWith('-'+scope)))await caches.delete(key)
+    }
+    if(!navigator.onLine){
+      const heading=document.createElement('h2'),back=document.createElement('a');
+      heading.textContent=say('AstroWindow data cleared. Reconnect to open the app.','נתוני AstroWindow נמחקו. יש להתחבר מחדש לרשת כדי לפתוח את האפליקציה.');
+      back.href='./';back.textContent=say('Open app','פתיחת האפליקציה');back.style.color='#d4bcff';
+      document.body.replaceChildren(heading,back);document.body.style.padding='30px';return
+    }
+    location.replace('./privacy.html?lang='+state.lang+'&reset=1#storage')
+  } catch {fail()}
+}
+window.addEventListener('storage',e=>{
+  if(e.key===null||(e.key===STORE&&e.newValue===null)){
+    erasing51=true;net51.abort();++serial;location.replace('./privacy.html?lang='+state.lang+'#storage');return;
+  }
+  if(e.key===privacyKey51){
+    $('privacy51')?.close();setPrefs51(readPrefs51(),true)
+  }
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+let player51=null,gain51=25;
+function playerLabels51(){
+  const t=say, playing=!!player51&&!player51.paused;
+  const title=playing?t('Music playing','המוזיקה מתנגנת'):t('Stargazing music','מוזיקה לתצפית');
+  $('music51').title=title;$('music51').setAttribute('aria-label',title);
+  $('music51').classList.toggle('on51',playing);
+  if($('play51')){
+    $('play51').innerHTML=icon5(playing?'pause51':'play51')+t(playing?'Pause':'Play',playing?'השהיה':'נגינה');
+    $('play51').setAttribute('aria-pressed',String(playing))
+  }
+}
+function music51(){
+  const t=say;
+  panel5(t('Stargazing music','מוזיקה לתצפית'),
+    '<div class="track51"><div class="album51">'+icon5('note51')+'</div><div><b>'+t('Night Drift','נסחפים בלילה')+'</b><small>'+t('Soft piano & ambient synth · 48 s loop','פסנתר רך וצלילים אלקטרוניים · לולאה של 48 שניות')+'</small></div><button class="primary" id="play51"></button></div>'+
+    '<label class="volume51">'+t('Volume','עוצמה')+'<input id="volume51" type="range" dir="ltr" value="'+gain51+'" min="0" max="100"><output id="level51" dir="ltr">'+gain51+'%</output></label>'+
+    '<p class="obNote5" id="soundInfo51" role="status">'+t('The 385 KB track loads only when you press Play. It keeps playing across planner tabs. If the slider has no effect, use your device volume.','הקטע בגודל 385 ק״ב נטען רק בלחיצה על נגינה. הוא ממשיך להתנגן במעבר בין לשוניות התכנון. אם המחוון לא משפיע, השתמשו בבקרת העוצמה של המכשיר.')+'</p>');
+  playerLabels51();
+  $('volume51').oninput=e=>{
+    gain51=+e.target.value;$('level51').textContent=gain51+'%';
+    if(player51)player51.volume=gain51/100
+  };
+  $('play51').onclick=async()=>{
+    if(player51&&!player51.paused){player51.pause();return}
+    const error=()=>{if($('soundInfo51'))$('soundInfo51').textContent=t('Music unavailable. Check your connection and press Play to retry.','המוזיקה אינה זמינה. בדקו את החיבור ונסו לנגן שוב.');playerLabels51()};
+    if(!player51||player51.error){
+      player51=new Audio('./audio/starlight.mp3');player51.loop=true;
+      player51.volume=gain51/100;
+      player51.onplay=player51.onpause=playerLabels51;player51.onerror=error;
+    }
+    try {await player51.play();if($('soundInfo51'))$('soundInfo51').textContent=t('Use your device volume if the slider has no effect.','אם המחוון לא משפיע, השתמשו בבקרת העוצמה של המכשיר.')}
+    catch(e){if(e.name!=='AbortError')error()}
+  }
+}
+Object.assign(paths5,{
+  note51:'M9 18V5l11-2v13M9 9l11-2M9 18a3.4 2.8 0 1 1-6.8 0 3.4 2.8 0 1 1 6.8 0M20 16a3.4 2.8 0 1 1-6.8 0 3.4 2.8 0 1 1 6.8 0',
+  book51:'M12 6C9 3 5 3 2 4v15c3-1 7-1 10 2 3-3 7-3 10-2V4c-3-1-7-1-10 2v15',
+  shield51:'M12 2c3 2 6 3 9 4 0 9-3 13-9 16C6 19 3 15 3 6c3-1 6-2 9-4ZM8 12l3 3 5-6',
+  play51:'M6 3v18l14-9Z',pause51:'M7 4h2v16H7zm8 0h2v16h-2z'
+});
+function labels51(){
+  const t=say,lang='?lang='+state.lang,guide=t('Guide','מדריך'),privacy=t('Privacy settings','הגדרות פרטיות');
+  $('skip51').textContent=t('Skip to planner','דילוג לתכנון');
+  $('music51').innerHTML=icon5('note51');playerLabels51();
+  $('guide51').href='./guide.html'+lang;
+  $('guide51').title=guide;$('guide51').innerHTML=icon5('book51')+'<span>'+guide+'</span>';
+  $('guide51').setAttribute('aria-label',guide);
+  $('redButton').setAttribute('aria-pressed',String(state.red));
+  $('intro51').hidden=!!prefs51.chosen;
+  if(!prefs51.chosen){
+    $('intro51').innerHTML='<div>'+icon5('shield51')+'<div><b>'+t('Plan on this device','תכנון במכשיר הזה')+'</b><p>'+t('Plans are saved in your browser. Forecasts, maps and live surveys are optional. No ads or analytics.','התוכניות נשמרות בדפדפן. תחזיות, מפות וסקרי שמיים מקוונים זמינים לבחירתכם. אין פרסומות או מעקב שימוש.')+' <a href="./privacy.html'+lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a></p></div></div><div class="buttons51"><button class="ghost" id="later51">'+t('Local only','מקומי בלבד')+'</button><button class="ghost" id="choose51">'+t('Choose services','בחירת שירותים')+'</button></div>';
+    $('later51').onclick=()=>setPrefs51({weather:false,maps:false,surveys:false});
+    $('choose51').onclick=()=>privacy51()
+  }
+  $('links51').innerHTML='<a href="./guide.html'+lang+'">'+guide+'</a><button id="privLink51">'+privacy+'</button><a href="./privacy.html'+lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a><a href="./terms.html'+lang+'">'+t('Terms & credits','תנאי שימוש וקרדיטים')+'</a><a href="./terms.html'+lang+'#accessibility">'+t('Accessibility','נגישות')+'</a><a href="./privacy.html'+lang+'#contact">'+t('Contact','יצירת קשר')+'</a><small>AstroWindow 5.1.0</small>';
+  $('privLink51').onclick=()=>privacy51();
+  for(const b of document.querySelectorAll('.dialog-close'))b.setAttribute('aria-label',t('Close','סגירה'));
+  for(const [id,en,he] of [['targetDialog','Target framing','מסגור מטרה'],['conditions','Observing conditions','תנאי תצפית'],['mapDialog','Observing site','אתר תצפית'],['sensorDialog','Calibration','כיול'],['surveySelect','Sky survey','סקר שמיים'],['mapSearchInput','Place search','חיפוש מקום'],['fovFrame','Move frame with arrow keys','הזזת המסגרת בעזרת מקשי החצים']])$(id).setAttribute('aria-label',t(en,he))
+}
+function route51(){
+  const route=location.hash.slice(1),actions={
+    sky:()=>openSimulator(),calendar:()=>openWindowCalendar(),weather:openWeather44,
+    atlas:()=>openAtlas5(),map:()=>openMapPicker(null,true),window:startPan,phd:openPHD5,offline:storagePanel5,
+    privacy:()=>privacy51(),music:music51
+  };
+  if(['dashboard','targets','plan','journal','settings','places'].includes(route))switchView(route);
+  else if(Object.hasOwn(actions,route))actions[route]();
+  else if(!location.search.includes('lang='))return;
+  try{history.replaceState(null,'',location.pathname)}catch{}
+}
+function init51(){
+  addEventListener('pagehide',()=>player51?.pause());
+  $('music51').onclick=music51;
+  $('skip51').onclick=e=>{e.preventDefault();$('main51').focus()};
+  window.addEventListener('hashchange',route51);
+  route51()
+}
+let compositionRequest51=0,compositionLabel51='';
+function loadComposition51(target){
+  const view=$('aladinView'),box=$('aladinContainer'),t=say,ticket=++compositionRequest51;
+  const aspect=box.clientWidth/box.clientHeight, photo=new Image(),current=()=>ticket===compositionRequest51&&$('targetDialog').open;
+  const install=(img,width)=>{
+    img.alt='';img.draggable=false;img.style.width=width+'%';view.replaceChildren(img)
+  };
+  photo.src=embeddedPhotos[target.id];
+  install(photo,Math.max(.088,Math.max(target.w,target.h)*1.38/60)*100/compositionViewFov);
+  const local=t('Local DSS2 preview · approximate scale. ','תצוגת DSS2 מקומית · קנה המידה משוער. ');
+  compositionLabel51=local;
+  const button=$('netSurvey51');
+  button.hidden=prefs51.surveys;
+  button.textContent=t('Enable online surveys','הפעלת סקרי שמיים מקוונים');
+  button.onclick=()=>privacy51('surveys');
+  $('surveySelect').disabled=!prefs51.surveys;
+  $('surveySelect').value=prefs51.surveys?frameState.survey:'P/DSS2/color';
+  updateCompositionStatus();
+  if(!prefs51.surveys)return;
+  const src=$('surveySelect').value||'P/DSS2/color',img=new Image();
+  const width=Math.min(1300,Math.round(box.clientWidth*1.5)),height=Math.round(width/aspect);
+  const query=new URLSearchParams({hips:'CDS/'+src,width,height,fov:compositionViewFov.toFixed(7),projection:'TAN',coordsys:'icrs',ra:target.ra,dec:target.dec,format:'jpg'});
+  compositionLabel51=t('Loading survey… ','טוען סקר… ');updateCompositionStatus();
+  img.onload=()=>{if(current()&&prefs51.surveys){install(img,100);compositionLabel51='';updateCompositionStatus()}};
+  img.onerror=()=>{if(current()){compositionLabel51=t('Survey unavailable. ','הסקר אינו זמין. ')+local;updateCompositionStatus()}};
+  img.referrerPolicy='no-referrer';img.crossOrigin='anonymous';
+  img.src='https://alasky.cds.unistra.fr/hips-image-services/hips2fits?'+query
+}
+function manualMap51(p){
+  const t=say;
+  $('manualMap51').innerHTML='<label>'+t('Latitude °','קו רוחב °')+'<input type="number" step="any" min="-90" max="90" id="editLat51" required dir="ltr"></label><label>'+t('Longitude °','קו אורך °')+'<input type="number" step="any" min="-180" max="180" id="editLon51" required dir="ltr"></label><button type="button" class="ghost" id="allowMap51">'+t('Enable maps','הפעלת מפות')+'</button>';
+  $('editLat51').value=p.lat;$('editLon51').value=p.lon;
+  $('allowMap51').onclick=()=>privacy51('maps',()=>{closeMapPicker();openMapPicker(p.id)})
+}
 </script>
 <template id="licenses">leaflet-license.txt
 BSD 2-Clause License

@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d101b">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Updated 29 December 2026">
+<title data-he="תנאי שימוש ונגישות · AstroWindow">Terms and accessibility · AstroWindow</title>
+<link rel="icon" href="data:,">
+<script>(function setup(){
+  const root=document.documentElement
+  let prefs
+  try { prefs=JSON.parse(localStorage.getItem('astrowindow.v2')) } catch {}
+  const lang=new URLSearchParams(location.search).get('lang')
+  const he=(lang==='en'||lang==='he'?lang:prefs?.lang)==='he'
+  root.lang=he?'he':'en'
+  root.dir=he?'rtl':'ltr'
+  if(prefs?.red===true){
+    root.classList.add('red')
+    document.querySelector('[name=theme-color]').content='#110000'
+  }
+  if(he)document.title=document.querySelector('title').dataset.he
+})();</script>
+<style>
+:root {
+ color-scheme:dark;
+ --page:#090c15;--bar:#0d101b;--panel:#121623;--wash:#1d2035;
+ --line:#2b3041;--ink:#f5f6ff;--text:#cdd2e4;--muted:#a8afc8;
+ --accent:#c0acff;--tint:#2d2948;--focus:#8ee4ed;--shade:#392e61;
+ --mount:#38385f;--ridge:#252743;--ground:#15192c;
+ font:100%/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ scroll-padding-top:98px;
+}
+:root.red {
+ --page:#090000;--bar:#110000;--panel:#190303;--wash:#240505;
+ --line:#541414;--ink:#ff7770;--text:#f0655e;--muted:#dd5753;
+ --accent:#ff7770;--tint:#410907;--focus:#ff9590;--shade:#420707;
+ --mount:#540a0a;--ridge:#400808;--ground:#250303;
+}
+* {box-sizing:border-box}
+body {background:var(--page);color:var(--ink);margin:0;overflow-wrap:anywhere}
+[lang=he] body {font-family:Arial,"Segoe UI",sans-serif}
+a {color:var(--accent);text-underline-offset:.2em}
+a:hover {color:var(--ink)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px;border-radius:5px}
+.i {display:inline-block;vertical-align:middle;flex:none}
+[dir=rtl] .i-arrow,[dir=rtl] .sky {transform:scaleX(-1)}
+.wrap {width:min(1120px,92%);margin-inline:auto}
+.skip {position:fixed;top:-120px;inset-inline-start:10px;z-index:20;background:var(--page);padding:12px}
+.skip:focus {top:10px}
+header {position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.pages,.tab,.btn,.caption,.label,.chapter,.jump,.ftlinks,.foot,.to-top {display:flex;align-items:center}
+.bar {min-height:74px;gap:20px;justify-content:space-between}
+.brand,.btn,.tab,.jump,.toc a,.foot a,.to-top {text-decoration:none}
+.brand {gap:.55rem;color:var(--ink);font-size:1.25rem;font-weight:750;letter-spacing:-.045em}
+.brand .i {height:36px;width:36px;color:var(--accent)}
+.pages,.tools {gap:6px}
+.tab,.btn,.jump {gap:7px;justify-content:center;min-height:44px;line-height:1.4;font-weight:600;padding:10px 15px;font-size:.94rem;border-radius:12px}
+.tab {color:var(--muted)}
+.tab .i {height:18px;width:18px}
+.tab[aria-current],.tab:hover,.btn:hover,.to-top:hover {color:var(--accent);background:var(--wash)}
+.btn,.to-top {color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+.btn.open {background:var(--accent);color:var(--page);border-color:var(--accent)}
+.btn.open:hover {background:var(--ink)}
+.open .i {width:18px;height:18px}
+.banner {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 60%,var(--shade),transparent 67%),var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+[dir=rtl] .banner {background:radial-gradient(ellipse at 24% 60%,var(--shade),transparent 67%),var(--panel)}
+.mast {min-height:220px;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;position:relative;padding-block:32px;padding-inline-end:37%}
+.sky {height:auto;width:40%;position:absolute;bottom:-1px;inset-inline-end:-.5%;color:var(--accent);z-index:-1;mask-image:linear-gradient(to right,#000 78%,transparent 100%)}
+.caption,.label {font-size:.78rem;font-weight:700;gap:10px;color:var(--accent);letter-spacing:.11em;text-transform:uppercase}
+[lang=he] :is(.caption,.label){font-size:.95rem;letter-spacing:0}
+.caption::before {content:'';width:24px;height:2px;background:var(--accent)}
+h1,h2,h3 {line-height:1.22;letter-spacing:-.025em;margin:0;text-wrap:balance}
+[lang=he] :is(h1,h2,h3) {letter-spacing:0}
+h1 {margin:.2em 0;font-size:clamp(2.15rem,4.2vw,3.3rem)}
+.subtitle {margin:0;max-width:56ch;font-size:1.1rem;color:var(--text);line-height:1.48}
+.columns {display:grid;grid-template-columns:minmax(235px,27%) minmax(0,1fr);gap:6%;align-items:start;margin-block:42px 60px}
+.toc {position:sticky;top:96px;font-size:.94rem;line-height:1.35}
+.toc .label {margin-block:0 14px}
+.toc ul {list-style:none;margin:0;padding:4px 7px 4px 4px;max-height:calc(100dvh - 154px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.toc li+li {margin-top:1px}
+.toc a {display:flex;align-items:baseline;gap:.8em;padding:9px 11px;border-radius:10px;color:var(--text)}
+.toc a span {flex:none;font-weight:650;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.toc a[aria-current],.toc a:hover {background:var(--wash)}
+.toc a[aria-current],.toc a[aria-current] span,.toc a:hover {color:var(--accent)}
+.toc a[aria-current] {font-weight:600}
+.toc.mobile {display:none}
+main {min-width:0}
+section {color:var(--text);font-size:1.065rem;line-height:1.74}
+section+section {margin-top:38px;border-top:1px solid var(--line);padding-top:34px}
+section:focus,main:focus {outline:none}
+section :is(p,ol,ul) {margin:.78em 0}
+section ol,section ul {padding-inline-start:1.5em}
+section li {padding-inline-start:.3em}
+section li+li {margin-top:.55em}
+li::marker {color:var(--accent);font-weight:700}
+strong,h2,h3 {color:var(--ink)}
+h2 {font-size:clamp(1.45rem,2.3vw,1.88rem)}
+h3 {font-size:1.19rem;margin-top:1.5em}
+.chapter {gap:13px;margin-bottom:16px}
+.chapter .i {color:var(--accent);width:44px;height:44px;padding:10px;background:var(--tint);border-radius:13px}
+aside {font-size:.97em;line-height:1.6;margin:1.1em 0;background:var(--panel);border-inline-start:3px solid var(--accent);padding:15px 20px;border-radius:4px 12px 12px 4px}
+[dir=rtl] aside {border-radius:12px 4px 4px 12px}
+.jump {display:inline-flex;border:1px solid var(--line);background:var(--wash);margin-top:5px;margin-inline-end:8px}
+.jump:hover {border-color:var(--accent)}
+.jump .i {width:18px;height:18px}
+footer {background:var(--bar);border-top:1px solid var(--line);padding:24px 0 max(26px,env(safe-area-inset-bottom))}
+.foot,.ftlinks {gap:8px 18px;flex-wrap:wrap}
+.foot {justify-content:space-between}
+.foot a {font-size:.94rem;display:inline-flex;align-items:center;min-height:40px}
+.foot .brand {font-size:1.06rem}
+.foot .brand .i {width:28px;height:28px}
+.to-top {position:fixed;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-end:14px;width:44px;height:44px;justify-content:center;box-shadow:0 3px 12px #0005;border-radius:50%;color:var(--accent)}
+.to-top[hidden] {display:none}
+@media (max-width:1240px) {
+ .to-top,.to-top[hidden] {display:flex;position:static;flex:none;border-radius:11px;height:40px;width:40px;box-shadow:none}
+ .to-top[hidden] {visibility:hidden}
+}
+@media (max-width:1060px){
+ .bar {gap:12px}
+ .tab {padding:8px 10px}
+ .tab .i {display:none}
+ .columns {gap:4.5%}
+ .foot {padding-inline-end:44px}
+}
+@media (max-width:850px){
+ :root {scroll-padding-top:128px}
+ .bar {flex-wrap:wrap;gap:6px;padding:10px 0 7px}
+ .pages {order:3;width:100%;justify-content:space-around;gap:4px}
+ .tab {flex:auto;min-height:40px}
+ .tab .i {display:block}
+ .mast {min-height:182px;padding-block:26px}
+ .columns {display:block;margin-block:22px 42px}
+ .toc.desktop {display:none}
+ .toc.mobile {display:block;position:relative;top:auto;padding:0 12px;margin-bottom:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+ .toc ul {max-height:none;padding:0 4px 8px}
+ .toc a {min-height:44px}
+ .toc summary {list-style:none;display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:600;cursor:pointer;min-height:50px}
+ summary::-webkit-details-marker {display:none}
+ summary .i {color:var(--accent)}
+ summary .i-down {margin-inline-start:auto}
+ [open] .i-down {transform:rotate(180deg)}
+}
+@media (max-width:600px){
+ .brand {gap:6px;font-size:1.1rem}
+ .brand .i {height:30px;width:30px}
+ .btn {padding:8px 11px;font-size:.89rem;gap:4px}
+ .tab {font-size:.9rem;padding:7px}
+ .tab .i {width:16px;height:16px}
+ .mast {min-height:174px;padding-inline-end:14%;padding-block:24px}
+ .sky {width:59%;inset-inline-end:-14%;opacity:.67;mask-image:none}
+ [lang=he] h1 {font-size:1.74rem}
+ h1 {font-size:1.93rem;text-shadow:0 2px 8px var(--bar)}
+ .subtitle {font-size:1rem;max-width:91%;text-shadow:0 1px 5px var(--page)}
+ .banner {background:linear-gradient(115deg,var(--panel) 34%,var(--shade))}
+ [dir=rtl] .banner {background:linear-gradient(-115deg,var(--panel) 34%,var(--shade))}
+ section {font-size:1.02rem;line-height:1.68}
+ section+section {margin-top:28px;padding-top:26px}
+ section ol,section ul {padding-inline-start:1.25em}
+ .chapter {gap:10px}
+ .chapter .i {height:39px;width:39px;padding:9px}
+ .jump {font-size:.94rem;padding:10px 12px}
+ aside {padding:13px 15px}
+}
+@media (max-width:390px){
+ .tab .i,.btn.open .i {display:none}
+ .btn {padding:8px 9px}
+ .brand {font-size:1rem}
+ .sky {inset-inline-end:-15%}
+}
+@media (max-height:490px){header,.toc {position:static}.toc ul {max-height:none}:root{scroll-padding-top:12px}}
+@media print{
+ :root,:root.red{color-scheme:light;--page:white;--panel:#eee;--ink:black;--text:#222;--accent:#34246d}
+ header,footer,.sky,.jump,.toc,.to-top,.caption,.skip {display:none!important}
+ .columns {display:block;margin:0}
+ .mast {padding:20px 0;min-height:0}
+ .banner {background:none!important}
+ h1,h2,h3,.chapter {break-after:avoid}
+ aside,li {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="Help and policies">
+    <a class="tab" href="./guide.html?lang=en"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Guide</a><a class="tab" href="./privacy.html?lang=en"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>Privacy</a><a class="tab" href="./terms.html?lang=en" aria-current="page"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>Terms</a>
+      <a class="to-top" href="#top" aria-label="Back to top" title="Back to top" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=he" lang="he" hreflang="he" aria-label="HE · עברית">HE</a>
+      <a class="btn open" href="./?lang=en">Open app<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">AstroWindow</div>
+      <h1>Terms and accessibility</h1><p class="subtitle">Updated 29 December 2026</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="On this page"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</div><ul><li><a href="#planning"><span aria-hidden="true">01</span>Using AstroWindow</a></li><li><a href="#safety"><span aria-hidden="true">02</span>Before you start a capture</a></li><li><a href="#limits"><span aria-hidden="true">03</span>Accuracy and availability</a></li><li><a href="#accessibility"><span aria-hidden="true">04</span>Accessibility</a></li><li><a href="#credits"><span aria-hidden="true">05</span>Sources and reuse</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="On this page"><ul><li><a href="#planning"><span aria-hidden="true">01</span>Using AstroWindow</a></li><li><a href="#safety"><span aria-hidden="true">02</span>Before you start a capture</a></li><li><a href="#limits"><span aria-hidden="true">03</span>Accuracy and availability</a></li><li><a href="#accessibility"><span aria-hidden="true">04</span>Accessibility</a></li><li><a href="#credits"><span aria-hidden="true">05</span>Sources and reuse</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="planning" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>Using AstroWindow</h2></div>
+        <p>AstroWindow helps you plan night photography. You choose the site, equipment and settings. Follow local rules, respect private property and keep the camera away from people and private spaces when marking your sky.</p>
+    <p>Use the services within their published limits. Do not disrupt access for others or bypass provider restrictions. Review <a href="./privacy.html?lang=en">privacy and cookies</a> before enabling online features.</p>
+      </section>
+<section id="safety" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>Before you start a capture</h2></div>
+        <ul>
+      <li>Check the site and official weather alerts. A visibility score can be high even during a storm. Forecasts may be missing or outdated.</li>
+      <li>Check the time zone, target coordinates, rotation and clearance by hand. A compass error or a new obstruction can change your view. Verify mount limits, cables and meridian flips before running an exported plan. AstroWindow does not control your equipment.</li>
+    </ul>
+    <aside>Never aim a camera or telescope at the Sun while using this night planner. See <a href="https://science.nasa.gov/eclipses/safety/" rel="noreferrer">NASA’s solar safety guide</a>.</aside>
+      </section>
+<section id="limits" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>Accuracy and availability</h2></div>
+        <p>Times, rankings, sky brightness, framing and exposure estimates depend on your inputs and the available data. The app and external services may change or become unavailable. Accuracy, uninterrupted service and recovery of lost entries cannot be guaranteed. Keep a <a href="./?lang=en#offline">backup</a> before clearing storage or changing devices.</p>
+    <p>You keep all rights that cannot be waived under applicable law.</p>
+      </section>
+<section id="accessibility" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>Accessibility</h2></div>
+        <p>Switch between English and right-to-left Hebrew with HE or EN. Try browser zoom to enlarge text and switch off red night mode for standard colours. Music is optional and can be paused.</p>
+    <p>Maps, charts, camera tracing and framing rely on visual detail or gestures. Some features may be difficult with a keyboard or screen reader. You can enter coordinates and sky limits manually, and check times in target lists and saved plans.</p>
+    <p>For accessibility feedback or help with a task, see the <a href="https://github.com/fyod20-bit" rel="noreferrer">maintainer’s GitHub profile</a>. Describe the page, what you tried and any assistive technology involved. Leave out private information.</p>
+      </section>
+<section id="credits" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>Sources and reuse</h2></div>
+        <ul>
+      <li>Forecast and place data from <a href="https://open-meteo.com/en/license" rel="noreferrer">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>), including Copernicus CAMS air quality data. AstroWindow combines these data with your limits to calculate its own scores.</li>
+      <li>Map data © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">OpenStreetMap contributors</a>. Sky brightness estimates use <a href="https://djlorenz.github.io/astronomy/lp/" rel="noreferrer">David Lorenz’s Light Pollution Atlas</a> (2025).</li>
+      <li>Sky imagery via <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits/" rel="noreferrer">CDS HiPS2FITS</a> includes DSS2 from <a href="https://archive.stsci.edu/publishing/data-use" rel="noreferrer">STScI</a>, <a href="https://outerspace.stsci.edu/display/PANSTARRS/" rel="noreferrer">Pan-STARRS</a> and <a href="https://irsa.ipac.caltech.edu/Missions/2mass.html" rel="noreferrer">2MASS</a>, a University of Massachusetts and IPAC/Caltech project funded by NASA and NSF.</li>
+    </ul>
+    <p>Check each source’s licence and attribution requirements before reusing data, images, music or software. See the <a href="https://github.com/fyod20-bit/Astro-Maps" rel="noreferrer">project repository</a> for software notices. Use <a href="https://github.com/fyod20-bit/Astro-Maps/issues" rel="noreferrer">GitHub Issues</a> only for public bug reports. Remove personal details, coordinates and private notes first.</p>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="More information">
+      <a href="./guide.html?lang=en">Guide</a>
+      <a href="./privacy.html?lang=en">Privacy and cookies</a>
+      <a href="./?lang=en#privacy">Privacy settings</a>
+      <a href="./terms.html?lang=en">Terms</a>
+      <a href="./terms.html?lang=en#accessibility">Accessibility</a>
+      <a href="./privacy.html?lang=en#contact">Contact</a>
+    </nav>
+  </div></footer>
+  </div>
+<template><div id="top">
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="עזרה ומדיניות">
+    <a class="tab" href="./guide.html?lang=he"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>מדריך</a><a class="tab" href="./privacy.html?lang=he"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>פרטיות</a><a class="tab" href="./terms.html?lang=he" aria-current="page"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>תנאי שימוש</a>
+      <a class="to-top" href="#top" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=en" lang="en" hreflang="en" aria-label="EN · English">EN</a>
+      <a class="btn open" href="./?lang=he">לאפליקציה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">AstroWindow</div>
+      <h1>תנאי שימוש ונגישות</h1><p class="subtitle">עדכון אחרון ב־29 בדצמבר 2026</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="בעמוד הזה"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה</div><ul><li><a href="#planning"><span aria-hidden="true">01</span>השימוש ב־AstroWindow</a></li><li><a href="#safety"><span aria-hidden="true">02</span>לפני תחילת הצילום</a></li><li><a href="#limits"><span aria-hidden="true">03</span>דיוק וזמינות</a></li><li><a href="#accessibility"><span aria-hidden="true">04</span>נגישות</a></li><li><a href="#credits"><span aria-hidden="true">05</span>מקורות ושימוש חוזר</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="בעמוד הזה"><ul><li><a href="#planning"><span aria-hidden="true">01</span>השימוש ב־AstroWindow</a></li><li><a href="#safety"><span aria-hidden="true">02</span>לפני תחילת הצילום</a></li><li><a href="#limits"><span aria-hidden="true">03</span>דיוק וזמינות</a></li><li><a href="#accessibility"><span aria-hidden="true">04</span>נגישות</a></li><li><a href="#credits"><span aria-hidden="true">05</span>מקורות ושימוש חוזר</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="planning" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>השימוש ב־AstroWindow</h2></div>
+        <p>AstroWindow עוזרת לתכנן צילום לילה. אתם בוחרים את אתר התצפית, הציוד וההגדרות. פעלו לפי הכללים המקומיים, כבדו רכוש פרטי וכשאתם מסמנים את השמיים הימנעו מכיוון המצלמה לאנשים ולמרחבים פרטיים.</p>
+    <p>השתמשו בשירותים בהתאם למגבלות שפרסמו הספקים. אין להפריע לשימוש של אחרים או לעקוף מגבלות. לפני הפעלת שירותים מקוונים עיינו בעמוד <a href="./privacy.html?lang=he">פרטיות ועוגיות</a>.</p>
+      </section>
+<section id="safety" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>לפני תחילת הצילום</h2></div>
+        <ul>
+      <li>בדקו את השטח ואת אזהרות מזג האוויר הרשמיות. דירוג הנראות יכול להיות גבוה גם בזמן סערה. תחזיות עלולות להיות חלקיות או מיושנות.</li>
+      <li>בדקו בעצמכם את אזור הזמן, קואורדינטות המטרה, זווית הצילום והמרווח ממכשולים. סטייה במצפן או מכשול חדש עשויים לשנות את שדה הראייה. לפני הפעלת תוכנית שייצאתם בדקו את מגבלות המעמד, הכבלים וההיפוך במעבר במרידיאן. האפליקציה אינה שולטת בציוד.</li>
+    </ul>
+    <aside>לעולם אל תכוונו מצלמה או טלסקופ לשמש בזמן השימוש בכלי לתכנון צילום לילה. ראו את <a href="https://science.nasa.gov/eclipses/safety/" rel="noreferrer">הנחיות הבטיחות של נאס״א לתצפית בשמש</a>.</aside>
+      </section>
+<section id="limits" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>דיוק וזמינות</h2></div>
+        <p>הזמנים, הדירוגים וההערכות של בהירות השמיים, המסגור וזמני החשיפה תלויים במידע שהזנתם ובנתונים הזמינים. האפליקציה והשירותים החיצוניים עשויים להשתנות או להפסיק לפעול. אין אפשרות להבטיח דיוק, זמינות רציפה או שחזור של רשומות שאבדו. שמרו <a href="./?lang=he#offline">גיבוי</a> לפני ניקוי האחסון או החלפת מכשיר.</p>
+    <p>התנאים אינם גורעים מזכויות שאי אפשר לוותר עליהן לפי הדין החל עליכם.</p>
+      </section>
+<section id="accessibility" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>נגישות</h2></div>
+        <p>הלחצנים HE ו־EN מחליפים בין עברית מימין לשמאל לאנגלית. אפשר להגדיל את הטקסט באמצעות הגדלת התצוגה בדפדפן ולכבות את מצב הלילה האדום כדי לחזור לצבעים הרגילים. המוזיקה לבחירתכם וניתן להשהות אותה.</p>
+    <p>מפות, תרשימים, סימון בעזרת המצלמה ומסגור נשענים על פרטים חזותיים או על מחוות מגע. חלק מהפעולות עלולות להיות קשות עם מקלדת או קורא מסך. אפשר להזין קואורדינטות וגבולות שמיים ידנית ולבדוק זמנים ברשימות המטרות ובתוכניות ששמרתם.</p>
+    <p>למשוב על נגישות או לעזרה בפעולה מסוימת ראו את <a href="https://github.com/fyod20-bit" rel="noreferrer">פרופיל מנהל הפרויקט ב־GitHub</a>. ציינו באיזה עמוד נתקלתם בקושי, מה ניסיתם לעשות ובאיזו טכנולוגיה מסייעת השתמשתם, אם רלוונטי. אל תכללו פרטים אישיים.</p>
+      </section>
+<section id="credits" tabindex="-1">
+        <div class="chapter"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg><h2>מקורות ושימוש חוזר</h2></div>
+        <ul>
+      <li>תחזיות ונתוני מקומות באדיבות <a href="https://open-meteo.com/en/license" rel="noreferrer">Open-Meteo</a> ברישיון <a href="https://creativecommons.org/licenses/by/4.0/" rel="noreferrer">CC BY 4.0</a>, כולל נתוני איכות האוויר של Copernicus CAMS. האפליקציה משלבת את הנתונים עם המגבלות שהגדרתם כדי לחשב דירוגים.</li>
+      <li>נתוני המפה © <a href="https://www.openstreetmap.org/copyright" rel="noreferrer">תורמי OpenStreetMap</a>. הערכות בהירות השמיים מבוססות על <a href="https://djlorenz.github.io/astronomy/lp/" rel="noreferrer">אטלס זיהום האור של דייוויד לורנץ</a> לשנת 2025.</li>
+      <li>תמונות השמיים דרך <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits/" rel="noreferrer">CDS HiPS2FITS</a> כוללות את סקר DSS2 של <a href="https://archive.stsci.edu/publishing/data-use" rel="noreferrer">STScI</a>, את <a href="https://outerspace.stsci.edu/display/PANSTARRS/" rel="noreferrer">Pan-STARRS</a> ואת סקר <a href="https://irsa.ipac.caltech.edu/Missions/2mass.html" rel="noreferrer">2MASS</a>, מיזם משותף של אוניברסיטת מסצ׳וסטס ושל IPAC בקלטק במימון NASA ו־NSF.</li>
+    </ul>
+    <p>לפני שימוש חוזר בנתונים, בתמונות, במוזיקה או בתוכנה, בדקו את תנאי הרישיון ואת דרישות הייחוס של כל מקור. הודעות הרישוי של התוכנות מופיעות ב<a href="https://github.com/fyod20-bit/Astro-Maps" rel="noreferrer">מאגר הפרויקט</a>. השתמשו ב־<a href="https://github.com/fyod20-bit/Astro-Maps/issues" rel="noreferrer">GitHub Issues</a> לדיווח פומבי על תקלות בלבד. הסירו מראש פרטים מזהים, קואורדינטות והערות אישיות.</p>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="מידע נוסף">
+      <a href="./guide.html?lang=he">מדריך</a>
+      <a href="./privacy.html?lang=he">פרטיות וקובצי עוגיות</a>
+      <a href="./?lang=he#privacy">הגדרות פרטיות</a>
+      <a href="./terms.html?lang=he">תנאי שימוש</a>
+      <a href="./terms.html?lang=he#accessibility">נגישות</a>
+      <a href="./privacy.html?lang=he#contact">יצירת קשר</a>
+    </nav>
+  </div></footer>
+  </div></template>
+<script>(function enhance(){
+  const template=document.querySelector('template')
+  if(document.documentElement.lang==='he')document.getElementById('top').replaceWith(template.content)
+  template.remove()
+  const language=document.getElementById('language')
+  const alternate=language.getAttribute('href')
+  const details=document.querySelector('details')
+  const header=document.querySelector('header')
+  const chapters=[...document.querySelectorAll('main section')]
+  const storage=document.getElementById('storage')
+  if(storage&&new URLSearchParams(location.search).get('reset')==='1'&&location.hash==='#storage'){
+    try {
+      if(localStorage.getItem('astrowindow.v2')===null&&localStorage.getItem('astrowindow.privacy.v1')===null){
+        const note=document.createElement('aside')
+        note.setAttribute('role','status')
+        note.textContent=document.documentElement.lang==='he'
+          ? 'אין נתוני תכנון שמורים בדפדפן הזה. קבצים שהורדתם והרשאות הדפדפן מנוהלים בנפרד.'
+          : 'No saved planner data in this browser. Downloaded files and browser permissions are separate.'
+        storage.querySelector('.chapter').after(note)
+      }
+    } catch {}
+  }
+  const links=[...document.querySelectorAll('.toc a')]
+  const top=document.querySelector('.to-top')
+  const pane=document.querySelector('.desktop ul')
+  function syncHash(){language.setAttribute('href',alternate+location.hash)}
+  syncHash()
+  window.addEventListener('hashchange',syncHash)
+  details.addEventListener('click',e=>{
+    const a=e.target.closest('a')
+    if(!a)return
+    details.open=false
+    const section=document.getElementById(a.hash.slice(1))
+    if(section)section.focus({preventScroll:true})
+  })
+  let previous,requested=false
+  function update(){
+    requested=false
+    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+    const limit=header.getBoundingClientRect().height+40
+    let current=chapters[0]
+    for(const s of chapters)if(atEnd||s.getBoundingClientRect().top<=limit)current=s
+    top.hidden=scrollY<innerHeight*.7
+    if(previous===current)return
+    previous=current
+    for(const a of links){
+      if(a.hash==='#'+current.id){
+        a.setAttribute('aria-current','location')
+        if(pane.contains(a)&&pane.scrollHeight>pane.clientHeight){
+          const box=a.getBoundingClientRect(),view=pane.getBoundingClientRect()
+          if(box.bottom>view.bottom)pane.scrollTop+=box.bottom-view.bottom+4
+          if(box.top<view.top)pane.scrollTop-=view.top-box.top+4
+        }
+      }else a.removeAttribute('aria-current')
+    }
+  }
+  function request(){
+    if(!requested)requestAnimationFrame(update)
+    requested=true
+  }
+  addEventListener('scroll',request,{passive:true})
+  addEventListener('resize',request)
+  addEventListener('pageshow',request)
+  update()
+})();</script>
+</body>
+</html>

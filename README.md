@@ -1,62 +1,149 @@
-# AstroWindow 5.0
+# AstroWindow 5.1.0
 
-[Open AstroWindow](https://astrowindow.app/) · English and Hebrew · Mobile and desktop
+[Open AstroWindow](https://astrowindow.app/) · [User guide](https://astrowindow.app/guide.html) · [Privacy and cookies](https://astrowindow.app/privacy.html) · [Terms](https://astrowindow.app/terms.html) · [Accessibility](https://astrowindow.app/terms.html#accessibility)
 
-Static, installable astrophotography weather and session planner. No API keys or server are required.
+AstroWindow helps you decide **what to photograph, when to start and how much exposure time you can expect**. Trace the sky you can see from a balcony, garden or field. The planner checks when each target clears the surrounding buildings and trees, how it fits your camera and which parts of the night meet your weather limits.
 
-## GitHub Pages
+The app runs in a browser on a phone or computer. It supports English and right-to-left Hebrew, a red-light display and offline planning. There are no accounts, ads or analytics. Online services are off by default. To see live forecasts, maps or interactive sky imagery, enable the services you want in [Privacy settings](https://astrowindow.app/#privacy).
 
-1. Keep the app shell, service worker, manifest, icons and complete dss2/ directory together. Preserve CNAME for the existing domain.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, select **Deploy from a branch**, `main`, `/ (root)`.
-4. Open the generated HTTPS address. On mobile, use **Add to Home Screen** to install it.
+## Plan your first night
 
-Do not open `index.html` directly from the file system: location, offline caching, and installation require HTTPS or localhost.
+1. **Choose a [site](https://astrowindow.app/#places).** Enter coordinates, use device location or pick a point on a map. Save the observing position under a name you will recognize. Check the active site and local time before planning.
+2. **Set up your [rig](https://astrowindow.app/#settings).** Enter the effective focal length with any reducer or Barlow, aperture, sensor width and height in millimetres, and pixel size in micrometres. Select your filter and mount. Check the altitude, cloud, wind and dew limits.
+3. **[Map your sky](https://astrowindow.app/#window)** if you have obstructions. Skip this step for an open horizon. The minimum altitude still applies.
+4. **Pick an evening on [Overview](https://astrowindow.app/#dashboard).** The date refers to the evening the session starts. Before 06:00 the app defaults to the previous evening. Use the timeline to compare the target’s altitude, the Moon and cloud cover.
+5. **Compare [Targets](https://astrowindow.app/#targets).** Open a photo to inspect the survey image. Choose a target name to check the camera frame. Bookmark promising objects or add one to your plan.
+6. **Open [Planner](https://astrowindow.app/#plan).** Set your exposure and overheads in **Capture settings**, run the optimizer, review the proposed blocks and save the plan. Check the latest conditions before setting up.
 
-Weather data: Open-Meteo. Astronomy calculations: SunCalc plus local coordinate transforms.
+For additional tools, open **My observatory → All tools** on Overview. Use **HE** or **EN** to change language. The [music player](https://astrowindow.app/#music) is available from the note icon in the header.
 
-## My observatory
+## Measure the opening from your telescope
 
-Open **My observatory → All tools** on Overview. The weather panel shows remaining exposure opportunities after setup. GO, MAYBE and NO-GO reflect target visibility, session limits and forecast conditions. Estimated seeing, transparency, confidence and condensation risk are qualitative. The weather dialog explains the inputs. Cloud layers and high-altitude wind come from Open-Meteo. CAMS via Open-Meteo supplies dust and aerosol information when available.
+Stand near the telescope’s optical position. A small change in viewpoint matters when a nearby wall or roof blocks the sky.
 
-**Sky atlas** supports DSS2 and 2MASS, coordinate entry, pan and zoom, camera rotation and mosaic layouts up to 6 × 6. Save each layout for a target and rig. Panel overlap is nominal. Check the outer edges on large or high-declination fields. The ASIAIR clipboard export provides J2000 centres for compatible versions of Plan. Verify the positions and set rotation, exposure, filter and mount parameters in ASIAIR. Use the separate CSV for timeline or panel details.
+- With the camera open, aim the fixed crosshair at one corner of the visible sky and add a point. Pan the phone to the next corner. Continue around the boundary in order, including bends around trees and buildings.
+- Use the mini-map to check the connected outline and each point’s azimuth and altitude. The camera helps you aim. The saved opening uses angles, so it can extend well beyond a single camera view.
+- Undo or correct inaccurate points before saving. Record separate openings for disconnected patches of sky. You can also enter boundaries manually if the phone lacks a suitable compass.
+- Check the saved outline in the [Sky simulator](https://astrowindow.app/#sky). Leave a margin at the edges. Metalwork, reinforced walls and phone cases can disturb the compass.
 
-**PHD2 guiding** reads text logs locally, separates sessions and charts guide errors with an adjustable time range. Guide log files are neither uploaded nor included in backups.
+Each site keeps its own opening. In **Planner → Capture settings**, choose whether the target centre alone or the entire camera frame must clear the boundary. Whole-frame checking uses the composition saved for the active target and rig.
 
-**Light pollution** displays [David Lorenz's 2025 Light Pollution Atlas](https://djlorenz.github.io/astronomy/lp/) over OpenStreetMap. A higher modeled zenith magnitude per square arcsecond indicates a darker sky. You can apply the estimate to a site. Enter an observed Bortle rating separately.
+## Read the ranking
 
-**Offline & backup** downloads all 46 DSS2 photos on request. After the first online visit the service worker caches the app and local thumbnails. Live weather, the moving atlas and geographic maps require a connection. Backups contain saved locations, equipment, outlines, layouts, settings, logbook and plans. Keep the JSON file private. Restore previews the file and asks before replacing local data. Browser storage is separate for each device and domain.
+**A high visibility score can coexist with zero usable hours.** A galaxy might clear the roof for three hours while every forecast slot exceeds your cloud limit. The visibility score tells you the opportunity is worth revisiting on a clearer night.
 
-## Measuring an available sky window
+| What you see | How to interpret it |
+| --- | --- |
+| Inside your sky window | The target centre is above your minimum altitude and inside an enabled opening during astronomical darkness. |
+| Visibility | A comparison of opportunities based on altitude, framing, filter suitability, light pollution, Moon glare and frame clearance. |
+| Forecast | Eligible slots combine 65% sky quality with 35% weather quality. Cloud cover, wind, gusts, dew margin and precipitation can rule out a slot entirely. |
+| Net integration | Estimated exposure time after accounting for capture overhead. This can be shorter than the visible interval. |
 
-Open **Overview → Map my sky**. Aim the fixed reticle at each boundary point and save the outline on the mini-map. You can record several openings. Use **Planner → Capture settings** to choose between whole-frame clearance and target-centre filtering. Visibility uses minute samples and imaging sequences use complete half-hour slots.
+The planner samples positions every minute while the Sun is more than 18° below the horizon. It tests complete 30-minute slots starting at astronomical dusk. A target that clears an obstruction for 25 minutes can appear on the timeline without producing a schedulable block.
 
-Phone compass accuracy can be degraded near a metal mount, tripod, car or reinforced wall. Calibrate the compass first and measure a few steps away from the rig.
+The score starts with 78% of the mean quality of the longest qualifying stretch. Duration adds up to 14 points and estimated integration adds up to 8. Use this as a comparison between targets. A score of 90 does not imply a 90% chance of clear skies.
 
-Target cards distinguish the geometric window from weather usability. A target can be inside the measured opening but have zero weather-usable hours. Its rank remains a meaningful best-hours score, and the card explains which condition prevented an hour from reaching the usable threshold.
+With a current forecast, incomplete slots are excluded from weather-based scheduling. If no current forecast is available, including when the data is six hours old or older, the planner can work from visibility alone. During an ongoing night, the optimizer also accounts for the current time and remaining setup. The full-night ranking can therefore differ from what is still possible.
 
-The main page shows the active window, selected-target entry and exit times, and a quick enable/disable switch. Select a legend item to hide or restore the layer. Open Conditions for gusts, dew margin and Moon separation.
+## Look ahead
 
-Each target detail includes an astronomical survey image and the exact active-rig sensor field of view. Drag the cyan sensor frame, rotate it with the position-angle control, switch between visible-light and infrared surveys, and save a separate composition for each target and rig profile.
+- **[Target calendar](https://astrowindow.app/#calendar)** helps you find future nights when a target passes through your opening. Check the interval and how much of it falls while the Moon is below the horizon. Use Planner for the final frame and weather checks.
+- **Seven-night outlook → Full calendar** lets you browse months and select a night. Moon illumination is calculated around the midpoint of astronomical darkness. Forecasts can extend up to 16 days. Later dates still have astronomical predictions. An asterisk marks incomplete overnight coverage.
+- **[Imaging weather](https://astrowindow.app/#weather)** shows cloud layers, wind, gusts, humidity, dew risk and available dust data. Review the forecast age and coverage alongside the imaging recommendation. Seeing and transparency estimates are approximate. Check actual conditions at the site.
+- **[Light pollution](https://astrowindow.app/#map)** overlays a model of zenith sky brightness on the map. Higher magnitudes per square arcsecond indicate darker skies. Save an estimate with a site or enter your own measurements and Bortle rating.
 
-To add an observing site visually, open **Sites → Choose exact point on map**. Search for an area, tap anywhere on the map, drag the marker for precision, or centre on phone GPS. Name the point, optionally add Bortle/SQM, and save it as the active site. Map tiles use OpenStreetMap.
+## Frame, capture and review
 
-Every saved site owns its own sky-window calibration and modeled/measured light-pollution fields. Use **LP estimate** to open that coordinate on LightPollutionMap.app, then store the displayed decimal Bortle and SQM through **Edit / map**. AstroWindow applies a filter-aware light-pollution penalty: broadband galaxies, reflection nebulae and dark nebulae are affected more strongly than Ha/OIII or SII/OIII imaging.
+**Single field.** In **View framing**, drag and rotate the sensor rectangle, then save the composition for that rig. Use the arrow keys to move a focused frame. The local preview has an approximate scale. Enable online sky surveys for the surrounding field. The 46 catalogue previews are real DSS2 colour fields. Faint emission may be difficult to see in broadband imagery.
 
-The minimum target altitude is a global scoring limit under **Rig → Scoring Limits**.
+**Mosaic.** Open [Sky atlas](https://astrowindow.app/#atlas) to explore DSS2 or 2MASS by target or coordinates. Set camera rotation and overlap, then save a layout up to 6 × 6 panels. Inspect the outer edges of wide fields and fields near the celestial poles. The stated overlap is nominal. Atlas layouts are stored separately from single-target framing.
 
-## Night planning
+**Capture.** Allow for preparation, target changes, autofocus, dithering, settling and meridian flips. Export the plan timeline or mosaic panel centres as CSV. For compatible ASIAIR versions, copy the J2000 positions into **Plan → + → Import**. Verify the coordinates and set rotation, exposure, filters and mount limits in the capture software. AstroWindow does not drive the mount.
 
-The date is the evening at the observing site. Before 06:00 the default is the preceding evening. The planner uses astronomical darkness and samples your viewing window. It handles continuous darkness or daylight. For new sites outside Israel without a resolved forecast timezone, times default to UTC.
+**Review.** Record accepted frames, exposure length, filter, guiding and processing notes in [Logbook](https://astrowindow.app/#journal). Use [PHD2 guiding](https://astrowindow.app/#phd) to open a text guide log, select a session and inspect RA and Dec errors over a chosen interval. Supply the guider’s pixel scale if the log lacks it and you need RMS in arcseconds.
 
-Visibility scores are comparative estimates. The planner uses visibility alone when hourly data is missing or more than six hours old. Check Conditions for the forecast status. The optimizer favors bookmarks and longer contiguous sessions. Capture settings reserve time for setup, target changes, autofocus, dithering, settling and meridian flips. Edit the sequence and save before leaving. All plans and logs are local to the browser and origin. Export CSV for portable records.
+## Privacy, offline use and backups
 
-The banner is decorative. All 46 previews are 640 × 640 DSS2 color fields from STScI via CDS HiPS2FITS. The catalogue and preview use the same target coordinates. Faint emission may be difficult to see in broadband images. The framing dialog uses Aladin Lite for real survey imagery when online. The offline ellipse represents catalog dimensions only. Frame offsets assume a centered north-up view. Keep the survey at the initial zoom and center while moving the frame.
+After the app loads you can plan locally. [Privacy settings](https://astrowindow.app/#privacy) let you enable each online service independently.
 
-Open-Meteo receives the active site coordinates for forecasts and a rounded location for air quality. Online maps, geocoding and sky surveys use external services. Bundled third-party licenses are in vendor/. The service worker is enabled on GitHub Pages.
+| Optional service | What a request can reveal |
+| --- | --- |
+| Forecast and air quality | Open-Meteo receives the active site's latitude and longitude rounded to two decimal places. |
+| Site maps and place search | Map providers receive the requested map area. The geocoding service receives your search text. |
+| Sky surveys | CDS receives the celestial coordinates, field of view and survey requested for the displayed field. |
 
-## Calendar and outlook
+The browser manages location, camera and orientation permissions separately. Manual site entry and local sky calculations are available without those permissions. See [Privacy, cookies and storage](https://astrowindow.app/privacy.html) for the details.
 
-Select the date in the toolbar or Full calendar in the seven-night outlook. Pick a night to see the current target's interval and the Moon phase at the midpoint of astronomical darkness. Plan this night moves the dashboard to that evening. With Auto pick active the top target may change.
+After an online visit, a supported browser can cache the app for offline use. Open [Offline & backup](https://astrowindow.app/#offline) to save all 46 survey photos before a trip. Test by reopening the app in airplane mode. Live forecasts, map tiles and interactive surveys need a connection.
 
-Open-Meteo provides up to 16 forecast days. Low temperature, maximum sustained wind speed, average relative humidity and average cloud cover use the available half-hour slots in astronomical darkness. Asterisks indicate incomplete overnight coverage. Only full weather data is used for weather-based scheduling. Later dates use geometry alone. Primary phase names mark a crossing within 12 hours of the midpoint. The percentage shows illumination at that midpoint.
+**Back up before changing devices, clearing site data or switching domains.** Each browser profile and origin has separate storage. There is no automatic cross-device sync.
+
+1. Export a JSON backup from **Offline & backup**. Keep it private. It can include precise locations, sky outlines, equipment, compositions, mosaics, bookmarks, plans and logbook entries.
+2. On the destination device, select that file and review the displayed counts. Confirm only when ready to replace the current data.
+3. Verify the active site, rig and a saved plan. Privacy choices, weather caches, survey photos and raw guiding logs are excluded. Guide logs are processed locally.
+
+To clear this copy, open **Privacy settings → Manage data on this device → Clear app data** and confirm. Turning off only weather removes cached forecasts and air quality without touching plans. Files you downloaded remain on your device until you delete them separately.
+
+## Music under the stars
+
+Open the **music note** in the header and press **Play** for *Night Drift*, an original 48-second loop of soft piano and ambient synth. The 385 kB stereo MP3 loads from this site only on request. The app never autoplays or pre-caches it. Set the volume in the player or on your device. Close the player to keep listening across planner tabs, or reopen it and press **Pause**. Leaving the app page stops playback.
+
+## Troubleshooting
+
+| Symptom | First checks |
+| --- | --- |
+| No targets qualify | Confirm the site, date and astronomical darkness. Temporarily disable the opening to isolate a boundary problem. Check minimum altitude, whole-frame clearance and weather limits. |
+| Times look shifted | Verify the site’s time zone and evening date. A site outside Israel without a resolved time zone can fall back to UTC. |
+| The camera or compass is unavailable | Use HTTPS, check browser permissions and try manual points. Recheck compass readings away from metal. |
+| Weather or the atlas is blank | Check online privacy choices and connectivity. Refresh the forecast. Cached previews can still work during a provider outage. |
+| A previous version still opens | Reconnect, reload the page and reopen the installed app. Export a backup before clearing any browser storage. |
+| Saved plans appear missing | Check the exact domain, browser profile, site, rig and date. Restore a backup if you changed devices or domains. |
+
+## Run and maintain the site
+
+The published repository is a static site. No package installation, build command or API key is needed to serve the checked-in version.
+
+```sh
+git clone https://github.com/fyod20-bit/Astro-Maps.git
+cd Astro-Maps
+python3 -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [the local site](http://127.0.0.1:8000/). Use HTTPS for testing on a phone. Opening the HTML directly from disk can prevent permissions and offline caching from working. On a supported phone, open the live HTTPS site and choose **Install app** or **Add to Home Screen** from the browser menu.
+
+### Release files
+
+| Path | Purpose |
+| --- | --- |
+| `index.html` | App entry point, embedded scripts and styles, catalogue and small previews. Check the actual references here before editing standalone assets. |
+| `guide.html`, `privacy.html`, `terms.html` | User help, privacy, terms and accessibility information. Keep both languages and links in step with the app. |
+| `sw.js` | Service worker for versioned offline caching. Update its cache version and expected application version together with `index.html`. |
+| `manifest.webmanifest`, `icons/` | Installation metadata and icons. |
+| `audio/starlight.mp3` | On-demand music. Keep it out of the shell cache and avoid preload links. |
+| `dss2/` | Full survey previews. Preserve the filenames referenced by the catalogue. |
+| `CNAME` | Custom domain for the production deployment. Remove or replace it in an independent fork. |
+
+Keep site assets relative to the deployment root so project Pages URLs work too. Ship the HTML, worker and any new assets together. Preserve the previous release’s storage compatibility or provide a tested migration.
+
+### Deploy with GitHub Pages
+
+1. Push the complete static site to the publishing branch. For this repository, use **Settings → Pages → Build and deployment → Deploy from a branch → main → / (root)**.
+2. Check the [Pages deployment](https://github.com/fyod20-bit/Astro-Maps/actions) and verify the custom domain and HTTPS in repository settings. See [GitHub’s publishing source guide](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
+3. Test both a fresh browser profile and a returning installation with the previous worker. Confirm that the new version loads and existing saved data survives.
+
+### Smoke tests before release
+
+- [ ] Open Overview on a narrow phone and desktop. Switch English and Hebrew, then open the guide and privacy pages.
+- [ ] With online services disabled, confirm local planning works and check the network panel for third-party requests. Confirm no music downloads before Play.
+- [ ] Save a test opening, compare centre and full-frame visibility, then compare the same target on Overview and **View all**.
+- [ ] Try a forecast night and a date beyond forecast coverage. Save a plan and check the CSV.
+- [ ] Reopen offline. Restore a sample backup in a disposable profile and verify its contents.
+
+For project contact, see the [maintainer’s GitHub profile](https://github.com/fyod20-bit). Use [GitHub Issues](https://github.com/fyod20-bit/Astro-Maps/issues) only for public bug reports. Include the browser, device, version and steps to reproduce. Remove precise coordinates, private notes and identifying details from screenshots and logs.
+
+## Data and credits
+
+- [Open-Meteo](https://open-meteo.com/en/docs) provides forecasts and [place search](https://open-meteo.com/en/docs/geocoding-api). Atmospheric composition data comes from the Copernicus Atmosphere Monitoring Service (CAMS) via [Open-Meteo](https://open-meteo.com/en/docs/air-quality-api).
+- Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Sky brightness estimates use [David Lorenz’s 2025 Light Pollution Atlas](https://djlorenz.github.io/astronomy/lp/).
+- Survey imagery includes DSS2 (STScI), [Pan-STARRS](https://outerspace.stsci.edu/display/PANSTARRS/) and 2MASS (University of Massachusetts and IPAC/Caltech). Survey access uses [CDS HiPS2FITS](https://alasky.cds.unistra.fr/hips-image-services/hips2fits/).
+- Bundled dependency notices cover [SunCalc](sun-license.txt), [Chart.js](chart.js-license.txt), [Leaflet](leaflet-license.txt), [Lucide](lucide-static-license.txt) and [Inter](inter-license.txt).

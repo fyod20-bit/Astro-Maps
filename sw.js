@@ -1,12 +1,12 @@
 // One cached shell per release, scoped to the app. Only opened survey
 // photos are fetched and cached. All cards include local thumbnails.
 const root=self.registration.scope;
-const CACHE='astro-single-v500-'+root, images='astro-dss2-'+root;
+const CACHE='astro-single-v510-'+root, images='astro-dss2-'+root;
 const page=new URL('index.html',root).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- const res=await fetch(page+'?v=500',{cache:'no-cache'});
- if(!res.ok||!(await res.clone().text()).includes('application-version" content="5.0.0"'))throw Error('Waiting for the new page');
+ const res=await fetch(page+'?v=510',{cache:'no-cache'});
+ if(!res.ok||!(await res.clone().text()).includes('application-version" content="5.1.0"'))throw Error('Waiting for the new page');
  await c.put(page,res);await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
@@ -24,6 +24,19 @@ self.addEventListener('fetch',e=>{
      const res=await fetch(req);
      if(res.ok&&res.headers.get('content-type')?.startsWith('image/jpeg'))await c.put(req,res.clone()).catch(()=>{});
      return res
+   })());
+   return
+ }
+ // Cache a help page only when the visitor opens it. Audio is never precached.
+ const doc=relative.split('?')[0];
+ if(req.mode==='navigate'&&['guide.html','terms.html','privacy.html'].includes(doc)){
+   e.respondWith((async()=>{
+     const c=await caches.open(CACHE),key=new URL(doc,root).href;
+     try{
+       const res=await fetch(req);
+       if(res.ok&&res.headers.get('content-type')?.startsWith('text/html'))await c.put(key,res.clone()).catch(()=>{});
+       return res.ok?res:(await c.match(key))||res
+     }catch{return (await c.match(key))||Response.error()}
    })());
    return
  }

@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d101b">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Find what fits between the rooftops, choose a clear night and plan your exposures.">
+<title data-he="מדריך AstroWindow">AstroWindow guide</title>
+<link rel="icon" href="data:,">
+<script>(function setup(){
+  const root=document.documentElement
+  let prefs
+  try { prefs=JSON.parse(localStorage.getItem('astrowindow.v2')) } catch {}
+  const lang=new URLSearchParams(location.search).get('lang')
+  const he=(lang==='en'||lang==='he'?lang:prefs?.lang)==='he'
+  root.lang=he?'he':'en'
+  root.dir=he?'rtl':'ltr'
+  if(prefs?.red===true){
+    root.classList.add('red')
+    document.querySelector('[name=theme-color]').content='#110000'
+  }
+  if(he)document.title=document.querySelector('title').dataset.he
+})();</script>
+<style>
+:root {
+ color-scheme:dark;
+ --page:#090c15;--bar:#0d101b;--panel:#121623;--wash:#1d2035;
+ --line:#2b3041;--ink:#f5f6ff;--text:#cdd2e4;--muted:#a8afc8;
+ --accent:#c0acff;--tint:#2d2948;--focus:#8ee4ed;--shade:#392e61;
+ --mount:#38385f;--ridge:#252743;--ground:#15192c;
+ font:100%/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ scroll-padding-top:98px;
+}
+:root.red {
+ --page:#090000;--bar:#110000;--panel:#190303;--wash:#240505;
+ --line:#541414;--ink:#ff7770;--text:#f0655e;--muted:#dd5753;
+ --accent:#ff7770;--tint:#410907;--focus:#ff9590;--shade:#420707;
+ --mount:#540a0a;--ridge:#400808;--ground:#250303;
+}
+* {box-sizing:border-box}
+body {background:var(--page);color:var(--ink);margin:0;overflow-wrap:anywhere}
+[lang=he] body {font-family:Arial,"Segoe UI",sans-serif}
+a {color:var(--accent);text-underline-offset:.2em}
+a:hover {color:var(--ink)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px;border-radius:5px}
+.i {display:inline-block;vertical-align:middle;flex:none}
+[dir=rtl] .i-arrow,[dir=rtl] .sky {transform:scaleX(-1)}
+.wrap {width:min(1120px,92%);margin-inline:auto}
+.skip {position:fixed;top:-120px;inset-inline-start:10px;z-index:20;background:var(--page);padding:12px}
+.skip:focus {top:10px}
+header {position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.pages,.tab,.btn,.caption,.label,.chapter,.jump,.ftlinks,.foot,.to-top {display:flex;align-items:center}
+.bar {min-height:74px;gap:20px;justify-content:space-between}
+.brand,.btn,.tab,.jump,.toc a,.foot a,.to-top {text-decoration:none}
+.brand {gap:.55rem;color:var(--ink);font-size:1.25rem;font-weight:750;letter-spacing:-.045em}
+.brand .i {height:36px;width:36px;color:var(--accent)}
+.pages,.tools {gap:6px}
+.tab,.btn,.jump {gap:7px;justify-content:center;min-height:44px;line-height:1.4;font-weight:600;padding:10px 15px;font-size:.94rem;border-radius:12px}
+.tab {color:var(--muted)}
+.tab .i {height:18px;width:18px}
+.tab[aria-current],.tab:hover,.btn:hover,.to-top:hover {color:var(--accent);background:var(--wash)}
+.btn,.to-top {color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+.btn.open {background:var(--accent);color:var(--page);border-color:var(--accent)}
+.btn.open:hover {background:var(--ink)}
+.open .i {width:18px;height:18px}
+.banner {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 60%,var(--shade),transparent 67%),var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+[dir=rtl] .banner {background:radial-gradient(ellipse at 24% 60%,var(--shade),transparent 67%),var(--panel)}
+.mast {min-height:220px;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;position:relative;padding-block:32px;padding-inline-end:37%}
+.sky {height:auto;width:40%;position:absolute;bottom:-1px;inset-inline-end:-.5%;color:var(--accent);z-index:-1;mask-image:linear-gradient(to right,#000 78%,transparent 100%)}
+.caption,.label {font-size:.78rem;font-weight:700;gap:10px;color:var(--accent);letter-spacing:.11em;text-transform:uppercase}
+[lang=he] :is(.caption,.label){font-size:.95rem;letter-spacing:0}
+.caption::before {content:'';width:24px;height:2px;background:var(--accent)}
+h1,h2,h3 {line-height:1.22;letter-spacing:-.025em;margin:0;text-wrap:balance}
+[lang=he] :is(h1,h2,h3) {letter-spacing:0}
+h1 {margin:.2em 0;font-size:clamp(2.15rem,4.2vw,3.3rem)}
+.subtitle {margin:0;max-width:56ch;font-size:1.1rem;color:var(--text);line-height:1.48}
+.columns {display:grid;grid-template-columns:minmax(235px,27%) minmax(0,1fr);gap:6%;align-items:start;margin-block:42px 60px}
+.toc {position:sticky;top:96px;font-size:.94rem;line-height:1.35}
+.toc .label {margin-block:0 14px}
+.toc ul {list-style:none;margin:0;padding:4px 7px 4px 4px;max-height:calc(100dvh - 154px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.toc li+li {margin-top:1px}
+.toc a {display:flex;align-items:baseline;gap:.8em;padding:9px 11px;border-radius:10px;color:var(--text)}
+.toc a span {flex:none;font-weight:650;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.toc a[aria-current],.toc a:hover {background:var(--wash)}
+.toc a[aria-current],.toc a[aria-current] span,.toc a:hover {color:var(--accent)}
+.toc a[aria-current] {font-weight:600}
+.toc.mobile {display:none}
+main {min-width:0}
+section {color:var(--text);font-size:1.065rem;line-height:1.74}
+section+section {margin-top:38px;border-top:1px solid var(--line);padding-top:34px}
+section:focus,main:focus {outline:none}
+section :is(p,ol,ul) {margin:.78em 0}
+section ol,section ul {padding-inline-start:1.5em}
+section li {padding-inline-start:.3em}
+section li+li {margin-top:.55em}
+li::marker {color:var(--accent);font-weight:700}
+strong,h2,h3 {color:var(--ink)}
+h2 {font-size:clamp(1.45rem,2.3vw,1.88rem)}
+h3 {font-size:1.19rem;margin-top:1.5em}
+.chapter {gap:13px;margin-bottom:16px}
+.chapter .i {color:var(--accent);width:44px;height:44px;padding:10px;background:var(--tint);border-radius:13px}
+aside {font-size:.97em;line-height:1.6;margin:1.1em 0;background:var(--panel);border-inline-start:3px solid var(--accent);padding:15px 20px;border-radius:4px 12px 12px 4px}
+[dir=rtl] aside {border-radius:12px 4px 4px 12px}
+.jump {display:inline-flex;border:1px solid var(--line);background:var(--wash);margin-top:5px;margin-inline-end:8px}
+.jump:hover {border-color:var(--accent)}
+.jump .i {width:18px;height:18px}
+footer {background:var(--bar);border-top:1px solid var(--line);padding:24px 0 max(26px,env(safe-area-inset-bottom))}
+.foot,.ftlinks {gap:8px 18px;flex-wrap:wrap}
+.foot {justify-content:space-between}
+.foot a {font-size:.94rem;display:inline-flex;align-items:center;min-height:40px}
+.foot .brand {font-size:1.06rem}
+.foot .brand .i {width:28px;height:28px}
+.to-top {position:fixed;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-end:14px;width:44px;height:44px;justify-content:center;box-shadow:0 3px 12px #0005;border-radius:50%;color:var(--accent)}
+.to-top[hidden] {display:none}
+@media (max-width:1240px) {
+ .to-top,.to-top[hidden] {display:flex;position:static;flex:none;border-radius:11px;height:40px;width:40px;box-shadow:none}
+ .to-top[hidden] {visibility:hidden}
+}
+@media (max-width:1060px){
+ .bar {gap:12px}
+ .tab {padding:8px 10px}
+ .tab .i {display:none}
+ .columns {gap:4.5%}
+ .foot {padding-inline-end:44px}
+}
+@media (max-width:850px){
+ :root {scroll-padding-top:128px}
+ .bar {flex-wrap:wrap;gap:6px;padding:10px 0 7px}
+ .pages {order:3;width:100%;justify-content:space-around;gap:4px}
+ .tab {flex:auto;min-height:40px}
+ .tab .i {display:block}
+ .mast {min-height:182px;padding-block:26px}
+ .columns {display:block;margin-block:22px 42px}
+ .toc.desktop {display:none}
+ .toc.mobile {display:block;position:relative;top:auto;padding:0 12px;margin-bottom:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+ .toc ul {max-height:none;padding:0 4px 8px}
+ .toc a {min-height:44px}
+ .toc summary {list-style:none;display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:600;cursor:pointer;min-height:50px}
+ summary::-webkit-details-marker {display:none}
+ summary .i {color:var(--accent)}
+ summary .i-down {margin-inline-start:auto}
+ [open] .i-down {transform:rotate(180deg)}
+}
+@media (max-width:600px){
+ .brand {gap:6px;font-size:1.1rem}
+ .brand .i {height:30px;width:30px}
+ .btn {padding:8px 11px;font-size:.89rem;gap:4px}
+ .tab {font-size:.9rem;padding:7px}
+ .tab .i {width:16px;height:16px}
+ .mast {min-height:174px;padding-inline-end:14%;padding-block:24px}
+ .sky {width:59%;inset-inline-end:-14%;opacity:.67;mask-image:none}
+ [lang=he] h1 {font-size:1.74rem}
+ h1 {font-size:1.93rem;text-shadow:0 2px 8px var(--bar)}
+ .subtitle {font-size:1rem;max-width:91%;text-shadow:0 1px 5px var(--page)}
+ .banner {background:linear-gradient(115deg,var(--panel) 34%,var(--shade))}
+ [dir=rtl] .banner {background:linear-gradient(-115deg,var(--panel) 34%,var(--shade))}
+ section {font-size:1.02rem;line-height:1.68}
+ section+section {margin-top:28px;padding-top:26px}
+ section ol,section ul {padding-inline-start:1.25em}
+ .chapter {gap:10px}
+ .chapter .i {height:39px;width:39px;padding:9px}
+ .jump {font-size:.94rem;padding:10px 12px}
+ aside {padding:13px 15px}
+}
+@media (max-width:390px){
+ .tab .i,.btn.open .i {display:none}
+ .btn {padding:8px 9px}
+ .brand {font-size:1rem}
+ .sky {inset-inline-end:-15%}
+}
+@media (max-height:490px){header,.toc {position:static}.toc ul {max-height:none}:root{scroll-padding-top:12px}}
+@media print{
+ :root,:root.red{color-scheme:light;--page:white;--panel:#eee;--ink:black;--text:#222;--accent:#34246d}
+ header,footer,.sky,.jump,.toc,.to-top,.caption,.skip {display:none!important}
+ .columns {display:block;margin:0}
+ .mast {padding:20px 0;min-height:0}
+ .banner {background:none!important}
+ h1,h2,h3,.chapter {break-after:avoid}
+ aside,li {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="Help and policies">
+    <a class="tab" href="./guide.html?lang=en" aria-current="page"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Guide</a><a class="tab" href="./privacy.html?lang=en"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>Privacy</a><a class="tab" href="./terms.html?lang=en"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>Terms</a>
+      <a class="to-top" href="#top" aria-label="Back to top" title="Back to top" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=he" lang="he" hreflang="he" aria-label="HE · עברית">HE</a>
+      <a class="btn open" href="./?lang=en">Open app<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">Field guide</div>
+      <h1>AstroWindow guide</h1><p class="subtitle">Find what fits between the rooftops, choose a clear night and plan your exposures.</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="On this page"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</div><ul><li><a href="#start"><span aria-hidden="true">01</span>Your first night</a></li><li><a href="#sites"><span aria-hidden="true">02</span>Choose an observing site</a></li><li><a href="#rig"><span aria-hidden="true">03</span>Match your telescope and camera</a></li><li><a href="#window"><span aria-hidden="true">04</span>Trace the sky you can see</a></li><li><a href="#targets"><span aria-hidden="true">05</span>Read the rankings and frame a target</a></li><li><a href="#weather"><span aria-hidden="true">06</span>Check conditions before setting up</a></li><li><a href="#dates"><span aria-hidden="true">07</span>Find a better night</a></li><li><a href="#plan"><span aria-hidden="true">08</span>Turn a window into a plan</a></li><li><a href="#atlas"><span aria-hidden="true">09</span>Build a mosaic and export to ASIAIR</a></li><li><a href="#log"><span aria-hidden="true">10</span>Log exposures and check guiding</a></li><li><a href="#backup"><span aria-hidden="true">11</span>Prepare for the field and get help</a></li><li><a href="#music"><span aria-hidden="true">12</span>Music and privacy settings</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="On this page"><ul><li><a href="#start"><span aria-hidden="true">01</span>Your first night</a></li><li><a href="#sites"><span aria-hidden="true">02</span>Choose an observing site</a></li><li><a href="#rig"><span aria-hidden="true">03</span>Match your telescope and camera</a></li><li><a href="#window"><span aria-hidden="true">04</span>Trace the sky you can see</a></li><li><a href="#targets"><span aria-hidden="true">05</span>Read the rankings and frame a target</a></li><li><a href="#weather"><span aria-hidden="true">06</span>Check conditions before setting up</a></li><li><a href="#dates"><span aria-hidden="true">07</span>Find a better night</a></li><li><a href="#plan"><span aria-hidden="true">08</span>Turn a window into a plan</a></li><li><a href="#atlas"><span aria-hidden="true">09</span>Build a mosaic and export to ASIAIR</a></li><li><a href="#log"><span aria-hidden="true">10</span>Log exposures and check guiding</a></li><li><a href="#backup"><span aria-hidden="true">11</span>Prepare for the field and get help</a></li><li><a href="#music"><span aria-hidden="true">12</span>Music and privacy settings</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="start" tabindex="-1">
+        <div class="chapter"><svg class="i i-start" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m11 4 2.5 7 7 2.5-7 2.5-2.5 6-2.5-6-7-2.5 7-2.5Zm7-2v5m-2.5-2.5h5"/></svg><h2>Your first night</h2></div>
+        <p>Start with one target and one clear stretch of sky. Online services are off by default. In <strong>Privacy settings</strong>, enable forecasts, maps or sky surveys individually as needed.</p>
+    <ol>
+      <li>In <strong>Sites</strong>, choose where the telescope will stand. In <strong>Rig</strong>, save your telescope and camera details.</li>
+      <li>On <strong>Overview</strong>, choose the evening with the date arrows. If trees or buildings block part of the sky, use <strong>Map my sky</strong>.</li>
+      <li>Check the top pick on the night timeline. Find a stretch when the target is in view and the weather looks good. Check the framing, then tap <strong>Add to plan</strong>.</li>
+      <li>In <strong>Planner</strong>, check the start and end times, add a note and save. After shooting, record the exposures you kept in <strong>Logbook</strong>.</li>
+    </ol>
+    <aside>The date is the evening the session starts. To plan for 2 am on Saturday, choose Friday. The moon button turns the screen red for night use. HE and EN switch languages. Find the extra tools under <strong>My observatory → All tools</strong>.</aside><a class="jump" href="./?lang=en#dashboard">Open overview<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=en#privacy">Privacy settings<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="sites" tabindex="-1">
+        <div class="chapter"><svg class="i i-sites" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><h2>Choose an observing site</h2></div>
+        <p>Use GPS at the telescope, enter latitude and longitude in decimal degrees, or search the map and move the pin. Name the site and save it. Check the active site at the top of Overview before comparing dates.</p>
+    <h3>How dark is the sky?</h3>
+    <p>On the <strong>Light pollution map</strong>, tap the site. A higher SQM value means a darker sky overhead. Choose <strong>Use estimate</strong> and save the site to apply the model value. A nearby streetlight may still affect your images. Enter a Bortle class separately if you know it.</p>
+    <aside>Give a balcony and a roof their own entries, even if they share coordinates. Each site keeps its own sky outline.</aside><a class="jump" href="./?lang=en#places">Manage sites<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=en#map">Light pollution map<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="rig" tabindex="-1">
+        <div class="chapter"><svg class="i i-rig" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m2 10 15-6 2 6-15 5Zm15-6 3-1 2 7h-3m-7 3-5 8m5-8 5 8"/></svg><h2>Match your telescope and camera</h2></div>
+        <p>Choose <strong>New profile</strong> for each combination. Enter the effective focal length, aperture and sensor dimensions in millimetres. Enter pixel size in micrometres. Select the filter and mount, check the wind limit in km/h and tap <strong>Save profile</strong>.</p>
+    <aside>A 400 mm telescope with a 0.7× reducer has an effective focal length of 280 mm. Enter 280 to see the wider field. The sensor width and height are physical dimensions, even if you know the camera resolution in pixels.</aside>
+    <p>Under <strong>Scoring limits</strong>, set your minimum target altitude, maximum cloud cover, minimum gap above the dew point and shortest useful session. If few objects qualify, check these settings and the active profile first.</p><a class="jump" href="./?lang=en#settings">Set up a rig<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="window" tabindex="-1">
+        <div class="chapter"><svg class="i i-window" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 16l4-6 3 3 3-5"/></svg><h2>Trace the sky you can see</h2></div>
+        <p>Stand where the telescope will be. Trace the edge of the <strong>open sky</strong>, following rooflines and trees. The camera helps you aim. The mini-map keeps the points as you turn, so the whole opening can be wider than one photo.</p>
+    <ol>
+      <li>Choose <strong>Aim camera</strong> and allow the camera and motion sensors. If you know the bearing of a landmark, use <strong>Align compass</strong> before measuring. Alignment affects new points only.</li>
+      <li>Aim the crosshair at a corner. Tap <strong>＋ Centre point</strong> and hold still for a second. Turn to the next corner. Work around the edge in order, adding at least three points.</li>
+      <li>Choose <strong>Close outline</strong>. Aim back at point 1 and check drift. If the reading shifted, move away from metal, realign and redo the affected points.</li>
+      <li>Use <strong>＋ Opening</strong> for a separate patch of sky. Close each outline. Increase <strong>Edge clearance</strong> to leave a buffer beside obstacles. Check the green area, then tap <strong>Save and use</strong>.</li>
+    </ol>
+    <h3>Without a camera</h3>
+    <p>Use <strong>Edit map</strong> to tap or drag points and check their angles. Azimuth runs clockwise from north (0°) through east (90°). Altitude goes from the horizon (0°) to straight overhead (90°). If the outline won’t close, check for crossing lines and add points along very long edges.</p><a class="jump" href="./?lang=en#window">Map my sky<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="targets" tabindex="-1">
+        <div class="chapter"><svg class="i i-targets" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><h2>Read the rankings and frame a target</h2></div>
+        <p>Tap <strong>View all</strong> to compare targets for the same night. Search by name or catalogue number, filter by type or use the star to bookmark a favourite. Tap a photo for a closer look or a name for details. Select a target to follow it on Overview. <strong>Auto pick</strong> returns to the top recommendation.</p>
+    <ul>
+      <li><strong>Visibility</strong> rates the opportunity using altitude, time in view, moonlight, sky brightness, filter and framing. A score of 95 means the target ranks highly. Check the forecast separately for cloud cover.</li>
+      <li><strong>Forecast</strong> also accounts for weather. When no slot passes the weather limits, you may still see a high visibility score alongside a NO-GO warning.</li>
+      <li><strong>No slot</strong> means no complete half-hour block qualified. A target can briefly appear between buildings without staying in view for a whole block.</li>
+    </ul>
+    <p>In <strong>View framing</strong>, move the cyan rectangle and adjust rotation. <strong>Save composition</strong> keeps this framing for the target and rig. If a roof clips a corner, check whole-frame clearance in Planner.</p><a class="jump" href="./?lang=en#targets">Compare targets<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="weather" tabindex="-1">
+        <div class="chapter"><svg class="i i-weather" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 10a7 7 0 0 1 8-8 7 7 0 0 0 6 10 7 7 0 0 1-3 3M5 21a3 3 0 0 1-1-6 5 5 0 0 1 10-1 3.5 3.5 0 1 1 1 7Z"/></svg><h2>Check conditions before setting up</h2></div>
+        <p>With forecasts enabled, open <strong>Imaging weather</strong>. Move the time slider through the proposed session. Compare cloud layers, temperature, humidity, wind and gusts. A small gap between temperature and dew point means more risk of condensation.</p>
+    <p><strong>GO</strong> indicates a promising window. Read the cautions for <strong>MAYBE</strong> and the blocking reason for <strong>NO-GO</strong>. With <strong>NO DATA</strong>, check your forecast preference and connection, then refresh. Missing weather leaves conditions unknown.</p>
+    <aside>Seeing estimates how steady the air is. Transparency estimates how clearly light passes through it. Forecast confidence reflects age, coverage and how far ahead you’re looking. Check actual rain, wind and dew at the site before exposing equipment.</aside><a class="jump" href="./?lang=en#weather">Check imaging weather<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="dates" tabindex="-1">
+        <div class="chapter"><svg class="i i-dates" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h.1M12 14h.1M16 14h.1M8 18h.1"/></svg><h2>Find a better night</h2></div>
+        <h3>Compare dates for one target</h3>
+    <p>On <strong>Seven-night outlook</strong>, compare the Moon and the longest interval for the selected target. Open <strong>Full calendar</strong> to browse later months. Moon phases continue beyond the forecast range. A blank weather field means no forecast is available for that date.</p>
+    <h3>Find the best target for a date</h3>
+    <p>Choose a day in <strong>Target calendar</strong>. The list ranks targets by the time their centres spend in your open sky during astronomical darkness. Choose <strong>Moonless</strong> to count only time with the Moon below the horizon. Weather and frame edges can shorten the actual session.</p>
+    <p>In <strong>Sky simulator</strong>, play the night or drag the time control. Check when the target clears the roof and how far it is from the Moon. Tap <strong>Use on overview</strong> in the calendar to check the chosen night against your limits.</p><a class="jump" href="./?lang=en#calendar">Target calendar<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=en#sky">Sky simulator<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="plan" tabindex="-1">
+        <div class="chapter"><svg class="i i-plan" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m3 6 2 2 4-5m-6 9 2 2 4-5m-6 9 2 2 4-5M13 6h8m-8 6h8m-8 6h6"/></svg><h2>Turn a window into a plan</h2></div>
+        <ol>
+      <li>Open <strong>Capture settings</strong> in Planner. Set exposure length, setup time, focus, dithering and settling, target changes and meridian flip timing for your rig.</li>
+      <li>Choose <strong>Whole frame</strong> to keep the sensor field inside the opening. <strong>Target centre</strong> allows a corner to be hidden.</li>
+      <li>For a specific object, add it from Overview. For suggestions across the catalogue, choose <strong>Optimize tonight</strong> or optimize the selected night. Check the proposed blocks for timing, gaps and target changes.</li>
+      <li>Read the net exposure estimate, add notes and choose <strong>Save plan and notes</strong>. Export a CSV for a timeline you can refer to in the field.</li>
+    </ol>
+    <aside>Twelve 300-second exposures give one hour of integration. Allow extra time for focusing, settling and flips. A visibility-only plan or a rehearsal ignores weather. AstroWindow plans the session. You operate the mount and camera.</aside><a class="jump" href="./?lang=en#plan">Open planner<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="atlas" tabindex="-1">
+        <div class="chapter"><svg class="i i-atlas" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2Zm7-2v16m6-14v16"/></svg><h2>Build a mosaic and export to ASIAIR</h2></div>
+        <p>In <strong>Sky atlas</strong>, choose a target or enter J2000 right ascension and declination in degrees. With online survey images enabled, compare DSS2 colour and 2MASS infrared. Pan and zoom, then set the camera rotation clockwise.</p>
+    <ol>
+      <li>Try two rows and two columns with 20% overlap. Tap <strong>Fit</strong> to inspect all four panels. Check outer edges carefully for wide fields or targets near a celestial pole.</li>
+      <li>Choose <strong>Save layout</strong> for this target and rig. Download the panel CSV to keep coordinates and angles together.</li>
+      <li>Use <strong>Copy for ASIAIR</strong> for the mosaic. For a regular plan, use <strong>ASIAIR export</strong> in My observatory. It uses your saved framing centres, independently of the mosaic layout.</li>
+    </ol>
+    <aside>On compatible ASIAIR versions, paste under <bdi>Plan → + → Import</bdi>. Only J2000 positions transfer. Verify each centre and set rotation, exposures, filters and meridian flips in ASIAIR.</aside><a class="jump" href="./?lang=en#atlas">Open sky atlas<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="log" tabindex="-1">
+        <div class="chapter"><svg class="i i-log" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M20 2H7Q4 2 4 5v14q0-3 3-3h13V2Zm-1 14v6H7q-3 0-3-3M8 6h8m-8 4h5"/></svg><h2>Log exposures and check guiding</h2></div>
+        <p>In <strong>Logbook</strong>, record the target, filter, exposure length and number of accepted frames. Add a note about focus or clouds and tap <strong>Log session</strong>. Use separate entries for different filters or exposure lengths so the total integration time reflects the images you kept.</p>
+    <h3>Investigate a run of blurred stars</h3>
+    <p>Open a PHD2 guide log from your device. Choose a session and narrow the range to the affected time. Compare the RA and Dec RMS errors with a better stretch. Check for dropped samples separately. The calculation excludes drops and, by default, settling periods.</p>
+    <p>If the log lacks a scale, enter the <strong>guide camera’s</strong> arcseconds per pixel. Keep the original log if you want to revisit it. The backup excludes guide files.</p><a class="jump" href="./?lang=en#journal">Open logbook<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=en#phd">Check guiding<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="backup" tabindex="-1">
+        <div class="chapter"><svg class="i i-backup" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 3h16v18H4Zm3 0v7h9V3M8 21v-6h8v6"/></svg><h2>Prepare for the field and get help</h2></div>
+        <h3>Before leaving Wi-Fi</h3>
+    <p>Open the app online and visit <strong>Offline &amp; backup</strong>. Download the target photos if you want them in the field. Test by reopening the app in airplane mode. Fresh forecasts, geographic maps and online sky surveys need a connection. You can enable each separately in the data controls.</p>
+    <h3>Keep a copy of your work</h3>
+    <p>Save a JSON backup before changing phones, browsers or domains, or clearing site data. Keep it private because it includes site coordinates. To restore, choose the file and review the preview before replacing local data. CSV exports are for reference and cannot restore the app.</p>
+    <h3>If something looks wrong</h3>
+    <p>Check the active site, date, rig and sky outline. If the camera won’t open, check browser permissions or edit the map by hand. For a public bug report, include the device, browser and steps to reproduce the problem. Omit coordinates, backups and personal details.</p><a class="jump" href="./?lang=en#offline">Offline &amp; backup<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=en#privacy">Data controls<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="music" tabindex="-1">
+        <div class="chapter"><svg class="i i-music" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M10 18V6l10-3v12M10 10l10-3"/><ellipse cx="6.7" cy="18.5" rx="3.3" ry="2.6"/><ellipse cx="16.7" cy="15.5" rx="3.3" ry="2.6"/></svg><h2>Music and privacy settings</h2></div>
+        <h3>Listen while you plan</h3>
+    <p>Tap the music note in the app header and press <strong>Play</strong>. This downloads <strong>Night Drift</strong>, an original 48-second piano and synth loop, about 385 kB. It keeps playing across all six app tabs.</p>
+    <p>Reopen the player to pause or change the volume. On iOS, use the device volume buttons. Leaving the app for another page, including this guide, stops playback.</p>
+    <a class="jump" href="./?lang=en#music">Open music player<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <h3>Choose your online services</h3>
+    <p>Open <strong>Privacy settings</strong> from the app footer or <strong>My observatory</strong>. Weather, geographic maps and online sky surveys are off by default. You can switch each one on or off independently. For example, you can get a forecast while leaving maps and sky surveys off.</p>
+    <a class="jump" href="./?lang=en#privacy">Privacy settings<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="More information">
+      <a href="./guide.html?lang=en">Guide</a>
+      <a href="./privacy.html?lang=en">Privacy and cookies</a>
+      <a href="./?lang=en#privacy">Privacy settings</a>
+      <a href="./terms.html?lang=en">Terms</a>
+      <a href="./terms.html?lang=en#accessibility">Accessibility</a>
+      <a href="./privacy.html?lang=en#contact">Contact</a>
+    </nav>
+  </div></footer>
+  </div>
+<template><div id="top">
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="עזרה ומדיניות">
+    <a class="tab" href="./guide.html?lang=he" aria-current="page"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>מדריך</a><a class="tab" href="./privacy.html?lang=he"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>פרטיות</a><a class="tab" href="./terms.html?lang=he"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>תנאי שימוש</a>
+      <a class="to-top" href="#top" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=en" lang="en" hreflang="en" aria-label="EN · English">EN</a>
+      <a class="btn open" href="./?lang=he">לאפליקציה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">מדריך שטח</div>
+      <h1>מדריך AstroWindow</h1><p class="subtitle">גלו אילו מטרות נראות בין הגגות, בחרו לילה בהיר ותכננו את החשיפות שלכם.</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="בעמוד הזה"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה</div><ul><li><a href="#start"><span aria-hidden="true">01</span>ליל הצילום הראשון</a></li><li><a href="#sites"><span aria-hidden="true">02</span>בחירת אתר תצפית</a></li><li><a href="#rig"><span aria-hidden="true">03</span>התאמת הטלסקופ והמצלמה</a></li><li><a href="#window"><span aria-hidden="true">04</span>סימון השמיים שרואים מהחלון</a></li><li><a href="#targets"><span aria-hidden="true">05</span>קריאת הדירוג ומסגור מטרה</a></li><li><a href="#weather"><span aria-hidden="true">06</span>בדיקת התנאים לפני היציאה</a></li><li><a href="#dates"><span aria-hidden="true">07</span>בחירת לילה מתאים יותר</a></li><li><a href="#plan"><span aria-hidden="true">08</span>מתכנון הזמן לתוכנית צילום</a></li><li><a href="#atlas"><span aria-hidden="true">09</span>בניית פסיפס וייצוא ל־ASIAIR</a></li><li><a href="#log"><span aria-hidden="true">10</span>תיעוד חשיפות ובדיקת עקיבה</a></li><li><a href="#backup"><span aria-hidden="true">11</span>הכנה לשטח וקבלת עזרה</a></li><li><a href="#music"><span aria-hidden="true">12</span>מוזיקה והגדרות פרטיות</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="בעמוד הזה"><ul><li><a href="#start"><span aria-hidden="true">01</span>ליל הצילום הראשון</a></li><li><a href="#sites"><span aria-hidden="true">02</span>בחירת אתר תצפית</a></li><li><a href="#rig"><span aria-hidden="true">03</span>התאמת הטלסקופ והמצלמה</a></li><li><a href="#window"><span aria-hidden="true">04</span>סימון השמיים שרואים מהחלון</a></li><li><a href="#targets"><span aria-hidden="true">05</span>קריאת הדירוג ומסגור מטרה</a></li><li><a href="#weather"><span aria-hidden="true">06</span>בדיקת התנאים לפני היציאה</a></li><li><a href="#dates"><span aria-hidden="true">07</span>בחירת לילה מתאים יותר</a></li><li><a href="#plan"><span aria-hidden="true">08</span>מתכנון הזמן לתוכנית צילום</a></li><li><a href="#atlas"><span aria-hidden="true">09</span>בניית פסיפס וייצוא ל־ASIAIR</a></li><li><a href="#log"><span aria-hidden="true">10</span>תיעוד חשיפות ובדיקת עקיבה</a></li><li><a href="#backup"><span aria-hidden="true">11</span>הכנה לשטח וקבלת עזרה</a></li><li><a href="#music"><span aria-hidden="true">12</span>מוזיקה והגדרות פרטיות</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="start" tabindex="-1">
+        <div class="chapter"><svg class="i i-start" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m11 4 2.5 7 7 2.5-7 2.5-2.5 6-2.5-6-7-2.5 7-2.5Zm7-2v5m-2.5-2.5h5"/></svg><h2>ליל הצילום הראשון</h2></div>
+        <p>ללילה הראשון כדאי לבחור מטרה אחת ופרק זמן רצוף שבו השמיים פנויים. אפשר לתכנן את הלילה במכשיר עצמו. השירותים המקוונים כבויים כברירת מחדל. ב<strong>הגדרות הפרטיות</strong> אפשר להפעיל בנפרד תחזיות, מפות וסקרי שמיים לפי הצורך.</p>
+    <ol>
+      <li>במסך <strong>אתרים</strong> בחרו היכן יעמוד הטלסקופ. במסך <strong>ציוד</strong> שמרו את פרטי הטלסקופ והמצלמה.</li>
+      <li>במסך <strong>סקירה</strong> בחרו את הערב בעזרת החצים שלצד התאריך. אם עצים או בניינים מסתירים חלק מהשמיים, פתחו את <strong>מיפוי השמיים</strong>.</li>
+      <li>בדקו את המטרה המומלצת על ציר הזמן. חפשו פרק זמן שבו המטרה נראית ומזג האוויר מתאים לצילום. בדקו את המסגור ולחצו על <strong>הוספה לתוכנית</strong>.</li>
+      <li>במסך <strong>תכנון</strong> בדקו את שעות ההתחלה והסיום, הוסיפו הערה ושמרו. בתום הצילום תעדו ב<strong>יומן הצילום</strong> את החשיפות ששמרתם.</li>
+    </ol>
+    <aside>התאריך נקבע לפי הערב שבו מתחיל הלילה. לצילום בשבת בשתיים לפנות בוקר בוחרים ביום שישי. סמל הירח מעביר את המסך לתצוגה אדומה ללילה. הכפתורים <bdi>HE</bdi> ו־<bdi>EN</bdi> מחליפים שפה. כלים נוספים נמצאים תחת <strong>המצפה שלי ← כל הכלים</strong>.</aside><a class="jump" href="./?lang=he#dashboard">לסקירה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=he#privacy">להגדרות הפרטיות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="sites" tabindex="-1">
+        <div class="chapter"><svg class="i i-sites" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></svg><h2>בחירת אתר תצפית</h2></div>
+        <p>השתמשו ב־<bdi>GPS</bdi> ליד הטלסקופ, הזינו קווי רוחב ואורך במעלות עשרוניות או חפשו מקום במפה והזיזו את הסיכה. תנו לאתר שם ושמרו. לפני השוואת תאריכים בדקו איזה אתר פעיל בראש מסך הסקירה.</p>
+    <h3>עד כמה השמיים חשוכים?</h3>
+    <p>הקישו על האתר ב<strong>מפת זיהום אור</strong>. ככל שערך ה־<bdi>SQM</bdi> גבוה יותר, השמיים מעל הראש חשוכים יותר. לחצו על <strong>שימוש באומדן</strong> ושמרו את האתר. החישוב מבוסס על מודל, כך שפנס רחוב סמוך עדיין עלול להפריע. אם ידועה לכם דרגת בורטל, הזינו אותה בנפרד.</p>
+    <aside>שמרו את המרפסת ואת הגג כשני אתרים גם אם הקואורדינטות זהות. לכל אתר נשמר מתאר שמיים משלו.</aside><a class="jump" href="./?lang=he#places">לניהול אתרים<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=he#map">למפת זיהום האור<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="rig" tabindex="-1">
+        <div class="chapter"><svg class="i i-rig" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m2 10 15-6 2 6-15 5Zm15-6 3-1 2 7h-3m-7 3-5 8m5-8 5 8"/></svg><h2>התאמת הטלסקופ והמצלמה</h2></div>
+        <p>בחרו <strong>פרופיל חדש</strong> לכל שילוב של טלסקופ ומצלמה. הזינו את אורך המוקד האפקטיבי, קוטר המפתח וממדי החיישן במילימטרים, ואת גודל הפיקסל במיקרומטרים. בחרו מסנן וסוג חצובה עוקבת, בדקו את מגבלת הרוח בקמ״ש ולחצו על <strong>שמירת פרופיל</strong>.</p>
+    <aside>בטלסקופ עם אורך מוקד של 400 מ״מ ומקצר מוקד <bdi>0.7×</bdi>, אורך המוקד האפקטיבי הוא 280 מ״מ. הזינו 280 כדי לראות את שדה הראייה הרחב יותר. לרוחב ולגובה החיישן הזינו את המידות הפיזיות שלו במ״מ.</aside>
+    <p>תחת <strong>ספי הדירוג</strong> קבעו גובה מזערי למטרה, כיסוי עננים מרבי, הפרש מזערי בין טמפרטורת האוויר לנקודת הטל ומשך צילום מזערי. אם רק מעט מטרות מתאימות, בדקו תחילה את הספים ואת הפרופיל הפעיל.</p><a class="jump" href="./?lang=he#settings">להגדרת הציוד<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="window" tabindex="-1">
+        <div class="chapter"><svg class="i i-window" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M7 16l4-6 3 3 3-5"/></svg><h2>סימון השמיים שרואים מהחלון</h2></div>
+        <p>עמדו במקום שבו יוצב הטלסקופ. סמנו את גבול <strong>השמיים הפנויים</strong> לאורך הגגות וצמרות העצים. המצלמה עוזרת לכוון, והנקודות נשארות במפה הקטנה גם כשמסובבים את הטלפון. כך אפשר למדוד פתח רחב יותר מתמונה אחת.</p>
+    <ol>
+      <li>בחרו <strong>כוונת מצלמה</strong> ואפשרו גישה למצלמה ולחיישני התנועה. אם ידוע לכם האזימוט של נקודת ציון, בחרו <strong>כיול מצפן</strong> לפני המדידה. הכיול משפיע רק על הנקודות הבאות.</li>
+      <li>כוונו את הצלב לפינה. הקישו על <strong>＋ נקודת מרכז</strong> והחזיקו את הטלפון יציב לשנייה. הסתובבו לפינה הבאה. המשיכו לפי הסדר לאורך הגבול וסמנו לפחות שלוש נקודות.</li>
+      <li>בחרו <strong>סגירת מתאר</strong>. כוונו שוב לנקודה 1 ובדקו סחיפה. אם הקריאה השתנתה, התרחקו מחפצי מתכת, כיילו מחדש ומדדו שוב את הנקודות שהושפעו.</li>
+      <li>לשטח שמיים נפרד בחרו <strong>＋ פתח</strong>. סגרו כל מתאר. הגדילו את <strong>המרווח מהקצוות</strong> כדי להשאיר רווח ממכשולים. בדקו את השטח הירוק ולחצו על <strong>שמירה והפעלה</strong>.</li>
+    </ol>
+    <h3>ללא מצלמה</h3>
+    <p>ב<strong>עריכת מפה</strong> אפשר להוסיף נקודות בהקשה, לגרור אותן ולבדוק את הזוויות. האזימוט נמדד בכיוון השעון מהצפון (<bdi>0°</bdi>) דרך המזרח (<bdi>90°</bdi>). הגובה נמדד מהאופק (<bdi>0°</bdi>) עד לנקודה שמעל הראש (<bdi>90°</bdi>). אם המתאר לא נסגר, בדקו שאין קווים מצטלבים והוסיפו נקודות לאורך קצוות ארוכים במיוחד.</p><a class="jump" href="./?lang=he#window">למיפוי השמיים<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="targets" tabindex="-1">
+        <div class="chapter"><svg class="i i-targets" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></svg><h2>קריאת הדירוג ומסגור מטרה</h2></div>
+        <p>לחצו על <strong>לכל המטרות</strong> להשוואת מטרות באותו לילה. חפשו לפי שם או מספר קטלוגי, סננו לפי סוג או סמנו בכוכב מטרות מועדפות. הקישו על תמונה להגדלה או על שם לפרטים. בחרו מטרה כדי לעקוב אחריה בסקירה. <strong>בחירה אוטומטית</strong> תחזיר את ההמלצה המובילה.</p>
+    <ul>
+      <li><strong>נראות</strong> מתחשבת בגובה, במשך הנראות, באור הירח, בבהירות השמיים, במסנן ובמסגור. ציון 95 מציין דירוג גבוה. כדי לבדוק אם השמיים צפויים להיות בהירים פתחו את תחזית מזג האוויר.</li>
+      <li><strong>תחזית</strong> מביאה בחשבון גם את מזג האוויר. כשאף מקטע אינו עומד בספים, אפשר לראות ציון נראות גבוה לצד ההודעה ״לא מומלץ״.</li>
+      <li><strong>אין מקטע</strong> פירושו שלא נמצאה חצי שעה מלאה שמתאימה לצילום. מטרה יכולה להציץ בין הבניינים לזמן קצר בלבד.</li>
+    </ul>
+    <p>ב<strong>בדיקת מסגור</strong> הזיזו את המלבן בצבע טורקיז והתאימו את זווית הסיבוב. <strong>שמירת המסגור</strong> תשמור את הבחירה למטרה ולפרופיל הציוד. אם גג מסתיר פינה, בדקו במסך התכנון אם כל הפריים גלוי.</p><a class="jump" href="./?lang=he#targets">להשוואת מטרות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="weather" tabindex="-1">
+        <div class="chapter"><svg class="i i-weather" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 10a7 7 0 0 1 8-8 7 7 0 0 0 6 10 7 7 0 0 1-3 3M5 21a3 3 0 0 1-1-6 5 5 0 0 1 10-1 3.5 3.5 0 1 1 1 7Z"/></svg><h2>בדיקת התנאים לפני היציאה</h2></div>
+        <p>לאחר הפעלת התחזית פתחו את <strong>תנאי צילום</strong>. הזיזו את מחוון הזמן לאורך שעות הצילום המתוכננות. השוו בין שכבות העננים ובדקו טמפרטורה, לחות, רוח ומשבים. ככל שטמפרטורת האוויר קרובה יותר לנקודת הטל, הסיכון לעיבוי עולה.</p>
+    <p><strong>כדאי לצלם</strong> מציין פרק זמן מבטיח. אם מופיע <strong>אולי</strong>, קראו את האזהרות. אם מופיע <strong>לא מומלץ</strong>, בדקו מה מונע צילום. במקרה של <strong>אין נתונים</strong>, בדקו שהתחזית מופעלת ושיש חיבור לרשת ורעננו את הנתונים. בלי תחזית אין מידע על התנאים הצפויים.</p>
+    <aside>יציבות האוויר משפיעה על ריצוד הכוכבים. השקיפות מתארת כמה אור עובר דרך האטמוספרה. אלה אומדנים. רמת הביטחון בתחזית תלויה בעדכניות הנתונים, בכיסוי שלהם ובזמן שנותר עד הצילום. לפני חשיפת הציוד בדקו בשטח אם יש גשם, רוח או טל.</aside><a class="jump" href="./?lang=he#weather">לבדיקת תנאי הצילום<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="dates" tabindex="-1">
+        <div class="chapter"><svg class="i i-dates" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4m8-4v4M8 14h.1M12 14h.1M16 14h.1M8 18h.1"/></svg><h2>בחירת לילה מתאים יותר</h2></div>
+        <h3>השוואת תאריכים למטרה אחת</h3>
+    <p>ב<strong>תחזית לשבעה לילות</strong> השוו את מופע הירח ואת פרק הזמן הרצוף הארוך ביותר למטרה שבחרתם. פתחו את <strong>לוח שנה מלא</strong> לדפדוף בחודשים הבאים. מופעי הירח מוצגים גם מעבר לטווח התחזית. שדה מזג אוויר ריק מציין שעדיין אין תחזית לתאריך הזה.</p>
+    <h3>בחירת המטרה הטובה ביותר לתאריך מסוים</h3>
+    <p>בחרו יום ב<strong>לוח מטרות</strong>. הדירוג נקבע לפי משך הזמן שבו מרכז כל מטרה נמצא בתוך חלון השמיים בשעות החשכה האסטרונומית. בחרו <strong>ללא ירח</strong> כדי לספור רק את הזמן שבו הירח מתחת לאופק. מזג האוויר והסתרה של שולי הפריים עלולים לקצר את זמן הצילום בפועל.</p>
+    <p>ב<strong>הדמיית שמיים</strong> הפעילו את ההדמיה או גררו את מחוון הזמן. בדקו מתי המטרה עוברת את קו הגג ומה המרחק הזוויתי שלה מהירח. בלוח המטרות בחרו <strong>הצגה בסקירה</strong> כדי לבדוק את הלילה שבחרתם לפי הספים שלכם.</p><a class="jump" href="./?lang=he#calendar">ללוח המטרות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=he#sky">להדמיית השמיים<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="plan" tabindex="-1">
+        <div class="chapter"><svg class="i i-plan" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m3 6 2 2 4-5m-6 9 2 2 4-5m-6 9 2 2 4-5M13 6h8m-8 6h8m-8 6h6"/></svg><h2>מתכנון הזמן לתוכנית צילום</h2></div>
+        <ol>
+      <li>במסך התכנון פתחו את <strong>הגדרות צילום</strong>. התאימו לציוד את משך החשיפה, זמן ההכנה, המיקוד, ההסטות הקטנות בין חשיפות וזמן ההתייצבות, המעבר בין מטרות והיפוך המרידיאן.</li>
+      <li>בחרו <strong>כל הפריים</strong> כדי שכל שדה החיישן יישאר בתוך הפתח. בבחירת <strong>מרכז המטרה</strong> ייתכן שפינה תוסתר.</li>
+      <li>לצילום מטרה מסוימת הוסיפו אותה מהסקירה. לקבלת הצעה מתוך הקטלוג בחרו <strong>תכנון להלילה</strong> או <strong>תכנון ללילה הנבחר</strong>. בדקו את שעות הצילום, ההפסקות והמעברים בין המטרות.</li>
+      <li>בדקו את אומדן זמן החשיפה נטו, הוסיפו הערות ובחרו <strong>שמירת התוכנית וההערות</strong>. אפשר לייצא את לוח הזמנים לקובץ <bdi>CSV</bdi> לעיון בשטח.</li>
+    </ol>
+    <aside>שתים עשרה חשיפות של 300 שניות נותנות שעת חשיפה מצטברת. הקצו זמן נוסף למיקוד, להתייצבות ולהיפוך. תוכנית לפי נראות בלבד והדמיה ללא תחזית אינן מתחשבות במזג האוויר. האפליקציה מסייעת בתכנון. הפעלת החצובה והמצלמה נשארת בידיכם.</aside><a class="jump" href="./?lang=he#plan">לתכנון הצילום<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="atlas" tabindex="-1">
+        <div class="chapter"><svg class="i i-atlas" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2Zm7-2v16m6-14v16"/></svg><h2>בניית פסיפס וייצוא ל־ASIAIR</h2></div>
+        <p>ב<strong>אטלס השמיים</strong> בחרו מטרה או הזינו עלייה ישרה ונטייה במעלות לפי <bdi>J2000</bdi>. לאחר הפעלת תמונות הסקר המקוונות אפשר להשוות בין תמונת הצבע של <bdi>DSS2</bdi> לתמונה בתת־אדום של <bdi>2MASS</bdi>. הזיזו את המפה, התאימו את התצוגה וקבעו את זווית המצלמה בכיוון השעון.</p>
+    <ol>
+      <li>התחילו בשתי שורות ושתי עמודות עם חפיפה של <bdi>20%</bdi>. לחצו על <strong>התאמה</strong> כדי לראות את ארבעת הפאנלים. בדקו היטב את השוליים החיצוניים, במיוחד בשדה רחב או ליד אחד מקוטבי השמיים.</li>
+      <li>לחצו על <strong>שמירת פריסה</strong> עבור המטרה ופרופיל הציוד. הורידו קובץ <bdi>CSV</bdi> עם הקואורדינטות והזוויות של הפאנלים.</li>
+      <li>לפסיפס לחצו על <strong>העתקה ל־<bdi>ASIAIR</bdi></strong>. לתוכנית רגילה בחרו <strong>ייצוא ל־<bdi>ASIAIR</bdi></strong> במצפה שלי. הייצוא הזה משתמש במרכזי המסגור השמורים בנפרד מפריסת הפסיפס.</li>
+    </ol>
+    <aside>בגרסאות תואמות של <bdi>ASIAIR</bdi> הדביקו תחת <bdi>Plan → + → Import</bdi>. רק המיקומים לפי <bdi>J2000</bdi> עוברים. בדקו כל מרכז והגדירו ב־<bdi>ASIAIR</bdi> את הסיבוב, החשיפות, המסננים והיפוכי המרידיאן.</aside><a class="jump" href="./?lang=he#atlas">לאטלס השמיים<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="log" tabindex="-1">
+        <div class="chapter"><svg class="i i-log" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M20 2H7Q4 2 4 5v14q0-3 3-3h13V2Zm-1 14v6H7q-3 0-3-3M8 6h8m-8 4h5"/></svg><h2>תיעוד חשיפות ובדיקת עקיבה</h2></div>
+        <p>ב<strong>יומן צילום</strong> רשמו את המטרה, המסנן, משך החשיפה ומספר התמונות התקינות. הוסיפו הערה על המיקוד או העננות ולחצו על <strong>שמירה ביומן</strong>. פתחו רשומה נפרדת לכל מסנן או משך חשיפה כדי שזמן החשיפה המצטבר ישקף את התמונות ששמרתם.</p>
+    <h3>מה גרם לכוכבים להימרח?</h3>
+    <p>פתחו יומן עקיבה של <bdi>PHD2</bdi> מהמכשיר. בחרו את מקטע העקיבה וצמצמו את טווח הזמן לשעות שבהן הופיעה הבעיה. השוו את שגיאות ה־<bdi>RMS</bdi> בצירי <bdi>RA</bdi> ו־<bdi>Dec</bdi> למקטע מוצלח יותר. בדקו בנפרד אם חסרות דגימות. החישוב מדלג על דגימות שנפלו ובברירת המחדל גם על זמני התייצבות.</p>
+    <p>אם חסר ביומן קנה מידה, הזינו את הערך של <strong>מצלמת העקיבה</strong> בשניות קשת לפיקסל. שמרו את הקובץ המקורי לעיון חוזר. קובצי העקיבה אינם נכללים בגיבוי.</p><a class="jump" href="./?lang=he#journal">ליומן הצילום<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=he#phd">לבדיקת העקיבה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="backup" tabindex="-1">
+        <div class="chapter"><svg class="i i-backup" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 3h16v18H4Zm3 0v7h9V3M8 21v-6h8v6"/></svg><h2>הכנה לשטח וקבלת עזרה</h2></div>
+        <h3>לפני שיוצאים מהבית</h3>
+    <p>פתחו את האפליקציה כשיש חיבור לרשת ובחרו <strong>גיבוי ועבודה ללא רשת</strong>. הורידו את תמונות המטרות אם תרצו לעיין בהן בשטח. פתחו שוב את האפליקציה במצב טיסה כדי לוודא שהכול מוכן. תחזית עדכנית, מפות גאוגרפיות וסקרי שמיים מקוונים דורשים חיבור לרשת. אפשר להפעיל כל שירות בנפרד בהגדרות הנתונים.</p>
+    <h3>שמירת עותק מהנתונים</h3>
+    <p>הורידו גיבוי <bdi>JSON</bdi> לפני החלפת מכשיר, דפדפן או כתובת אתר ולפני ניקוי נתוני האתר. שמרו את הקובץ במקום פרטי כי הוא כולל את מיקומי התצפית. לשחזור בחרו את הקובץ ובדקו את התצוגה המקדימה לפני החלפת הנתונים המקומיים. קובצי <bdi>CSV</bdi> מיועדים לעיון ואי אפשר לשחזר מהם את האפליקציה.</p>
+    <h3>אם משהו לא מסתדר</h3>
+    <p>בדקו את האתר הפעיל, התאריך, פרופיל הציוד ומתאר השמיים. אם המצלמה אינה נפתחת, בדקו את הרשאות הדפדפן או ערכו את המפה ידנית. בדיווח פומבי על תקלה ציינו את המכשיר, הדפדפן והפעולות שגרמו לתקלה. השמיטו קואורדינטות, קובצי גיבוי ופרטים אישיים.</p><a class="jump" href="./?lang=he#offline">לגיבוי ולעבודה ללא רשת<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="jump" href="./?lang=he#privacy">להגדרות הנתונים<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="music" tabindex="-1">
+        <div class="chapter"><svg class="i i-music" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M10 18V6l10-3v12M10 10l10-3"/><ellipse cx="6.7" cy="18.5" rx="3.3" ry="2.6"/><ellipse cx="16.7" cy="15.5" rx="3.3" ry="2.6"/></svg><h2>מוזיקה והגדרות פרטיות</h2></div>
+        <h3>מוזיקה בזמן התכנון</h3>
+    <p>הקישו על סמל התו בראש האפליקציה ולחצו על <strong>נגינה</strong>. רק אז יורד ״נסחפים בלילה״, קטע מקורי של פסנתר וסינתיסייזר באורך 48 שניות ובגודל של כ־385 ק״ב. הוא מתנגן בלולאה גם במעבר בין שש הלשוניות באפליקציה.</p>
+    <p>פתחו שוב את הנגן להשהיה או לשינוי עוצמת הקול. ב־<bdi>iOS</bdi> השתמשו בכפתורי העוצמה של המכשיר. מעבר מהאפליקציה לדף אחר, כולל המדריך הזה, מפסיק את הנגינה.</p>
+    <a class="jump" href="./?lang=he#music">לנגן המוזיקה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <h3>בחירת השירותים המקוונים</h3>
+    <p>פתחו את <strong>הגדרות הפרטיות</strong> בתחתית האפליקציה או דרך <strong>המצפה שלי</strong>. התחזית, המפות הגאוגרפיות וסקרי השמיים המקוונים כבויים כברירת מחדל. אפשר להפעיל ולכבות כל אחד בנפרד. למשל, אפשר לקבל תחזית ולהשאיר את המפות ואת סקרי השמיים כבויים.</p>
+    <a class="jump" href="./?lang=he#privacy">להגדרות הפרטיות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="מידע נוסף">
+      <a href="./guide.html?lang=he">מדריך</a>
+      <a href="./privacy.html?lang=he">פרטיות וקובצי עוגיות</a>
+      <a href="./?lang=he#privacy">הגדרות פרטיות</a>
+      <a href="./terms.html?lang=he">תנאי שימוש</a>
+      <a href="./terms.html?lang=he#accessibility">נגישות</a>
+      <a href="./privacy.html?lang=he#contact">יצירת קשר</a>
+    </nav>
+  </div></footer>
+  </div></template>
+<script>(function enhance(){
+  const template=document.querySelector('template')
+  if(document.documentElement.lang==='he')document.getElementById('top').replaceWith(template.content)
+  template.remove()
+  const language=document.getElementById('language')
+  const alternate=language.getAttribute('href')
+  const details=document.querySelector('details')
+  const header=document.querySelector('header')
+  const chapters=[...document.querySelectorAll('main section')]
+  const storage=document.getElementById('storage')
+  if(storage&&new URLSearchParams(location.search).get('reset')==='1'&&location.hash==='#storage'){
+    try {
+      if(localStorage.getItem('astrowindow.v2')===null&&localStorage.getItem('astrowindow.privacy.v1')===null){
+        const note=document.createElement('aside')
+        note.setAttribute('role','status')
+        note.textContent=document.documentElement.lang==='he'
+          ? 'אין נתוני תכנון שמורים בדפדפן הזה. קבצים שהורדתם והרשאות הדפדפן מנוהלים בנפרד.'
+          : 'No saved planner data in this browser. Downloaded files and browser permissions are separate.'
+        storage.querySelector('.chapter').after(note)
+      }
+    } catch {}
+  }
+  const links=[...document.querySelectorAll('.toc a')]
+  const top=document.querySelector('.to-top')
+  const pane=document.querySelector('.desktop ul')
+  function syncHash(){language.setAttribute('href',alternate+location.hash)}
+  syncHash()
+  window.addEventListener('hashchange',syncHash)
+  details.addEventListener('click',e=>{
+    const a=e.target.closest('a')
+    if(!a)return
+    details.open=false
+    const section=document.getElementById(a.hash.slice(1))
+    if(section)section.focus({preventScroll:true})
+  })
+  let previous,requested=false
+  function update(){
+    requested=false
+    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+    const limit=header.getBoundingClientRect().height+40
+    let current=chapters[0]
+    for(const s of chapters)if(atEnd||s.getBoundingClientRect().top<=limit)current=s
+    top.hidden=scrollY<innerHeight*.7
+    if(previous===current)return
+    previous=current
+    for(const a of links){
+      if(a.hash==='#'+current.id){
+        a.setAttribute('aria-current','location')
+        if(pane.contains(a)&&pane.scrollHeight>pane.clientHeight){
+          const box=a.getBoundingClientRect(),view=pane.getBoundingClientRect()
+          if(box.bottom>view.bottom)pane.scrollTop+=box.bottom-view.bottom+4
+          if(box.top<view.top)pane.scrollTop-=view.top-box.top+4
+        }
+      }else a.removeAttribute('aria-current')
+    }
+  }
+  function request(){
+    if(!requested)requestAnimationFrame(update)
+    requested=true
+  }
+  addEventListener('scroll',request,{passive:true})
+  addEventListener('resize',request)
+  addEventListener('pageshow',request)
+  update()
+})();</script>
+</body>
+</html>

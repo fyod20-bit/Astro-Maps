@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d101b">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Updated 29 December 2026">
+<title data-he="פרטיות ועוגיות · AstroWindow">Privacy and cookies · AstroWindow</title>
+<link rel="icon" href="data:,">
+<script>(function setup(){
+  const root=document.documentElement
+  let prefs
+  try { prefs=JSON.parse(localStorage.getItem('astrowindow.v2')) } catch {}
+  const lang=new URLSearchParams(location.search).get('lang')
+  const he=(lang==='en'||lang==='he'?lang:prefs?.lang)==='he'
+  root.lang=he?'he':'en'
+  root.dir=he?'rtl':'ltr'
+  if(prefs?.red===true){
+    root.classList.add('red')
+    document.querySelector('[name=theme-color]').content='#110000'
+  }
+  if(he)document.title=document.querySelector('title').dataset.he
+})();</script>
+<style>
+:root {
+ color-scheme:dark;
+ --page:#090c15;--bar:#0d101b;--panel:#121623;--wash:#1d2035;
+ --line:#2b3041;--ink:#f5f6ff;--text:#cdd2e4;--muted:#a8afc8;
+ --accent:#c0acff;--tint:#2d2948;--focus:#8ee4ed;--shade:#392e61;
+ --mount:#38385f;--ridge:#252743;--ground:#15192c;
+ font:100%/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ scroll-padding-top:98px;
+}
+:root.red {
+ --page:#090000;--bar:#110000;--panel:#190303;--wash:#240505;
+ --line:#541414;--ink:#ff7770;--text:#f0655e;--muted:#dd5753;
+ --accent:#ff7770;--tint:#410907;--focus:#ff9590;--shade:#420707;
+ --mount:#540a0a;--ridge:#400808;--ground:#250303;
+}
+* {box-sizing:border-box}
+body {background:var(--page);color:var(--ink);margin:0;overflow-wrap:anywhere}
+[lang=he] body {font-family:Arial,"Segoe UI",sans-serif}
+a {color:var(--accent);text-underline-offset:.2em}
+a:hover {color:var(--ink)}
+a:focus-visible,summary:focus-visible {outline:3px solid var(--focus);outline-offset:3px;border-radius:5px}
+.i {display:inline-block;vertical-align:middle;flex:none}
+[dir=rtl] .i-arrow,[dir=rtl] .sky {transform:scaleX(-1)}
+.wrap {width:min(1120px,92%);margin-inline:auto}
+.skip {position:fixed;top:-120px;inset-inline-start:10px;z-index:20;background:var(--page);padding:12px}
+.skip:focus {top:10px}
+header {position:sticky;top:0;z-index:5;background:var(--bar);border-bottom:1px solid var(--line)}
+.bar,.brand,.tools,.pages,.tab,.btn,.caption,.label,.chapter,.jump,.ftlinks,.foot,.to-top {display:flex;align-items:center}
+.bar {min-height:74px;gap:20px;justify-content:space-between}
+.brand,.btn,.tab,.jump,.toc a,.foot a,.to-top {text-decoration:none}
+.brand {gap:.55rem;color:var(--ink);font-size:1.25rem;font-weight:750;letter-spacing:-.045em}
+.brand .i {height:36px;width:36px;color:var(--accent)}
+.pages,.tools {gap:6px}
+.tab,.btn,.jump {gap:7px;justify-content:center;min-height:44px;line-height:1.4;font-weight:600;padding:10px 15px;font-size:.94rem;border-radius:12px}
+.tab {color:var(--muted)}
+.tab .i {height:18px;width:18px}
+.tab[aria-current],.tab:hover,.btn:hover,.to-top:hover {color:var(--accent);background:var(--wash)}
+.btn,.to-top {color:var(--ink);background:var(--panel);border:1px solid var(--line)}
+.btn.open {background:var(--accent);color:var(--page);border-color:var(--accent)}
+.btn.open:hover {background:var(--ink)}
+.open .i {width:18px;height:18px}
+.banner {position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 60%,var(--shade),transparent 67%),var(--panel);border-bottom:1px solid var(--line);overflow:hidden}
+[dir=rtl] .banner {background:radial-gradient(ellipse at 24% 60%,var(--shade),transparent 67%),var(--panel)}
+.mast {min-height:220px;display:flex;justify-content:center;align-items:flex-start;flex-direction:column;position:relative;padding-block:32px;padding-inline-end:37%}
+.sky {height:auto;width:40%;position:absolute;bottom:-1px;inset-inline-end:-.5%;color:var(--accent);z-index:-1;mask-image:linear-gradient(to right,#000 78%,transparent 100%)}
+.caption,.label {font-size:.78rem;font-weight:700;gap:10px;color:var(--accent);letter-spacing:.11em;text-transform:uppercase}
+[lang=he] :is(.caption,.label){font-size:.95rem;letter-spacing:0}
+.caption::before {content:'';width:24px;height:2px;background:var(--accent)}
+h1,h2,h3 {line-height:1.22;letter-spacing:-.025em;margin:0;text-wrap:balance}
+[lang=he] :is(h1,h2,h3) {letter-spacing:0}
+h1 {margin:.2em 0;font-size:clamp(2.15rem,4.2vw,3.3rem)}
+.subtitle {margin:0;max-width:56ch;font-size:1.1rem;color:var(--text);line-height:1.48}
+.columns {display:grid;grid-template-columns:minmax(235px,27%) minmax(0,1fr);gap:6%;align-items:start;margin-block:42px 60px}
+.toc {position:sticky;top:96px;font-size:.94rem;line-height:1.35}
+.toc .label {margin-block:0 14px}
+.toc ul {list-style:none;margin:0;padding:4px 7px 4px 4px;max-height:calc(100dvh - 154px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.toc li+li {margin-top:1px}
+.toc a {display:flex;align-items:baseline;gap:.8em;padding:9px 11px;border-radius:10px;color:var(--text)}
+.toc a span {flex:none;font-weight:650;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.toc a[aria-current],.toc a:hover {background:var(--wash)}
+.toc a[aria-current],.toc a[aria-current] span,.toc a:hover {color:var(--accent)}
+.toc a[aria-current] {font-weight:600}
+.toc.mobile {display:none}
+main {min-width:0}
+section {color:var(--text);font-size:1.065rem;line-height:1.74}
+section+section {margin-top:38px;border-top:1px solid var(--line);padding-top:34px}
+section:focus,main:focus {outline:none}
+section :is(p,ol,ul) {margin:.78em 0}
+section ol,section ul {padding-inline-start:1.5em}
+section li {padding-inline-start:.3em}
+section li+li {margin-top:.55em}
+li::marker {color:var(--accent);font-weight:700}
+strong,h2,h3 {color:var(--ink)}
+h2 {font-size:clamp(1.45rem,2.3vw,1.88rem)}
+h3 {font-size:1.19rem;margin-top:1.5em}
+.chapter {gap:13px;margin-bottom:16px}
+.chapter .i {color:var(--accent);width:44px;height:44px;padding:10px;background:var(--tint);border-radius:13px}
+aside {font-size:.97em;line-height:1.6;margin:1.1em 0;background:var(--panel);border-inline-start:3px solid var(--accent);padding:15px 20px;border-radius:4px 12px 12px 4px}
+[dir=rtl] aside {border-radius:12px 4px 4px 12px}
+.jump {display:inline-flex;border:1px solid var(--line);background:var(--wash);margin-top:5px;margin-inline-end:8px}
+.jump:hover {border-color:var(--accent)}
+.jump .i {width:18px;height:18px}
+footer {background:var(--bar);border-top:1px solid var(--line);padding:24px 0 max(26px,env(safe-area-inset-bottom))}
+.foot,.ftlinks {gap:8px 18px;flex-wrap:wrap}
+.foot {justify-content:space-between}
+.foot a {font-size:.94rem;display:inline-flex;align-items:center;min-height:40px}
+.foot .brand {font-size:1.06rem}
+.foot .brand .i {width:28px;height:28px}
+.to-top {position:fixed;bottom:max(14px,env(safe-area-inset-bottom));inset-inline-end:14px;width:44px;height:44px;justify-content:center;box-shadow:0 3px 12px #0005;border-radius:50%;color:var(--accent)}
+.to-top[hidden] {display:none}
+@media (max-width:1240px) {
+ .to-top,.to-top[hidden] {display:flex;position:static;flex:none;border-radius:11px;height:40px;width:40px;box-shadow:none}
+ .to-top[hidden] {visibility:hidden}
+}
+@media (max-width:1060px){
+ .bar {gap:12px}
+ .tab {padding:8px 10px}
+ .tab .i {display:none}
+ .columns {gap:4.5%}
+ .foot {padding-inline-end:44px}
+}
+@media (max-width:850px){
+ :root {scroll-padding-top:128px}
+ .bar {flex-wrap:wrap;gap:6px;padding:10px 0 7px}
+ .pages {order:3;width:100%;justify-content:space-around;gap:4px}
+ .tab {flex:auto;min-height:40px}
+ .tab .i {display:block}
+ .mast {min-height:182px;padding-block:26px}
+ .columns {display:block;margin-block:22px 42px}
+ .toc.desktop {display:none}
+ .toc.mobile {display:block;position:relative;top:auto;padding:0 12px;margin-bottom:26px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+ .toc ul {max-height:none;padding:0 4px 8px}
+ .toc a {min-height:44px}
+ .toc summary {list-style:none;display:flex;align-items:center;gap:11px;color:var(--ink);font-weight:600;cursor:pointer;min-height:50px}
+ summary::-webkit-details-marker {display:none}
+ summary .i {color:var(--accent)}
+ summary .i-down {margin-inline-start:auto}
+ [open] .i-down {transform:rotate(180deg)}
+}
+@media (max-width:600px){
+ .brand {gap:6px;font-size:1.1rem}
+ .brand .i {height:30px;width:30px}
+ .btn {padding:8px 11px;font-size:.89rem;gap:4px}
+ .tab {font-size:.9rem;padding:7px}
+ .tab .i {width:16px;height:16px}
+ .mast {min-height:174px;padding-inline-end:14%;padding-block:24px}
+ .sky {width:59%;inset-inline-end:-14%;opacity:.67;mask-image:none}
+ [lang=he] h1 {font-size:1.74rem}
+ h1 {font-size:1.93rem;text-shadow:0 2px 8px var(--bar)}
+ .subtitle {font-size:1rem;max-width:91%;text-shadow:0 1px 5px var(--page)}
+ .banner {background:linear-gradient(115deg,var(--panel) 34%,var(--shade))}
+ [dir=rtl] .banner {background:linear-gradient(-115deg,var(--panel) 34%,var(--shade))}
+ section {font-size:1.02rem;line-height:1.68}
+ section+section {margin-top:28px;padding-top:26px}
+ section ol,section ul {padding-inline-start:1.25em}
+ .chapter {gap:10px}
+ .chapter .i {height:39px;width:39px;padding:9px}
+ .jump {font-size:.94rem;padding:10px 12px}
+ aside {padding:13px 15px}
+}
+@media (max-width:390px){
+ .tab .i,.btn.open .i {display:none}
+ .btn {padding:8px 9px}
+ .brand {font-size:1rem}
+ .sky {inset-inline-end:-15%}
+}
+@media (max-height:490px){header,.toc {position:static}.toc ul {max-height:none}:root{scroll-padding-top:12px}}
+@media print{
+ :root,:root.red{color-scheme:light;--page:white;--panel:#eee;--ink:black;--text:#222;--accent:#34246d}
+ header,footer,.sky,.jump,.toc,.to-top,.caption,.skip {display:none!important}
+ .columns {display:block;margin:0}
+ .mast {padding:20px 0;min-height:0}
+ .banner {background:none!important}
+ h1,h2,h3,.chapter {break-after:avoid}
+ aside,li {break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="Help and policies">
+    <a class="tab" href="./guide.html?lang=en"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Guide</a><a class="tab" href="./privacy.html?lang=en" aria-current="page"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>Privacy</a><a class="tab" href="./terms.html?lang=en"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>Terms</a>
+      <a class="to-top" href="#top" aria-label="Back to top" title="Back to top" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=he" lang="he" hreflang="he" aria-label="HE · עברית">HE</a>
+      <a class="btn open" href="./?lang=en">Open app<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">AstroWindow</div>
+      <h1>Privacy and cookies</h1><p class="subtitle">Updated 29 December 2026</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="On this page"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page</div><ul><li><a href="#choices"><span aria-hidden="true">01</span>Plan on this device</a></li><li><a href="#permissions"><span aria-hidden="true">02</span>Location, camera and files</a></li><li><a href="#services"><span aria-hidden="true">03</span>What each service receives</a></li><li><a href="#hosting"><span aria-hidden="true">04</span>Hosting and network requests</a></li><li><a href="#storage"><span aria-hidden="true">05</span>Cookies and browser storage</a></li><li><a href="#erase"><span aria-hidden="true">06</span>Back up or erase your data</a></li><li><a href="#contact"><span aria-hidden="true">07</span>Your rights and contact</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>On this page<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="On this page"><ul><li><a href="#choices"><span aria-hidden="true">01</span>Plan on this device</a></li><li><a href="#permissions"><span aria-hidden="true">02</span>Location, camera and files</a></li><li><a href="#services"><span aria-hidden="true">03</span>What each service receives</a></li><li><a href="#hosting"><span aria-hidden="true">04</span>Hosting and network requests</a></li><li><a href="#storage"><span aria-hidden="true">05</span>Cookies and browser storage</a></li><li><a href="#erase"><span aria-hidden="true">06</span>Back up or erase your data</a></li><li><a href="#contact"><span aria-hidden="true">07</span>Your rights and contact</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="choices" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Plan on this device</h2></div>
+        <p>You can plan a night without an account. AstroWindow saves your work in this browser. There are no ads, analytics or tracking pixels. The app does not sell personal data.</p>
+      <p><strong>Forecasts, maps and live sky surveys are off by default.</strong> Turn on only the services you want. You can change your choices at any time.</p><a class="jump" href="./?lang=en#privacy">Privacy settings<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="permissions" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Location, camera and files</h2></div>
+        <ul>
+        <li><strong>Location.</strong> If you allow location access, the app can save precise coordinates for your observing site. You can type coordinates instead. Online settings apply to either method.</li>
+        <li><strong>Camera and orientation.</strong> The live view helps you aim. The app saves angles and outlines, without recording video or sound. You can also enter sky limits manually.</li>
+        <li><strong>Files.</strong> The browser reads selected photos, PHD2 guide logs and backups locally. The app does not upload these files.</li>
+      </ul>
+      <p>Change permissions in your browser or device settings. Revoking a permission leaves previously saved sites and outlines in place.</p>
+      </section>
+<section id="services" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>What each service receives</h2></div>
+        <h3>Forecasts and air quality</h3>
+      <p>When enabled, forecasts can refresh automatically. Open-Meteo receives the active site’s latitude and longitude rounded to two decimal places for weather and CAMS dust and haze estimates. This can still identify your neighbourhood.</p>
+      <h3>Maps and place search</h3>
+      <p>Submitting a search sends the text and language to Open-Meteo. Use a town name if you prefer to keep an address private. When you zoom in, requests to <a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noreferrer">OpenStreetMap</a> and to <a href="https://djlorenz.github.io/astronomy/lp/" rel="noreferrer">David Lorenz’s Light Pollution Atlas</a> on GitHub Pages can reveal the exact area you’re viewing.</p>
+      <p><a href="https://open-meteo.com/en/terms" rel="noreferrer">Open-Meteo’s privacy policy</a> says its free service deletes server logs after 90 days. These logs may include coordinates.</p>
+      <h3>Live sky surveys</h3>
+      <p>For a new sky image, CDS receives the celestial coordinates, field of view, image settings and survey name. Your observing site’s coordinates stay out of this request. See the <a href="https://astro.unistra.fr/fr/mentions-legales/" rel="noreferrer">Strasbourg Observatory notice (French)</a>.</p>
+      </section>
+<section id="hosting" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Hosting and network requests</h2></div>
+        <p><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages</a> serves the app and logs IP addresses for security, even with optional services off. The host can see which files you request, including survey photos and the music file when you press Play. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub privacy statement</a>.</p>
+      <p>Online providers receive your IP address and technical details such as browser type. They may process requests abroad under their own policies. Switching off a service stops new requests. Providers may still hold data already sent.</p>
+      </section>
+<section id="storage" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Cookies and browser storage</h2></div>
+        <p><strong>AstroWindow sets no cookies.</strong> External sites you visit may use their own cookies. The app uses storage for this site in your browser profile.</p>
+      <ul>
+        <li><strong>Saved work.</strong> Local storage holds your sites, sky outlines, equipment, settings, bookmarks, framing, plans and logbook. Privacy choices stay in this browser and are excluded from backups.</li>
+        <li><strong>Weather.</strong> Turning off forecasts clears stored weather and air quality results.</li>
+        <li><strong>Offline files.</strong> Supported browsers cache the app, help pages and survey photos you open or download. Music uses only the normal browser cache.</li>
+      </ul>
+      <p>Local data has no fixed expiry. It stays until replaced, erased or cleared by the browser. Anyone using the same browser profile may see it. There is no automatic sync or recovery service.</p>
+      </section>
+<section id="erase" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Back up or erase your data</h2></div>
+        <ol>
+        <li>Review and edit your entries in the app. To keep a copy, download a backup from Privacy settings. Keep this file private. It can contain exact locations and personal notes.</li>
+        <li>To start over, close other AstroWindow tabs, choose to erase data in Privacy settings and confirm. This removes saved data, privacy choices and the app’s offline caches in this browser for this site.</li>
+        <li>Delete downloaded files separately. Use browser settings to clear the regular cache. Repeat on any other devices, domains or browser profiles you used.</li>
+      </ol><a class="jump" href="./?lang=en#privacy">Privacy settings<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="contact" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>Your rights and contact</h2></div>
+        <p>Depending on local law, you may have rights to access, correct, export or erase personal data, object to or restrict its use, or complain to a data protection authority. For a provider’s logs, contact that provider directly.</p>
+      <p>For AstroWindow privacy questions, see the <a href="https://github.com/fyod20-bit" rel="noreferrer">maintainer’s GitHub profile</a>. Keep private details out of public posts. We’ll date changes to this notice at the top of this page.</p>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=en" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="More information">
+      <a href="./guide.html?lang=en">Guide</a>
+      <a href="./privacy.html?lang=en">Privacy and cookies</a>
+      <a href="./?lang=en#privacy">Privacy settings</a>
+      <a href="./terms.html?lang=en">Terms</a>
+      <a href="./terms.html?lang=en#accessibility">Accessibility</a>
+      <a href="./privacy.html?lang=en#contact">Contact</a>
+    </nav>
+  </div></footer>
+  </div>
+<template><div id="top">
+  <a class="skip" href="#main">דילוג לתוכן</a>
+  <header><div class="wrap bar">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="pages" aria-label="עזרה ומדיניות">
+    <a class="tab" href="./guide.html?lang=he"><svg class="i i-guide" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 6Q6 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>מדריך</a><a class="tab" href="./privacy.html?lang=he" aria-current="page"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg>פרטיות</a><a class="tab" href="./terms.html?lang=he"><svg class="i i-terms" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M14 2H5v20h14V7l-5-5v5h5M8 12h8m-8 4h6"/></svg>תנאי שימוש</a>
+      <a class="to-top" href="#top" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" hidden><svg class="i i-up" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </nav>
+    <div class="tools">
+      <a class="btn" id="language" href="?lang=en" lang="en" hreflang="en" aria-label="EN · English">EN</a>
+      <a class="btn open" href="./?lang=he">לאפליקציה<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    </div>
+  </div></header>
+  <div class="banner">
+    <div class="wrap mast">
+      <svg class="sky" viewBox="0 0 410 214" aria-hidden="true" fill="none">
+    <g stroke="currentColor" stroke-width=".7" opacity=".35">
+      <path d="M18 214Q120-26 410 54M54 214Q189 5 410 87M109 214q134-157 301-96" stroke-dasharray="3 6"/>
+      <path d="m92 89 44-37 35 8 10 30-32 16-13-54M299 50l24 26 38-28 20 17"/>
+    </g>
+    <g fill="currentColor">
+      <path d="M240 32a31 31 0 1 0 21 50 32 32 0 0 1-21-50Z"/>
+      <path d="m176 13 1.6 6.4 6.4 1.6-6.4 1.6L176 29l-1.6-6.4L168 21l6.4-1.6Zm112 72 1.5 5.5L295 92l-5.5 1.5L288 99l-1.5-5.5L281 92l5.5-1.5Z"/>
+      <circle cx="92" cy="89" r="2.2"/><circle cx="136" cy="52" r="2.2"/><circle cx="171" cy="60" r="2.2"/><circle cx="181" cy="90" r="2.2"/><circle cx="149" cy="106" r="2.2"/><circle cx="299" cy="50" r="2.2"/><circle cx="323" cy="76" r="2.2"/><circle cx="361" cy="48" r="2.2"/><circle cx="381" cy="65" r="2.2"/><circle cx="34" cy="120" r="2.2"/><circle cx="204" cy="104" r="1.4"/><circle cx="273" cy="21" r="1.4"/><circle cx="373" cy="21" r="1.4"/><circle cx="43" cy="60" r="1.4"/><circle cx="63" cy="12" r="1.4"/><circle cx="316" cy="110" r="1.4"/><circle cx="256" cy="125" r="1.4"/><circle cx="99" cy="133" r="1.4"/><circle cx="119" cy="24" r="1.4"/><circle cx="324" cy="36" r="1.4"/>
+    </g>
+    <path fill="var(--mount)" d="m0 213 58-46 19 2 66-45 55 32 18-3 19 8 78-41 24 6 35-21 38 10v99H0Z"/>
+    <path fill="var(--ridge)" d="m0 213 56-10 62-29 34 8 85-32 37 14 45-28 24 16 41-13 26 4v71H0Z"/>
+    <g fill="var(--ground)">
+      <path d="m0 214 77-19 60-3 43-8 45 5 73-18 25 3 36-12 51 10v42H0Z"/>
+      <path transform="translate(110 196) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(129 196) scale(0.52)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(314 181) scale(0.7)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(334 179) scale(1.1)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(373 171) scale(0.8)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/><path transform="translate(390 181) scale(1.6)" d="m0-48-9 22 4-2-9 17h12V2h4v-13h12L5-28l4 2Z"/>
+    </g>
+  </svg>
+      <div class="caption">AstroWindow</div>
+      <h1>פרטיות ועוגיות</h1><p class="subtitle">עדכון אחרון ב־29 בדצמבר 2026</p>
+    </div>
+  </div>
+  <div class="wrap columns">
+    <nav class="toc desktop" aria-label="בעמוד הזה"><div class="label"><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה</div><ul><li><a href="#choices"><span aria-hidden="true">01</span>תכנון במכשיר שלכם</a></li><li><a href="#permissions"><span aria-hidden="true">02</span>מיקום, מצלמה וקבצים</a></li><li><a href="#services"><span aria-hidden="true">03</span>איזה מידע מקבל כל שירות</a></li><li><a href="#hosting"><span aria-hidden="true">04</span>אחסון האתר ובקשות ברשת</a></li><li><a href="#storage"><span aria-hidden="true">05</span>עוגיות ואחסון בדפדפן</a></li><li><a href="#erase"><span aria-hidden="true">06</span>גיבוי או מחיקה של הנתונים</a></li><li><a href="#contact"><span aria-hidden="true">07</span>הזכויות שלכם ויצירת קשר</a></li></ul></nav>
+    <details class="toc mobile"><summary><svg class="i i-list" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M8 5h13M8 12h13M8 19h13M3 5h.1M3 12h.1M3 19h.1"/></svg>בעמוד הזה<svg class="i i-down" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="m6 9 6 6 6-6"/></svg></summary><nav aria-label="בעמוד הזה"><ul><li><a href="#choices"><span aria-hidden="true">01</span>תכנון במכשיר שלכם</a></li><li><a href="#permissions"><span aria-hidden="true">02</span>מיקום, מצלמה וקבצים</a></li><li><a href="#services"><span aria-hidden="true">03</span>איזה מידע מקבל כל שירות</a></li><li><a href="#hosting"><span aria-hidden="true">04</span>אחסון האתר ובקשות ברשת</a></li><li><a href="#storage"><span aria-hidden="true">05</span>עוגיות ואחסון בדפדפן</a></li><li><a href="#erase"><span aria-hidden="true">06</span>גיבוי או מחיקה של הנתונים</a></li><li><a href="#contact"><span aria-hidden="true">07</span>הזכויות שלכם ויצירת קשר</a></li></ul></nav></details>
+    <main id="main" tabindex="-1">
+      <section id="choices" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>תכנון במכשיר שלכם</h2></div>
+        <p>אפשר לתכנן ליל צילום בלי לפתוח חשבון. AstroWindow שומרת את העבודה בדפדפן הזה. אין באפליקציה פרסומות, כלי ניתוח שימוש או פיקסלים למעקב. האפליקציה אינה מוכרת מידע אישי.</p>
+      <p><strong>תחזיות, מפות וסקרי שמיים מקוונים כבויים כברירת מחדל.</strong> אפשר להפעיל כל שירות בנפרד ולשנות את הבחירה בכל עת.</p><a class="jump" href="./?lang=he#privacy">הגדרות פרטיות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="permissions" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>מיקום, מצלמה וקבצים</h2></div>
+        <ul>
+        <li><strong>מיקום.</strong> אם תאשרו גישה למיקום, האפליקציה תוכל לשמור את הקואורדינטות המדויקות של אתר התצפית. אפשר גם להזין אותן ידנית. הגדרות השירותים המקוונים חלות בשני המקרים.</li>
+        <li><strong>מצלמה וחיישני כיוון.</strong> התצוגה החיה עוזרת לכוון את המכשיר. האפליקציה שומרת זוויות וקווי מתאר בלי להקליט וידאו או קול. אפשר להזין גבולות גם ידנית.</li>
+        <li><strong>קבצים.</strong> הדפדפן קורא במכשיר תמונות, יומני עקיבה של PHD2 וגיבויים שתבחרו. האפליקציה אינה מעלה אותם לשרת.</li>
+      </ul>
+      <p>אפשר לשנות הרשאות בהגדרות הדפדפן או המכשיר. ביטול הרשאה משאיר במכשיר את אתרי התצפית וקווי המתאר שכבר נשמרו.</p>
+      </section>
+<section id="services" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>איזה מידע מקבל כל שירות</h2></div>
+        <h3>תחזיות ואיכות האוויר</h3>
+      <p>כשהשירות פעיל, התחזיות יכולות להתעדכן אוטומטית. לצורך תחזית מזג האוויר והערכות האבק והאובך של CAMS, האפליקציה שולחת ל־Open-Meteo את קווי הרוחב והאורך של האתר הפעיל בעיגול לשתי ספרות אחרי הנקודה. גם ברמת דיוק כזאת אפשר לזהות את השכונה.</p>
+      <h3>מפות וחיפוש מקומות</h3>
+      <p>שליחת חיפוש מעבירה ל־Open-Meteo את הטקסט ואת שפת החיפוש. כדי לשמור על פרטיות הכתובת אפשר לחפש לפי שם היישוב. בהגדלה רבה, בקשות למפות מ־<a href="https://osmfoundation.org/wiki/Privacy_Policy" rel="noreferrer">OpenStreetMap</a> ומ<a href="https://djlorenz.github.io/astronomy/lp/" rel="noreferrer">אטלס זיהום האור של דייוויד לורנץ</a> שמתארח ב־GitHub Pages עשויות לחשוף את האזור המדויק שבו אתם צופים.</p>
+      <p>לפי <a href="https://open-meteo.com/en/terms" rel="noreferrer">מדיניות הפרטיות של Open-Meteo</a>, בשירות החינמי יומני השרת נמחקים לאחר 90 יום. היומנים עשויים לכלול קואורדינטות.</p>
+      <h3>סקרי שמיים מקוונים</h3>
+      <p>כדי להציג תמונה חדשה נשלחים ל־CDS הקואורדינטות בשמיים, שדה הראייה, הגדרות התמונה ושם הסקר. הבקשה אינה כוללת את מיקום אתר התצפית על הקרקע. למידע נוסף ראו את <a href="https://astro.unistra.fr/fr/mentions-legales/" rel="noreferrer">ההודעה של מצפה שטרסבורג (בצרפתית)</a>.</p>
+      </section>
+<section id="hosting" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>אחסון האתר ובקשות ברשת</h2></div>
+        <p>האתר מתארח ב־<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer">GitHub Pages</a>. השירות מתעד כתובות IP לצורכי אבטחה גם כשכל השירותים האופציונליים כבויים. השרת יכול לראות אילו קבצים ביקשתם, כולל תמונות סקר וקובץ המוזיקה כשתלחצו על הפעלה. ראו את <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">מדיניות הפרטיות של GitHub</a>.</p>
+      <p>ספקי השירותים המקוונים מקבלים את כתובת ה־IP ופרטים טכניים כמו סוג הדפדפן. ייתכן שיעבדו את הבקשות מחוץ למדינה שלכם לפי המדיניות שלהם. כיבוי שירות עוצר בקשות חדשות. מידע שכבר נשלח עשוי להישאר אצל הספק.</p>
+      </section>
+<section id="storage" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>עוגיות ואחסון בדפדפן</h2></div>
+        <p><strong>AstroWindow אינה מגדירה עוגיות.</strong> אתרים חיצוניים שתפתחו עשויים להשתמש בעוגיות משלהם. האפליקציה משתמשת בשטח האחסון של האתר בפרופיל הדפדפן שלכם.</p>
+      <ul>
+        <li><strong>עבודה שמורה.</strong> האחסון המקומי מכיל אתרי תצפית, קווי מתאר, ציוד, הגדרות, סימניות, מסגור, תוכניות ויומן תצפיות. בחירות הפרטיות נשמרות בנפרד מהגיבויים.</li>
+        <li><strong>מזג אוויר.</strong> כיבוי התחזיות מוחק את נתוני מזג האוויר ואיכות האוויר שנשמרו.</li>
+        <li><strong>קבצים לשימוש ללא רשת.</strong> דפדפנים תומכים שומרים את האפליקציה, דפי העזרה ותמונות סקר שפתחתם או הורדתם. המוזיקה משתמשת רק במטמון הרגיל של הדפדפן.</li>
+      </ul>
+      <p>למידע המקומי אין תאריך תפוגה קבוע. הוא נשמר עד להחלפה או למחיקה על ידכם או על ידי הדפדפן. כל מי שמשתמש באותו פרופיל דפדפן עשוי לראות אותו. אין שירות אוטומטי לסנכרון או לשחזור.</p>
+      </section>
+<section id="erase" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>גיבוי או מחיקה של הנתונים</h2></div>
+        <ol>
+        <li>אפשר לעיין ברשומות ולערוך אותן באפליקציה. אם תרצו לשמור עותק, הורידו גיבוי מהגדרות הפרטיות. שמרו עליו במקום פרטי כי הוא עשוי לכלול מיקומים מדויקים והערות אישיות.</li>
+        <li>כדי להתחיל מחדש, סגרו לשוניות אחרות של AstroWindow, בחרו במחיקת הנתונים בהגדרות הפרטיות ואשרו. הפעולה מוחקת את הנתונים שנשמרו, את בחירות הפרטיות ואת קובצי האפליקציה לשימוש ללא רשת באתר ובדפדפן האלה.</li>
+        <li>מחקו בנפרד קבצים שהורדתם. את המטמון הרגיל אפשר לנקות בהגדרות הדפדפן. חזרו על הפעולה במכשירים, בכתובות אתר ובפרופילי דפדפן אחרים שבהם השתמשתם.</li>
+      </ol><a class="jump" href="./?lang=he#privacy">הגדרות פרטיות<svg class="i i-arrow" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </section>
+<section id="contact" tabindex="-1">
+        <div class="chapter"><svg class="i i-privacy" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><path d="M12 2 3.5 5v6q0 7 8.5 11Q20.5 18 20.5 11V5Z"/><path d="m8.5 11.5 2.3 2.4 4.7-5"/></svg><h2>הזכויות שלכם ויצירת קשר</h2></div>
+        <p>בהתאם לדין החל עליכם, ייתכן שעומדת לכם הזכות לעיין במידע אישי, לתקן, לייצא או למחוק אותו, להתנגד לשימוש בו או להגביל אותו, וכן להגיש תלונה לרשות להגנת הפרטיות. לבירור לגבי יומנים של ספק חיצוני פנו אליו ישירות.</p>
+      <p>לשאלות בנושא הפרטיות ב־AstroWindow ראו את <a href="https://github.com/fyod20-bit" rel="noreferrer">פרופיל מנהל הפרויקט ב־GitHub</a>. אל תפרסמו פרטים אישיים בפומבי. מועד העדכון האחרון של ההודעה יופיע בראש העמוד.</p>
+      </section>
+    </main>
+  </div>
+  <footer><div class="foot wrap">
+    <a class="brand" href="./?lang=he" dir="ltr"><svg class="i i-orbit" viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="4.7" cy="18.4" r="2"/><circle cx="19.3" cy="5.6" r="2"/><path d="M3.5 16.7A9.7 9.7 0 0 1 14.1 2.5M20.5 7.3a9.7 9.7 0 0 1-10.6 14.2"/></svg>AstroWindow</a>
+    <nav class="ftlinks" aria-label="מידע נוסף">
+      <a href="./guide.html?lang=he">מדריך</a>
+      <a href="./privacy.html?lang=he">פרטיות וקובצי עוגיות</a>
+      <a href="./?lang=he#privacy">הגדרות פרטיות</a>
+      <a href="./terms.html?lang=he">תנאי שימוש</a>
+      <a href="./terms.html?lang=he#accessibility">נגישות</a>
+      <a href="./privacy.html?lang=he#contact">יצירת קשר</a>
+    </nav>
+  </div></footer>
+  </div></template>
+<script>(function enhance(){
+  const template=document.querySelector('template')
+  if(document.documentElement.lang==='he')document.getElementById('top').replaceWith(template.content)
+  template.remove()
+  const language=document.getElementById('language')
+  const alternate=language.getAttribute('href')
+  const details=document.querySelector('details')
+  const header=document.querySelector('header')
+  const chapters=[...document.querySelectorAll('main section')]
+  const storage=document.getElementById('storage')
+  if(storage&&new URLSearchParams(location.search).get('reset')==='1'&&location.hash==='#storage'){
+    try {
+      if(localStorage.getItem('astrowindow.v2')===null&&localStorage.getItem('astrowindow.privacy.v1')===null){
+        const note=document.createElement('aside')
+        note.setAttribute('role','status')
+        note.textContent=document.documentElement.lang==='he'
+          ? 'אין נתוני תכנון שמורים בדפדפן הזה. קבצים שהורדתם והרשאות הדפדפן מנוהלים בנפרד.'
+          : 'No saved planner data in this browser. Downloaded files and browser permissions are separate.'
+        storage.querySelector('.chapter').after(note)
+      }
+    } catch {}
+  }
+  const links=[...document.querySelectorAll('.toc a')]
+  const top=document.querySelector('.to-top')
+  const pane=document.querySelector('.desktop ul')
+  function syncHash(){language.setAttribute('href',alternate+location.hash)}
+  syncHash()
+  window.addEventListener('hashchange',syncHash)
+  details.addEventListener('click',e=>{
+    const a=e.target.closest('a')
+    if(!a)return
+    details.open=false
+    const section=document.getElementById(a.hash.slice(1))
+    if(section)section.focus({preventScroll:true})
+  })
+  let previous,requested=false
+  function update(){
+    requested=false
+    const atEnd=window.scrollY+innerHeight>=document.documentElement.scrollHeight-2
+    const limit=header.getBoundingClientRect().height+40
+    let current=chapters[0]
+    for(const s of chapters)if(atEnd||s.getBoundingClientRect().top<=limit)current=s
+    top.hidden=scrollY<innerHeight*.7
+    if(previous===current)return
+    previous=current
+    for(const a of links){
+      if(a.hash==='#'+current.id){
+        a.setAttribute('aria-current','location')
+        if(pane.contains(a)&&pane.scrollHeight>pane.clientHeight){
+          const box=a.getBoundingClientRect(),view=pane.getBoundingClientRect()
+          if(box.bottom>view.bottom)pane.scrollTop+=box.bottom-view.bottom+4
+          if(box.top<view.top)pane.scrollTop-=view.top-box.top+4
+        }
+      }else a.removeAttribute('aria-current')
+    }
+  }
+  function request(){
+    if(!requested)requestAnimationFrame(update)
+    requested=true
+  }
+  addEventListener('scroll',request,{passive:true})
+  addEventListener('resize',request)
+  addEventListener('pageshow',request)
+  update()
+})();</script>
+</body>
+</html>
