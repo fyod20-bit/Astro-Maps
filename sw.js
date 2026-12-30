@@ -1,12 +1,12 @@
 // One cached shell per release, scoped to the app. Only opened survey
 // photos are fetched and cached. All cards include local thumbnails.
 const root=self.registration.scope;
-const CACHE='astro-single-v520-'+root, images='astro-dss2-'+root;
+const CACHE='astro-single-v521-'+root, images='astro-dss2-'+root;
 const page=new URL('index.html',root).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- const res=await fetch(page+'?v=520',{cache:'no-cache'});
- if(!res.ok||!(await res.clone().text()).includes('application-version" content="5.2.0"'))throw Error('Waiting for the new page');
+ const res=await fetch(page+'?v=521',{cache:'no-cache'});
+ if(!res.ok||!(await res.clone().text()).includes('application-version" content="5.2.1"'))throw Error('Waiting for the new page');
  await c.put(page,res);await self.skipWaiting();
 })()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{

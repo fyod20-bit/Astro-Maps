@@ -7,7 +7,7 @@
   <title>AstroWindow Planner</title>
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Plan your night of astrophotography. Map your visible sky, rank targets and frame a shot with your telescope and camera.">
-<meta name="application-version" content="5.2.0">
+<meta name="application-version" content="5.2.1">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0iIzA3MTExZiIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMTQ1IiBmaWxsPSJub25lIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTgiLz4KICA8cGF0aCBkPSJNMjU2IDc1djM2Mk03NSAyNTZoMzYyIiBzdHJva2U9IiMzOGJkZjgiIHN0cm9rZS13aWR0aD0iMTIiIG9wYWNpdHk9Ii40NSIvPgogIDxjaXJjbGUgY3g9IjI1NiIgY3k9IjI1NiIgcj0iMjciIGZpbGw9IiNmOGZhZmMiLz4KICA8cGF0aCBkPSJNMzUwIDEyNmwxMiAyNyAyNyAxMi0yNyAxMi0xMiAyNy0xMi0yNy0yNy0xMiAyNy0xMnoiIGZpbGw9IiNmYWNjMTUiLz4KPC9zdmc+Cg==" type="image/svg+xml">
   
@@ -3781,12 +3781,107 @@ body.red-mode #syncDialog52:has(#secret52:not([hidden])){filter:none}
 .compare52 svg{display:block;width:100%;max-width:150px;margin:auto}
 .compare52 small{color:#8ce5d3;font-size:12px}
 </style>
+<style>
+body.waiting521>:is(main,header,#skip51){display:none!important}
+body:has(#setup521[open]){overflow:hidden}
+#setup521{--fog:#b6bdd4;--lilac:#c3afff;color:#f4f6ff;background:#111524;border-radius:23px;border:1px solid #37394f;width:min(480px,calc(100% - 24px));padding:0;overscroll-behavior:contain;max-height:94vh;max-height:94dvh;box-shadow:0 24px 100px #0008;scrollbar-width:thin}
+#setup521::backdrop,body.waiting521 #syncDialog52::backdrop{background:radial-gradient(ellipse at 60% 12%,#1a1b34fa,#080b15fa 68%);backdrop-filter:none}
+#setup521 [hidden],#notice521[hidden]{display:none!important}
+#setup521 .sky521{height:clamp(114px,22vh,174px);display:flex;align-items:flex-start;justify-content:space-between;position:relative;isolation:isolate;padding:20px 25px;overflow:hidden}
+#setup521 .sky521 img,#setup521 .sky521:after{position:absolute;inset:0;height:100%;width:100%;z-index:-2;object-fit:cover;object-position:71% 48%}
+#setup521 .sky521:after{z-index:-1;content:"";background:linear-gradient(180deg,#090b1abf,transparent 58%,#111524 100%)}
+#setup521 .brand521{display:flex;gap:9px;align-items:center;letter-spacing:-.7px;font-weight:780;font-size:20px;height:39px}
+#setup521 .brand521 svg{width:32px;height:32px;color:#c6afff}
+#setup521 #lang521{font-size:14px;background:#0d1024b3;border:1px solid #ccc0ff66;padding:7px 13px;min-height:38px;color:white;border-radius:12px;cursor:pointer}
+#setup521 .pad521{padding:clamp(18px,4vw,29px)}
+#setup521 .home521{padding-top:3px;padding-bottom:20px}
+#setup521 h2{font-size:clamp(23px,5.5vw,29px);letter-spacing:-.8px;line-height:1.18;font-weight:750;margin:0;outline:none;overflow-wrap:anywhere}
+#setup521 p{font-size:15px;line-height:1.52;color:var(--fog);margin:10px 0 19px}
+#setup521 .error521{color:#ffcea9}
+#setup521 button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:15px;line-height:1.3;cursor:pointer;white-space:normal;border-radius:12px;letter-spacing:0}
+#setup521 button svg{width:18px;height:18px;flex:none}
+#setup521 :is(.primary,.ghost){min-height:48px;padding:11px 14px;font-weight:660;margin:0}
+#setup521 .primary{background:#bba3ff;border:1px solid #c8b4ff;color:#17102f}
+#setup521 .primary:hover{background:#cbbaff}
+#setup521 .ghost{background:#191e30;color:#edeaff;border:1px solid #3d435c}
+#setup521 .ghost:hover,#setup521 #lang521:hover{background:#262a43}
+#setup521 #try521{margin-top:10px;gap:12px;justify-content:space-between;flex-wrap:wrap;padding-inline:18px}
+#setup521 #try521 span{font-size:13px;color:var(--fog);font-weight:450}
+#setup521 .pairRow521{display:flex;align-items:stretch;margin:9px 0 11px;justify-content:space-between}
+#setup521 .pairRow521 button{color:var(--lilac);font-size:14px;padding:7px 3px;background:none;border:none;min-height:45px;font-weight:560}
+#setup521 .pairRow521 button:hover{text-decoration:underline}
+#setup521 .foot521{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;align-items:center;border-top:1px solid #2c3145;color:#a9b2cb;padding-top:16px;font-size:12px}
+#setup521 .foot521 svg{width:16px;height:16px;color:#80ddc7}
+#setup521 .foot521 a{color:#cad0e7;text-underline-offset:3px}
+#setup521 .foot521 i{font-style:normal;color:#848aa4}
+#setup521 .rail521{display:flex;gap:6px;margin:0 0 20px}
+#setup521 .rail521 i{border-radius:4px;background:#393e56;height:4px;flex:1}
+#setup521 .rail521 i:first-child,#setup521 .second521 i{background:var(--lilac)}
+#setup521 .tag521{font-size:13px;color:var(--lilac);font-weight:650;margin-bottom:8px}
+#setup521 .grid521{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#setup521 form{display:block;margin:0;padding:0}
+#setup521 label{display:grid;align-content:end;gap:6px;font-size:13px;line-height:1.3;color:#d4dbf0;margin:0;min-width:0}
+#setup521 :is(input,select){font:inherit;font-weight:450;font-size:16px;color:white;background-color:#1a2033;padding:9px 10px;border-radius:10px;border:1px solid #393f58;width:100%;min-width:0;max-width:100%;min-height:43px;margin:0}
+#setup521 select{padding-inline-end:23px;font-size:15px;text-overflow:ellipsis}
+#setup521 .both521{grid-column:1/-1}
+#setup521 .msg521{font-size:14px;line-height:1.5;color:#fbd2b1;margin:12px 0}
+#setup521 .msg521:empty{margin:0}
+#setup521 #geo521{margin-bottom:14px;color:#cdbdff}
+#setup521 #gps521:not(:empty){margin-top:-4px}
+#setup521 .sub521{font-size:13px;margin:14px 0 0}
+#setup521 .fov521{color:var(--fog);font-size:14px;margin-top:17px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+#setup521 .fov521 b{color:#86e5ce;font-variant-numeric:tabular-nums;font-weight:600}
+#setup521 .row521{display:flex;align-items:stretch;gap:10px;margin-top:21px}
+#setup521 .row521 .primary{flex:1}
+#setup521 :is(button,input,select,a):focus-visible{outline:2px solid #c0a8ff;outline-offset:2px}
+html[dir=rtl] #setup521 h2{letter-spacing:0}
+html[dir=rtl] #setup521 .primary svg,html[dir=rtl] #setup521 .sky521 img{transform:scaleX(-1)}
+#notice521{display:flex;align-items:center;gap:10px 18px;justify-content:space-between;margin:15px 0 3px;border:1px solid #635388;border-radius:15px;padding:12px 16px;background:#211e38}
+#notice521 b,#notice521 span{display:inline-block;line-height:1.45;margin-inline-end:12px}
+#notice521 b{color:#ddcdff}
+#notice521 span,.older521{font-size:14px;line-height:1.55;color:#c5cce0}
+#notice521 button{background:#312c4d;color:#e2d8ff;border-color:#635388;flex:none;min-height:42px}
+@media(max-height:735px){
+ #setup521 .pad521:not(.home521){padding-top:17px;padding-bottom:17px}
+ #setup521 .rail521{margin-bottom:12px}
+ #setup521 .grid521{gap:10px}
+ #setup521 .row521{margin-top:14px}
+ #setup521 p{font-size:14px;margin:8px 0 13px}
+}
+@media(max-width:480px){
+ #setup521 .sky521{padding:15px 18px}
+ #setup521 .grid521{gap:12px 10px}
+ #setup521 .pairRow521 button{flex:1;font-size:13px;gap:5px}
+ #setup521 .pairRow521 button:first-child{justify-content:flex-start}
+ #setup521 .pairRow521 button:last-child{justify-content:flex-end}
+ #setup521 #try521{padding-inline:12px;gap:5px}
+ #setup521 #try521 span{font-size:12px}
+ #setup521 .foot521{gap:6px}
+ #notice521{padding:10px 12px;gap:7px}
+ #notice521 span{font-size:12px}
+ #notice521 button{font-size:13px;max-width:45%;padding:8px}
+}
+@media(max-width:370px){
+ #setup521 .pairRow521 button{flex-direction:column;justify-content:center!important;font-size:13px}
+ #setup521 .foot521{font-size:11px;gap:5px}
+ #setup521 .brand521{font-size:17px}
+ #setup521 #try521{justify-content:center}
+ #setup521 :is(.primary,.ghost){font-size:14px;padding-inline:10px}
+}
+#setup521 #title521:focus{outline:none!important}
+#setup521 .zoneRow521{display:grid;grid-column:1/-1;gap:12px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#setup521 #zone521,#setup521 #filter521{font-size:14px;padding-inline:8px}
+#setup521 #zone521{direction:ltr}
+#setup521 .zoneRow521:dir(rtl) label{direction:rtl}
+@media(max-width:353px){#setup521 .zoneRow521{grid-template-columns:minmax(0,1fr)}}
+
+</style>
 </head><body><a id="skip51" data-verbatim href="#main51"></a>
-<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 5.2.0 · Loading sky data…</div>
+<div id="bootStatus" role="status" style="padding:10px 16px;background:#352e51;text-align:center">AstroWindow 5.2.1 · Loading sky data…</div>
 <script>
 function bootError(err){
  const box=document.getElementById("bootStatus");
- if(!box.hidden)box.textContent="AstroWindow 5.2.0 · "+String(err?.message||err).slice(0,170);
+ if(!box.hidden)box.textContent="AstroWindow 5.2.1 · "+String(err?.message||err).slice(0,170);
 }
 window.addEventListener("error",e=>bootError(e.error||e.message));
 window.addEventListener("unhandledrejection",e=>bootError(e.reason));
@@ -3960,7 +4055,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
   <path d="M8 16H3v5" />
 </svg>
 </button><button id="langButton" title="Switch to Hebrew"></button></div></div></header>
-<main id="main51" tabindex="-1"><aside id="intro51" data-verbatim hidden></aside>
+<main id="main51" tabindex="-1"><aside id="notice521" data-verbatim hidden></aside><aside id="intro51" data-verbatim hidden></aside>
 <div class="tools"><button id="placeButton"><!-- @license lucide-static v1.92.0 - ISC -->
 <svg
   class="lucide lucide-map-pin"
@@ -4338,13 +4433,13 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
       <div class="section-head"><div><p class="eyebrow">EQUIPMENT</p><h2>Rig profiles</h2></div><button id="newRigButton" class="ghost">New profile</button></div>
       <button type="button" id="storageBtn5" class="obBtn5" data-verbatim></button><select id="rigSelect" class="wide-select"></select>
       <form id="rigForm" class="card form-grid">
-        <label>Profile name<input id="rigName" placeholder="e.g. FRA400 native + E2" required></label>
-        <label>Focal length (mm)<input id="focalLength" type="number" min="20" required></label>
-        <label>Aperture (mm)<input id="aperture" type="number" min="10" required></label>
-        <label>Sensor width (mm)<input id="sensorWidth" type="number" step=".1" required></label>
-        <label>Sensor height (mm)<input id="sensorHeight" type="number" step=".1" required></label>
-        <label>Pixel size (µm)<input id="pixelSize" type="number" step=".01" required></label>
-        <label>Primary filter<select id="filter"><option value="broadband">Broadband / UV-IR</option><option value="haoiii">Ha + OIII (L-Ultimate)</option><option value="siioiii">SII + OIII (Askar E2)</option><option value="mono">Mono narrowband</option></select></label>
+        <label>Profile name<input id="rigName" placeholder="e.g. Wide-field camera" required></label>
+        <label>Focal length (mm)<input id="focalLength" type="number" step="any" min="20" required></label>
+        <label>Aperture (mm)<input id="aperture" type="number" step="any" min="10" required></label>
+        <label>Sensor width (mm)<input id="sensorWidth" type="number" step="any" required></label>
+        <label>Sensor height (mm)<input id="sensorHeight" type="number" step="any" required></label>
+        <label>Pixel size (µm)<input id="pixelSize" type="number" step="any" required></label>
+        <label>Primary filter<select id="filter"><option value="broadband">Broadband / UV-IR</option><option value="haoiii">Hα + OIII</option><option value="siioiii">SII + OIII</option><option value="mono">Mono narrowband</option></select></label>
         <label>Mount type<select id="mount"><option value="tracker">Star tracker</option><option value="medium">Medium EQ / harmonic</option><option value="heavy">Heavy EQ</option></select></label>
         <label>Maximum wind (km/h)<input id="windLimit" type="number"></label>
         <button class="primary" type="submit">Save profile</button>
@@ -4359,7 +4454,7 @@ window.addEventListener("unhandledrejection",e=>bootError(e.reason));
       </article>
       <article class="card"><p class="eyebrow">SCORING LIMITS</p><div class="form-grid"><label>Minimum target altitude (°)<input id="minTargetAlt" type="number" min="0" max="80"></label><label>Preferred cloud ≤ %<input id="cloudLimit" type="number"></label><label>Dew warning gap °C<input id="dewLimit" type="number" step=".5"></label><label>Minimum window hours<input id="windowLimit" type="number" step=".5"></label></div></article>
     </section>
-  <footer id="links51" data-verbatim></footer></main><dialog data-verbatim id="privacy51" aria-labelledby="privacyTitle51"></dialog><dialog data-verbatim id="syncDialog52" aria-labelledby="syncTitle52"></dialog>
+  <footer id="links51" data-verbatim></footer></main><dialog data-verbatim id="privacy51" aria-labelledby="privacyTitle51"></dialog><dialog data-verbatim id="syncDialog52" aria-labelledby="syncTitle52"></dialog><dialog data-verbatim id="setup521" aria-labelledby="title521"></dialog>
 
 <dialog id="sweep" aria-labelledby="panHeading" data-verbatim>
   <div class="traceHead">
@@ -4969,7 +5064,7 @@ EQUIPMENT|ציוד
 Rig profiles|פרופילי ציוד
 New profile|פרופיל חדש
 Profile name|שם הפרופיל
-e.g. FRA400 native + E2|לדוגמה FRA400 ללא מקצר עם E2
+e.g. Wide-field camera|לדוגמה מצלמה לשדה רחב
 Focal length (mm)|אורך מוקד (מ״מ)
 Aperture (mm)|קוטר המפתח (מ״מ)
 Sensor width (mm)|רוחב החיישן (מ״מ)
@@ -5038,12 +5133,10 @@ View target|פרטי המטרה
 Next image|התמונה הבאה
 Digitized Sky Survey 2 · STScI / DSS2 ·|סקר השמיים הדיגיטלי השני · STScI / DSS2 ·
 . Faint narrowband structures may be hard to see in optical images.|. בתמונות אור נראה קשה לעיתים להבחין במבנים חלשים הנראים בצילום צר־פס.
-Sderot, Israel|שדרות, ישראל
-Shittim / Negev|שיטים, הנגב
+Demo · Greenwich|הדגמה · גריניץ׳
+Demo · 500 mm refractor|הדגמה · טלסקופ שובר אור 500 מ״מ
 GPS observing site|אתר תצפית לפי GPS
 New rig profile|פרופיל ציוד חדש
-FRA400 + reducer|FRA400 עם מקצר מוקד
-FRA400 native|FRA400 ללא מקצר מוקד
 Andromeda Galaxy|גלקסיית אנדרומדה
 Triangulum Galaxy|גלקסיית המשולש
 Whirlpool Galaxy|גלקסיית המערבולת
@@ -5424,8 +5517,7 @@ function setLanguage() {
     });
 }
 function defaultNames() {
-  return [...DEFAULT.rigs, ...DEFAULT.places]
-    .map((x) => x.name)
+  return ["Demo · Greenwich", "Demo · 500 mm refractor"]
     .concat([
       "New rig profile",
       "GPS observing site",
@@ -5457,79 +5549,12 @@ const $ = (id) => document.getElementById(id);
 const STORE = "astrowindow.v2";
 const DAY = 86400000;
 const DEFAULT = {
-  lang: "en",
-  red: false,
-  activeView: "dashboard",
-  selectedDate: null,
-  selectedTarget: "",
-  activePlace: 1,
-  places: [
-    {
-      id: 1,
-      name: "Sderot, Israel",
-      lat: 31.5235,
-      lon: 34.5931,
-      bortle: 8,
-      sqm: null,
-      window: { enabled: false, left: 90, right: 270, bottom: 25, top: 85 },
-    },
-    {
-      id: 2,
-      name: "Shittim / Negev",
-      lat: 30.33,
-      lon: 34.95,
-      bortle: 3,
-      sqm: null,
-      window: { enabled: false, left: 0, right: 360, bottom: 15, top: 90 },
-    },
-  ],
-  activeRig: 1,
-  rigs: [
-    {
-      id: 1,
-      name: "FRA400 + reducer · 2600MC · L-Ultimate",
-      focal: 280,
-      aperture: 72,
-      sensorW: 23.5,
-      sensorH: 15.7,
-      pixel: 3.76,
-      filter: "haoiii",
-      mount: "medium",
-      wind: 20,
-      minAlt: 30,
-    },
-    {
-      id: 2,
-      name: "FRA400 native · 2600MC · L-Ultimate",
-      focal: 400,
-      aperture: 72,
-      sensorW: 23.5,
-      sensorH: 15.7,
-      pixel: 3.76,
-      filter: "haoiii",
-      mount: "medium",
-      wind: 20,
-      minAlt: 30,
-    },
-    {
-      id: 3,
-      name: "FRA400 native · 2600MC · Askar E2",
-      focal: 400,
-      aperture: 72,
-      sensorW: 23.5,
-      sensorH: 15.7,
-      pixel: 3.76,
-      filter: "siioiii",
-      mount: "medium",
-      wind: 20,
-      minAlt: 30,
-    },
-  ],
-  limits: { minAlt: 30, cloud: 20, dew: 2, window: 1.5 },
-  bookmarks: ["WR 134", "Crescent Nebula (NGC 6888)", "Flying Bat (Sh2-129)"],
-  plans: {},
-  compositions: {},
+  lang:"en", red:false, activeView:"dashboard", selectedDate:null, selectedTarget:"",
+  activePlace:null, places:[], activeRig:null, rigs:[],
+  limits:{ minAlt:30, cloud:20, dew:2, window:1.5 },
+  bookmarks:[], logs:[], plans:{}, compositions:{}
 };
+let fresh521=true, demo521=false, savedRaw521=null, blocked521=false;
 
 const DSO = [
   [
@@ -5653,7 +5678,7 @@ const DSO = [
   signal: d[7],
 }));
 
-let state = loadState(),
+let state = loadState(true),
   weather = null,
   nights = [],
   evaluations = [],
@@ -5699,14 +5724,19 @@ const SENSOR_STEPS = [
     value: "altitude",
   },
 ];
-function loadState() {
+function loadState(boot=false) {
+  const clean=JSON.parse(JSON.stringify(DEFAULT));
   try {
-    return merge(
-      JSON.parse(JSON.stringify(DEFAULT)),
-      JSON.parse(localStorage.getItem(STORE) || "{}"),
-    );
+    const raw=localStorage.getItem(STORE);
+    if(boot)savedRaw521=raw;
+    if(!raw)return clean;
+    const data=JSON.parse(raw);
+    if(!data?.places?.length || !data?.rigs?.length || !Array.isArray(data.places) || !Array.isArray(data.rigs))throw Error();
+    if(boot)fresh521=false;
+    return merge(clean,data)
   } catch {
-    return JSON.parse(JSON.stringify(DEFAULT));
+    if(boot)blocked521=true;
+    return clean
   }
 }
 function merge(a, b) {
@@ -5718,7 +5748,7 @@ function merge(a, b) {
   return a;
 }
 function save() {
-  if(erasing51||!Sync52.canSave())return;
+  if(fresh521||erasing51||!Sync52.canSave())return;
   try { localStorage.setItem(STORE, JSON.stringify(state)); Sync52.localWrite(); } catch { toast("Device storage unavailable. Changes are temporary."); }
 }
 const place = () =>
@@ -6416,12 +6446,16 @@ document.addEventListener("DOMContentLoaded", init);
 async function init() {
   const language=new URLSearchParams(location.search).get('lang');
   if(['en','he'].includes(language))state.lang=language;
-  state.selectedDate = localNight();
+  if(!fresh521)state.selectedDate = localNight();
   wire();
   bind();
   applyPrefs();
-  renderStatic();
-  const loading5=refresh(true);
+  if(!fresh521)renderStatic();
+  else {
+    document.body.classList.add("waiting521");
+    $("bootStatus").hidden=true;
+  }
+  const loading5=fresh521?null:refresh(true);
   init51();
   if ("serviceWorker" in navigator && ["https:","http:"].includes(location.protocol))
     navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).catch(() => {});
@@ -6534,6 +6568,7 @@ function pointRows(points,active=-1,edit=false){
  '<'+tag+(edit?' data-vertex="'+i+'" aria-pressed="'+(i===active)+'"':'')+'><span>'+(i+1)+'</span><span>'+((Math.round(a*10)%3600)/10).toFixed(1)+'°</span><span>'+h.toFixed(1)+'°</span></'+tag+'>').join('')+'</div>'
 }
 function startPan(){
+ if(fresh521){welcome521(1);return}
  const dlg=$('sweep'),site=place(),map=$('panMap'),v=$('panVideo');
  if(dlg.open)return;
  const labels={
@@ -6890,7 +6925,7 @@ function startPan(){
  $('panSave').onclick=()=>{
    if(!okay||shot||site!==place())return;
    const prev=site.window;site.window={...skyWindow(),enabled:true,mask:mask()};
-   try{if(!Sync52.canSave())throw Error();localStorage.setItem(STORE,JSON.stringify(state));Sync52.localWrite()}catch{
+   try{if(!Sync52.canSave())throw Error();if(!fresh521){localStorage.setItem(STORE,JSON.stringify(state));Sync52.localWrite()}}catch{
      site.window=prev;status(say('This device could not save the outline.','שמירת המתאר במכשיר נכשלה.'),true);return
    }
    leave();fillRig();renderAll();toast(say('Sky openings saved and active','פתחי השמיים נשמרו והופעלו'))
@@ -7070,7 +7105,7 @@ function openTrace(){
  const mask={points,ratio,az:normalizeAz(+$('traceAz').value),alt:+$('traceAlt').value,fov:+$('traceFov').value,roll:+$('traceRoll').value};
  if(site.window?.mask?.kind&&!confirm(say('Replace all saved openings at this site with this single photo outline?', 'להחליף את כל הפתחים השמורים באתר הזה במתאר מהתמונה היחידה?')))return;
  const prev=site.window;site.window={...skyWindow(),enabled:true,mask};
- try{if(!Sync52.canSave())throw Error();localStorage.setItem(STORE,JSON.stringify(state));Sync52.localWrite()}catch{site.window=prev;status(say('Storage unavailable. The outline was not saved.','האחסון לא זמין. המתאר לא נשמר.'),true);return}
+ try{if(!Sync52.canSave())throw Error();if(!fresh521){localStorage.setItem(STORE,JSON.stringify(state));Sync52.localWrite()}}catch{site.window=prev;status(say('Storage unavailable. The outline was not saved.','האחסון לא זמין. המתאר לא נשמר.'),true);return}
  dlg.close();fillRig();renderAll();toast(say('Sky outline saved and active','מתאר השמיים נשמר והופעל'))
  };
  const observer=new ResizeObserver(paint);observer.observe(view);
@@ -7779,8 +7814,8 @@ function showTarget(id) {
 
 function recommendFilter(o) {
   if (o.signal === "broadband") return "Broadband";
-  if (rig().filter === "siioiii") return "Askar E2 (SII+OIII)";
-  if (rig().filter === "haoiii") return "L-Ultimate (Ha+OIII)";
+  if (rig().filter === "siioiii") return "SII + OIII";
+  if (rig().filter === "haoiii") return "Hα + OIII";
   return o.signal === "oiii" ? "OIII" : "Narrowband";
 }
 function planItemDates(g) {
@@ -8185,8 +8220,10 @@ function addPlace(e) {
   refresh();
 }
 function useGPS() {
+  const startedWith=state;
   navigator.geolocation?.getCurrentPosition(
     (pos) => {
+      if(state!==startedWith)return;
       const p = {
         id: Date.now(),
         name: "GPS observing site",
@@ -8582,6 +8619,7 @@ function localNight() {
 let serial = 0,
   fetching = false;
 async function refresh(onBoot=false) {
+  if(fresh521&&!demo521)return;
   const ticket = ++serial,
     p = place(),
     key = "astrowindow.v3." + p.lat + "," + p.lon;
@@ -8615,7 +8653,7 @@ async function refresh(onBoot=false) {
     changed=true;
     p.zone = j.timezone;
     j.fetchedAt = Date.now();
-    localStorage.setItem(key, JSON.stringify(j));
+    if(!fresh521)localStorage.setItem(key, JSON.stringify(j));
     save();
   } catch {
   } finally {
@@ -9799,7 +9837,7 @@ function icon5(key){
 function panel5(name,html){
  let d=$('panel5');
  if(!d){d=document.createElement('dialog');d.id='panel5';d.dataset.verbatim='';d.setAttribute('aria-labelledby','title5');document.body.appendChild(d)}
- d.innerHTML='<div class="bar5"><div><div class="eyebrow">AstroWindow · 5.2</div><h2 id="title5">'+name+'</h2></div><button type="button" class="ghost" id="close5" aria-label="'+say('Close','סגירה')+'">'+icon5('close')+'</button></div>'+html;
+ d.innerHTML='<div class="bar5"><div><div class="eyebrow">AstroWindow · 5.2.1</div><h2 id="title5">'+name+'</h2></div><button type="button" class="ghost" id="close5" aria-label="'+say('Close','סגירה')+'">'+icon5('close')+'</button></div>'+html;
  $('close5').onclick=()=>d.close();if(!d.open)d.showModal();d.scrollTop=0;return d
 }
 function hub5(){
@@ -9947,7 +9985,7 @@ function configureLight5(on){
 function makeBackup5(){
  const data=JSON.parse(JSON.stringify(state));
  if(data.currentPlanDate===planKey())data.draftNote5=$('planNotes').value;
- return {application:'AstroWindow',format:1,version:'5.2.0',created:new Date().toISOString(),data}
+ return {application:'AstroWindow',format:1,version:'5.2.1',created:new Date().toISOString(),data}
 }
 function unpack5(str){
  const ok=(b)=>{if(!b)throw Error('Invalid AstroWindow file')};
@@ -10067,6 +10105,7 @@ async function pack5(){
  }
 }
 function storagePanel5(){
+ if(fresh521&&!demo521)return restore521();
  const t=say;
  const detail=d=>[t('Sites','אתרים')+' '+d.places.length,t('Rigs','מערכים')+' '+d.rigs.length,t('Plans','תוכניות')+' '+Object.keys(d.plans).length,t('Sessions','לילות ביומן')+' '+(d.logs||[]).length].join(' · ');
  const dlg=panel5(t('Offline & backup','גיבוי ועבודה ללא רשת'),
@@ -10075,6 +10114,7 @@ function storagePanel5(){
  '<div class="obBox5"><h3>'+t('Back up this device','גיבוי המכשיר')+'</h3><b>'+detail(state)+'</b><p>'+t('Includes site coordinates, outlines, rig settings, compositions, mosaics, bookmarks, plans and logbook. Keep the JSON file private. Weather cache, images and guiding files stay out of the backup.','הקובץ כולל מיקומים מדויקים, מתארי שמיים, הגדרות ציוד, מסגורים, פסיפסים, מועדפים, תוכניות ויומן. שמרו את קובץ הגיבוי בפרטיות. תחזיות, תמונות וקובצי עקיבה אינם נכללים.')+'</p><button id="backUp5" class="primary wide">'+t('Download backup','הורדת גיבוי')+'</button></div>'+
  '<div class="obBox5"><h3>'+t('Restore from a file','שחזור מקובץ')+'</h3><p>'+t('Review the file before replacing data on this device.','בדקו את פרטי הקובץ לפני החלפת הנתונים במכשיר.')+'</p><input id="restoreFile5" aria-label="'+t('Choose backup','בחירת גיבוי')+'" type="file" accept=".json,application/json"><p id="restoreState5" role="status"></p><button class="primary wide" id="restoreGo5" hidden>'+t('Replace local data and reload','החלפת הנתונים וטעינה מחדש')+'</button></div>');
  $('backSync52').onclick=()=>{dlg.close();Sync52.open()};
+ if(fresh521)$('backUp5').parentElement.hidden=true;
  $('backUp5').onclick=()=>download5('AstroWindow-'+localNight()+'.json',JSON.stringify(makeBackup5(),null,2),'application/json');
  $('packBtn5').onclick=pack5;packState5();
  navigator.serviceWorker?.addEventListener('controllerchange',packState5,{once:true});
@@ -10089,7 +10129,7 @@ function storagePanel5(){
      status.textContent=t('File contains ','תכולת הקובץ ')+detail(data);go.hidden=false;
      go.onclick=()=>{
        if(!confirm(t('Replace all AstroWindow settings, sites, plans and log entries on this device? This will disconnect sync in this browser.','פעולה זו תנתק את הסנכרון בדפדפן זה. להחליף את כל ההגדרות, האתרים, התוכניות והרשומות ביומן במכשיר?')))return;
-       try{localStorage.setItem(STORE,JSON.stringify(data));Sync52.halt();location.reload()}
+       try{if(fresh521&&localStorage.getItem(STORE)!==savedRaw521)throw Error();localStorage.setItem(STORE,JSON.stringify(data));Sync52.halt();location.reload()}
        catch{status.textContent=t('Insufficient storage. Existing data kept.','אין מספיק מקום. הנתונים הקיימים נשמרו.')}
      }
    }catch{status.textContent=t('Invalid or unsupported AstroWindow backup. No data changed.','קובץ גיבוי לא תקין או לא נתמך. הנתונים לא השתנו.')}
@@ -10122,7 +10162,7 @@ function airFor44(load=true){
         if(!hourly?.time?.length||!Array.isArray(hourly.dust))return;
         if(requests!==net51||!prefs51.weather||erasing51)return;
         item.data={saved:Date.now(),hourly};
-        try{localStorage.setItem(key,JSON.stringify(item.data))}catch{}
+        try{if(!fresh521)localStorage.setItem(key,JSON.stringify(item.data))}catch{}
         if(Number(place().lat).toFixed(2)===lat&&Number(place().lon).toFixed(2)===lon)renderWeather44(nights[0]);
       }catch{}
     })()
@@ -10695,6 +10735,7 @@ function openAtlas5(target=nights[0]?.chosen?.target){
   q('panels').onclick=e=>{const row=e.target.closest('[data-panel]');if(row)selectPanel(+row.dataset.panel)};
   q('save').onclick=()=>{
     state.atlas5??={};state.atlas5[compositionKey(obj)]={...p};save();
+    if(fresh521){txt('msg',t('Temporary demo only.','בהדגמה הזמנית בלבד.'));return}
     let ok=false;
     try{ok=JSON.stringify(JSON.parse(localStorage.getItem(STORE)).atlas5[compositionKey(obj)])===JSON.stringify(p)}catch{}
     txt('msg',ok?t('Saved for this target and rig.','נשמר עבור המטרה ומערך הצילום הזה.'):t('Session only. Device storage unavailable.','לשימוש זמני בלבד. האחסון אינו זמין.'))
@@ -11111,6 +11152,7 @@ function privacy51(wanted='',after){
     if(after&&next[wanted])after()
   };
   $('local51').onclick=()=>done(true);$('save51').onclick=()=>done(false);
+  $('backup51').hidden=fresh521;
   $('backup51').onclick=()=>download5('AstroWindow-backup.json',JSON.stringify(makeBackup5(),null,2),'application/json');
   $('erase51').onclick=erase51;
   if(!d.open)d.showModal();
@@ -11192,6 +11234,7 @@ Object.assign(paths5,{
   play51:'M6 3v18l14-9Z',pause51:'M7 4h2v16H7zm8 0h2v16h-2z'
 });
 function labels51(){
+  notice521();
   Sync52.update();
   const t=say,lang='?lang='+state.lang,guide=t('Guide','מדריך'),privacy=t('Privacy settings','הגדרות פרטיות');
   $('skip51').textContent=t('Skip to planner','דילוג לתכנון');
@@ -11200,13 +11243,13 @@ function labels51(){
   $('guide51').title=guide;$('guide51').innerHTML=icon5('book51')+'<span>'+guide+'</span>';
   $('guide51').setAttribute('aria-label',guide);
   $('redButton').setAttribute('aria-pressed',String(state.red));
-  $('intro51').hidden=!!prefs51.chosen;
-  if(!prefs51.chosen){
+  $('intro51').hidden=fresh521||!!prefs51.chosen;
+  if(!fresh521&&!prefs51.chosen){
     $('intro51').innerHTML='<div>'+icon5('shield51')+'<div><b>'+t('Plan on this device','תכנון במכשיר הזה')+'</b><p>'+t('Plans are saved in your browser. Sync, forecasts, maps and live surveys are optional. No ads or analytics.','התוכניות נשמרות בדפדפן. סנכרון, תחזיות, מפות וסקרי שמיים מקוונים זמינים לבחירתכם. אין פרסומות או מעקב שימוש.')+' <a href="./privacy.html'+lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a></p></div></div><div class="buttons51"><button class="ghost" id="later51">'+(Sync52.enabled()?t('Disable these services','כיבוי שירותים אלה'):t('Local only','מקומי בלבד'))+'</button><button class="ghost" id="choose51">'+t('Choose services','בחירת שירותים')+'</button></div>';
     $('later51').onclick=()=>setPrefs51({weather:false,maps:false,surveys:false});
     $('choose51').onclick=()=>privacy51()
   }
-  $('links51').innerHTML='<a href="./guide.html'+lang+'">'+guide+'</a><button id="privLink51">'+privacy+'</button><a href="./privacy.html'+lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a><a href="./terms.html'+lang+'">'+t('Terms & credits','תנאי שימוש וקרדיטים')+'</a><a href="./terms.html'+lang+'#accessibility">'+t('Accessibility','נגישות')+'</a><a href="./privacy.html'+lang+'#contact">'+t('Contact','יצירת קשר')+'</a><small>AstroWindow 5.2.0</small>';
+  $('links51').innerHTML='<a href="./guide.html'+lang+'">'+guide+'</a><button id="privLink51">'+privacy+'</button><a href="./privacy.html'+lang+'">'+t('Privacy & cookies','פרטיות ועוגיות')+'</a><a href="./terms.html'+lang+'">'+t('Terms & credits','תנאי שימוש וקרדיטים')+'</a><a href="./terms.html'+lang+'#accessibility">'+t('Accessibility','נגישות')+'</a><a href="./privacy.html'+lang+'#contact">'+t('Contact','יצירת קשר')+'</a><small>AstroWindow 5.2.1</small>';
   $('privLink51').onclick=()=>privacy51();
   for(const b of document.querySelectorAll('.dialog-close'))b.setAttribute('aria-label',t('Close','סגירה'));
   for(const [id,en,he] of [['targetDialog','Target framing','מסגור מטרה'],['conditions','Observing conditions','תנאי תצפית'],['mapDialog','Observing site','אתר תצפית'],['sensorDialog','Calibration','כיול'],['surveySelect','Sky survey','סקר שמיים'],['mapSearchInput','Place search','חיפוש מקום'],['fovFrame','Move frame with arrow keys','הזזת המסגרת בעזרת מקשי החצים']])$(id).setAttribute('aria-label',t(en,he))
@@ -11219,7 +11262,15 @@ function route51(){
   };
   if(route==='sync'||route.startsWith('pair=')){
     try{history.replaceState(null,'',location.pathname)}catch{}
+    $('setup521').close();
     Sync52.open(route==='sync'?null:route.slice(5));return
+  }
+  if(fresh521&&!demo521){
+    if(route==='privacy'||route==='offline'){
+      try{history.replaceState(null,'',location.pathname)}catch{}
+      welcome521();actions[route]()
+    }
+    return
   }
   if(['dashboard','targets','plan','journal','settings','places'].includes(route))switchView(route);
   else if(Object.hasOwn(actions,route))actions[route]();
@@ -11232,7 +11283,8 @@ function init51(){
   $('skip51').onclick=e=>{e.preventDefault();$('main51').focus()};
   window.addEventListener('hashchange',route51);
   Sync52.init();if(Sync52.enabled())labels51();
-  route51()
+  route51();
+  if(fresh521&&!demo521&&!$('syncDialog52').open&&!$('setup521').open)welcome521()
 }
 let compositionRequest51=0,compositionLabel51='';
 function loadComposition51(target){
@@ -11351,7 +11403,11 @@ function manualMap51(p){
       const output = [];
       for (const id of ids) {
         const old = first && (!here.has(id) || !there.has(id)) ? undefined : before.get(id);
-        const row = choose(records ? key + '.' + id : key, old, here.get(id), there.get(id),
+        const legacy=first && records && !old && here.has(id) && there.has(id) && (key==='places'?id<=2:id<=3);
+        const initial=legacy ? key==='places' ? {window:id===1?
+          {enabled:false,left:90,right:270,bottom:25,top:85}:
+          {enabled:false,left:0,right:360,bottom:15,top:90},sqm:null} : {} : old;
+        const row = choose(records ? key + '.' + id : key, initial, here.get(id), there.get(id),
           records ? properties : null);
         if (row !== undefined) output.push(row);
       }
@@ -11697,6 +11753,7 @@ const Sync52=(()=>{
     if(waiting)return t('Finish editing to receive updates','סיימו לערוך לקבלת עדכונים');
     if(pending)return t('Changes waiting to sync','יש שינויים הממתינים לסנכרון');
     if(cfg)return t('Last synced ','סנכרון אחרון ')+new Date(lastSuccess).toLocaleString(state.lang==='he'?'he-IL':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+    if(fresh521)return demo521?t('Temporary demo · Sync off','הדגמה זמנית · הסנכרון כבוי'):t('Waiting for your private link','ממתינים לקישור הפרטי שלכם');
     return t('Saved in this browser','נשמר בדפדפן הזה')
   }
   function update(){
@@ -11739,6 +11796,17 @@ const Sync52=(()=>{
       const res=await request('read',keys,joining?null:cfg.rev);
       const remote=res.body===null&&res.rev===cfg?.rev&&base?base:await unseal(res.body,keys);
       if(stamp!==epoch)return;current();
+      // A new device has no records to merge. Never upload the temporary demo.
+      if(fresh521){
+        if(!joining||blocked521)fail('storage');
+        if(!shown()||document.querySelector('dialog[open]:not(#syncDialog52):not(#panel5)'))fail('cancel');
+        if(posted()||localStorage.getItem(STORE)!==savedRaw521)fail('tab');
+        const planner=personal521(remote);
+        try{localStorage.setItem(STORE,json(planner))}catch{fail('storage')}
+        try{persist({key,rev:res.rev,base:remote,at:Date.now()})}
+        catch(e){if(localStorage.getItem(STORE)===json(planner))localStorage.removeItem(STORE);throw e}
+        invite=null;seenShared=snap(planner);enter521(planner);return
+      }
       const local=verify(snap(state));
       if(!joining&&res.rev===cfg.rev&&same(local,base)){lastSuccess=Date.now();return}
       const result=AWMerge.merge(base,local,remote,defaults,decision?.prefer);
@@ -11771,7 +11839,7 @@ const Sync52=(()=>{
     fail('revision')
   }
   async function execute(source,decision=null){
-    if(run||erasing51||staleTab)return;
+    if(run||erasing51||staleTab||(fresh521&&source!=='join'))return;
     const auto=source==='auto',connecting=source==='join'||source==='start';
     if((!connecting&&!cfg)||(connecting&&cfg))return;
     if(auto&&(document.hidden||conflict||expired||!navigator.onLine))return;
@@ -11787,14 +11855,14 @@ const Sync52=(()=>{
         run=false;
         if(cfg)pending=!same(snap(state),cfg.base);
         if(connecting&&cfg)labels51();
-        if(connecting&&!cfg&&!shown()){invite=null;conflict=null;waiting=false}
+        if(connecting&&!cfg&&!shown()){invite=null;conflict=null;waiting=false;if(fresh521&&!demo521)welcome521()}
         if(shown()&&(connecting||conflict||screen==='conflict'||source==='delete'))display();
         update();schedule(problem?35000:waiting?3000:pending?900:20000)
       }
     }
   }
   // A version query lets an installed 5.1 worker fetch the pairing UI on first scan.
-  const pairing='https://astrowindow.app/?v=520#pair=';
+  const pairing='https://astrowindow.app/?v=521#pair=';
   function pasted(text){
     try{
       const url=new URL(text);
@@ -11856,7 +11924,7 @@ const Sync52=(()=>{
     let content='';
     const txt=t('Anyone with this QR code or link can read, edit or delete the shared copy. Keep it private.','כל מי שמחזיק בקוד או בקישור יוכל לקרוא, לערוך ולמחוק את העותק המשותף. שמרו אותם בסוד.');
     const detail=t('Sync includes precise site coordinates, sky outlines, equipment, limits, saved plans, framing, mosaics, bookmarks and logbook entries. Camera images and files stay on this device.','הסנכרון כולל מיקומים מדויקים, מתארי שמיים, ציוד, מגבלות, תוכניות שמורות, מסגורים, פסיפסים, מועדפים ויומן. תמונות המצלמה והקבצים נשארים במכשיר.');
-    const danger=t('Only connect with a link you created yourself. Connecting shares your existing planner with everyone who has the link.','התחברו רק באמצעות קישור שיצרתם בעצמכם. החיבור משתף את נתוני התכנון הקיימים שלכם עם כל מי שמחזיק בקישור.');
+    const danger=fresh521?t('Use only a pairing link you created. This loads the linked planner on this device. Any temporary demo edits will be discarded.','השתמשו רק בקישור צימוד שיצרתם. התכנון המקושר ייטען למכשיר הזה. שינויים זמניים בהדגמה יימחקו.'):t('Only connect with a link you created yourself. Connecting shares your existing planner with everyone who has the link.','התחברו רק באמצעות קישור שיצרתם בעצמכם. החיבור משתף את נתוני התכנון הקיימים שלכם עם כל מי שמחזיק בקישור.');
     const alternate=cfg&&invite&&invite!==cfg.key;
     screen='';
     if(staleTab){
@@ -11879,15 +11947,15 @@ const Sync52=(()=>{
         '<div class="row52">'+button('disconnect',t('Disconnect','ניתוק'))+button('delete',t('Delete synced copy','מחיקת העותק המסונכרן'))+'</div></details>'
     }else{
       content='<div class="box52"><h3>'+t('Map on your phone. Plan on desktop.','מיפוי בטלפון, תכנון במחשב')+'</h3><p>'+detail+'</p><p>'+t('Your browser encrypts the planner before upload. No account required.','הדפדפן מצפין את הנתונים לפני העלאה. אין צורך בחשבון.')+'</p>'+
-      (invite?'':'<div class="row52">'+button('start',t('Start sync','הפעלת סנכרון'),'primary')+'</div>')+'</div>'+
-      '<details '+(invite?'open':'')+'><summary>'+t('I have a pairing link','יש לי קישור לצימוד')+'</summary><p class="warn52">'+danger+'</p>'+
+      (invite||fresh521?'':'<div class="row52">'+button('start',t('Start sync','הפעלת סנכרון'),'primary')+'</div>')+'</div>'+
+      '<details '+(invite||fresh521?'open':'')+'><summary>'+t('I have a pairing link','יש לי קישור לצימוד')+'</summary><p class="warn52">'+danger+'</p>'+
       (invite?'':'<input id="joinInput52" type="password" dir="ltr" autocomplete="off" spellcheck="false" aria-label="'+t('Pairing link','קישור לצימוד')+'" placeholder="'+t('Paste private link','הדבקת קישור פרטי')+'">')+
       '<div class="row52">'+button('connect',t('Connect','חיבור'),'primary')+(invite?button('cancel',t('Cancel','ביטול')):'')+'</div></details>'
     }
     const d=dom();
     d.innerHTML='<div class="top51"><h2 id="syncTitle52">'+icon5('cloud52')+label()+'</h2><button class="ghost" id="close52" autofocus aria-label="'+t('Close','סגירה')+'">'+icon5('close')+'</button></div>'+
       '<p id="syncStatus52" role="status"></p>'+content+
-      '<div class="foot52">'+button('backup',t('Download local backup','הורדת גיבוי מקומי'),'text52',false)+'<a href="./guide.html?lang='+state.lang+'#sync">'+t('Pairing guide','מדריך צימוד')+'</a><a href="./privacy.html?lang='+state.lang+'#sync">'+t('Privacy','פרטיות')+'</a></div>';
+      '<div class="foot52">'+(fresh521?'':button('backup',t('Download local backup','הורדת גיבוי מקומי'),'text52',false))+'<a href="./guide.html?lang='+state.lang+'#sync">'+t('Pairing guide','מדריך צימוד')+'</a><a href="./privacy.html?lang='+state.lang+'#sync">'+t('Privacy','פרטיות')+'</a></div>';
     d.scrollTop=0;update();
     on('close',()=>d.close());on('reload',()=>location.reload());on('backup',backup);
     on('remoteBackup',()=>download5('AstroWindow-synced-'+localNight()+'.json',json({...makeBackup5(),data:{...DEFAULT,...conflict.remote,activePlace:conflict.remote.places[0].id,activeRig:conflict.remote.rigs[0].id}}),'application/json'));
@@ -11897,7 +11965,7 @@ const Sync52=(()=>{
       const input=$('joinInput52')?.value.trim()||'';
       if(!invite)invite=pasted(input);
       if(!invite){problem='key';update();d.scrollTop=0;return}
-      if(confirm(danger+' '+t('Connect and merge?','לחבר ולמזג?')))execute('join');else if($('joinInput52'))invite=null
+      if(confirm(danger+' '+(fresh521?t('Connect?','להתחבר?'):t('Connect and merge?','לחבר ולמזג?'))))execute('join');else if($('joinInput52'))invite=null
     });
     for(const prefer of ['local','remote'])on(prefer==='local'?'preferLocal':'preferRemote',()=>execute(conflict.source,{...conflict,prefer}));
     on('now',()=>execute('manual'));
@@ -11925,6 +11993,7 @@ const Sync52=(()=>{
     }catch{el.textContent=t('QR unavailable. Use the link below.','הקוד לא זמין. השתמשו בקישור למטה.')}
   }
   function open(raw){
+    $('setup521').close();
     if(!run&&raw!=null){
       if(!cfg)invite=conflict=null;
       if(!validKey(raw))problem='key';
@@ -11937,14 +12006,27 @@ const Sync52=(()=>{
     update();if(shown())display();else toast(status())
   }
   function init(){
-    cfg=load();seenShared=snap(state);pending=!!cfg&&!same(seenShared,cfg.base);startOk=true;
+    cfg=load();
+    if(cfg&&fresh521){
+      try{
+        if(blocked521||savedRaw521||localStorage.getItem(STORE))throw Error();
+        const restored=personal521(cfg.base);
+        localStorage.setItem(STORE,json(restored));
+        enter521(restored)
+      }catch{cfg=null;storageFail=true;problem='storage';blocked521=true}
+    }
+    seenShared=snap(state);pending=!!cfg&&!same(seenShared,cfg.base);startOk=true;
     $('sync52').innerHTML=icon5('cloud52')+'<span></span>';
     $('sync52').onclick=()=>open();
     dom().onclose=()=>{
       if(shown())return;
+      if(fresh521&&run&&!cfg){
+        ++epoch;controller?.abort();run=false;invite=conflict=problem=null
+      }
       dom().replaceChildren();screen='';
       if(!cfg&&!run){invite=null;conflict=null;waiting=false;if(!storageFail&&!staleTab)problem=null}
       if(cfg)invite=null;
+      if(fresh521&&!demo521&&!run&&!erasing51)welcome521();
       update()
     };
     $('rigForm').addEventListener('input',()=>editedSettings=true);
@@ -11956,7 +12038,7 @@ const Sync52=(()=>{
     window.addEventListener('pageshow',event=>{
       if(!event.persisted)return;
       try{
-        if(posted()!==priorRaw||!same(snap(loadState()),snap(state)))return stale();
+        if(posted()!==priorRaw||(fresh521?localStorage.getItem(STORE)!==savedRaw521:!same(snap(loadState()),snap(state))))return stale();
         resume()
       }catch{stale()}
     });
@@ -11966,6 +12048,7 @@ const Sync52=(()=>{
     window.addEventListener('storage',e=>{
       if(staleTab||!startOk||erasing51||e.storageArea!==localStorage)return;
       if(e.key===K||e.key===STORE||e.key===null){
+        if(fresh521)return stale();
         try{
           if((cfg||run||posted())&&!same(snap(loadState()),snap(state)))return stale();
           if(priorRaw!==posted()){
@@ -11980,6 +12063,197 @@ const Sync52=(()=>{
   }
   return {init,open,update,localWrite,halt,canSave:()=>!staleTab,enabled:()=>!!cfg}
 })();
+
+
+// 5.2.1. An empty browser has no planner until a deliberate choice.
+// Demo data lives only in the current page. Never merge it into a real planner.
+function personal521(data){
+  return {...JSON.parse(JSON.stringify(DEFAULT)),lang:state.lang,red:state.red,...data,
+    activePlace:data.places[0].id,activeRig:data.rigs[0].id}
+}
+function enter521(planner,temporary=false){
+  state=planner;fresh521=demo521=temporary;
+  state.logs||=[];state.selectedDate=localNight();currentNotesKey42=undefined;
+  weather=null;serial++;nights=[];evaluations=[];
+  $('setup521').close();$('setup521').replaceChildren();
+  document.body.classList.remove('waiting521');
+  $('targetSearch').value='';$('targetType').selectedIndex=0;$('bookmarksOnly').checked=false;
+  $('placeForm').reset();$('log').reset();$('planNotes').value='';
+  applyPrefs();renderStatic();records();refresh(true);
+  if(!temporary)savedRaw521=null
+}
+function try521(){
+  if(!demo521){
+    const place={id:101,name:'Demo · Greenwich',lat:51.4779,lon:-0.0015,zone:'Europe/London',
+      bortle:8,sqm:null,window:{enabled:false,left:0,right:360,bottom:20,top:90}};
+    const rig={id:102,name:'Demo · 500 mm refractor',focal:500,aperture:80,
+      sensorW:23.5,sensorH:15.6,pixel:3.9,filter:'broadband',mount:'medium',wind:20,minAlt:30};
+    enter521(personal521({places:[place],rigs:[rig]}),true);
+  }else $('setup521').close();
+  route51()
+}
+function notice521(){
+  const banner=$('notice521'),t=say;
+  banner.hidden=!demo521;
+  if(demo521){
+    banner.innerHTML='<div><b>'+t('Demo mode','מצב הדגמה')+'</b><span>'+t('Changes are temporary and never sync.','השינויים זמניים ואינם מסתנכרנים.')+'</span></div><button class="ghost">'+t('Set up my sky','הגדרת השמיים שלי')+'</button>';
+    banner.querySelector('button').onclick=()=>welcome521(1)
+  }
+  for(const id of ['places','settings']){
+    const box=$(id),old=box.querySelector('.older521');
+    const legacy=!fresh521&&(id==='places'?state.places.some(p=>p.id<=2):state.rigs.some(r=>r.id<=3));
+    if(!legacy){old?.remove();continue}
+    const p=old||document.createElement('p');
+    p.className='older521';p.dataset.verbatim='';
+    p.textContent=t('Earlier versions included example sites and equipment. Your saved settings were kept.','גרסאות קודמות כללו אתרי תצפית וציוד לדוגמה. ההגדרות השמורות שלכם נשמרו.');
+    if(!old)box.firstElementChild.after(p)
+  }
+}
+function restore521(){
+  const d=$('setup521'),t=say;
+  d.innerHTML='<div class="pad521"><h2 id="title521" tabindex="-1">'+t('Restore a backup','שחזור מגיבוי')+'</h2><p>'+t('Choose an AstroWindow JSON file from this device. You can review the contents before restoring.','בחרו קובץ גיבוי JSON של AstroWindow מהמכשיר. אפשר לבדוק את התכולה לפני השחזור.')+'</p>'+
+   '<input type="file" id="restoreFile5" accept=".json,application/json" aria-label="'+t('Choose backup','בחירת גיבוי')+'"><p role="status" id="restoreState5"></p><div class="row521"><button id="restoreBack521" class="ghost">'+t('Back','חזרה')+'</button><button id="restoreGo5" class="primary" hidden>'+t('Restore and reload','שחזור וטעינה מחדש')+'</button></div></div>';
+  if(!d.open)d.showModal();
+  $('title521').focus();d.oncancel=e=>{e.preventDefault();welcome521()};
+  $('restoreBack521').onclick=()=>welcome521();
+  const btn=$('restoreGo5'),msg=$('restoreState5');
+  $('restoreFile5').onchange=async e=>{
+    const input=e.target,file=input.files[0];btn.hidden=true;msg.textContent='';
+    if(!file)return;
+    try{
+      if(file.size>8000000)throw Error();
+      const data=unpack5(await file.text());
+      if(!input.isConnected||input.files[0]!==file)return;
+      msg.textContent=[t('Sites','אתרים')+' '+data.places.length,t('Rigs','מערכי צילום')+' '+data.rigs.length,t('Plans','תוכניות')+' '+Object.keys(data.plans).length,t('Sessions','רשומות ביומן')+' '+(data.logs||[]).length].join(' · ');
+      btn.hidden=false;
+      btn.onclick=()=>{
+        if(!confirm(t('Replace the local planner with this backup and disconnect this browser from sync?','להחליף את נתוני התכנון במכשיר בגיבוי ולנתק את הדפדפן מהסנכרון?')))return;
+        try{
+          if(!Sync52.canSave()||localStorage.getItem(STORE)!==savedRaw521)throw Error();
+          localStorage.setItem(STORE,JSON.stringify(data));Sync52.halt();location.reload()
+        }catch{msg.textContent=saveError521()}
+      }
+    }catch{msg.textContent=t('Invalid backup. Nothing was changed.','קובץ הגיבוי אינו תקין. לא בוצעו שינויים.')}
+  }
+}
+function saveError521(){
+  return say('Could not save. Check browser storage and reload if another tab changed the planner.','השמירה נכשלה. בדקו את אחסון הדפדפן וטענו מחדש אם התכנון השתנה בלשונית אחרת.')
+}
+function welcome521(step=0){
+  if(!fresh521)return;
+  const d=$('setup521'),t=say;
+  if(step===0){
+    const retry=blocked521?'<p class="error521">'+t('Saved data could not be read. Check browser storage before setting up. The original data has been left in place.','לא ניתן לקרוא את הנתונים. בדקו את אחסון הדפדפן לפני ההגדרה. הנתונים המקוריים לא שונו.')+'</p>':'';
+    d.innerHTML='<div class="sky521"><div class="brand521" dir="ltr">'+document.querySelector('.brand svg').outerHTML+'AstroWindow</div><button id="lang521" lang="'+t('he','en')+'">'+t('עברית','English')+'</button></div>'+
+     '<div class="pad521 home521"><h2 id="title521" tabindex="-1">'+t('Plan from your own sky','תכנון לפי השמיים שלכם')+'</h2><p>'+t('Add your location and equipment to see which targets clear your window and fit your camera.','הגדירו מיקום וציוד כדי לראות אילו מטרות נראות מהחלון שלכם ומתאימות לשדה הראייה של המצלמה.')+'</p>'+retry+
+     '<button class="primary wide" id="begin521">'+t('Set up my sky','הגדרת השמיים שלי')+icon5('arrow')+'</button>'+
+     '<button class="ghost wide" id="try521">'+t(demo521?'Back to demo':'Try demo',demo521?'חזרה להדגמה':'התנסות בהדגמה')+'<span>'+t('Greenwich · Temporary','גריניץ׳ · זמני')+'</span></button>'+
+     '<div class="pairRow521"><button id="join521">'+icon5('cloud52')+t('Connect a device','חיבור מכשיר')+'</button><button id="backup521">'+icon5('backup')+t('Restore a backup','שחזור מגיבוי')+'</button></div>'+
+     '<div class="foot521">'+icon5('shield51')+t('Local by default','שמירה מקומית כברירת מחדל')+'<i>·</i><a href="./privacy.html?lang='+state.lang+'">'+t('Privacy','פרטיות')+'</a><i>·</i><a href="./guide.html?lang='+state.lang+'#start">'+t('Guide','מדריך')+'</a></div></div>';
+    const img=document.querySelector('img.awBackdrop').cloneNode(false);
+    d.querySelector('.sky521').prepend(img);
+    $('begin521').onclick=()=>welcome521(1);
+    $('try521').onclick=try521;
+    $('lang521').onclick=()=>{
+      state.lang=t('he','en');applyPrefs();if(demo521)renderAll();welcome521()
+    };
+    $('join521').onclick=()=>Sync52.open();
+    $('backup521').onclick=restore521;
+    d.oncancel=e=>{e.preventDefault();try521()};
+    focus521();return
+  }
+  const field=(id,label,min,max,required=true,step='any')=>
+    '<label>'+label+'<input type="number" dir="ltr" id="'+id+'521" min="'+min+'" max="'+max+'" step="'+step+'" '+(required?'required':'')+'></label>';
+  const label=(id,name)=>'<label class="both521">'+name+'<input type="text" dir="auto" id="'+id+'521" maxlength="80" required pattern=".*\\S.*"></label>';
+  const back='<button type="button" class="ghost back521">'+t('Back','חזרה')+'</button>';
+  const presets=[
+    [t('Refractor · APS-C','טלסקופ שובר אור · APS-C'),500,80,23.5,15.6,3.9],
+    [t('Camera lens · Full frame','עדשת מצלמה · חיישן מלא'),135,48,36,24,6],
+    [t('Reflector · APS-C','טלסקופ מחזיר אור · APS-C'),750,150,23.5,15.6,3.9],
+    [t('Custom equipment','ציוד מותאם אישית'),'','','','','']
+  ];
+  d.innerHTML='<div class="pad521"><div class="rail521"><i></i><i></i></div><div class="tag521"></div><h2 tabindex="-1" id="title521"></h2>'+
+   '<form id="site521" autocomplete="off"><p>'+t('Enter coordinates in decimal degrees, or use GPS if you’re observing here.','הזינו קואורדינטות במעלות עשרוניות או השתמשו במיקום הנוכחי אם אתם באתר התצפית.')+'</p>'+
+   '<button type="button" id="geo521" class="ghost wide">'+icon5('map')+t('Use current location','שימוש במיקום הנוכחי')+'</button><div class="msg521" role="status" id="gps521"></div>'+
+   '<div class="grid521">'+label('siteName',t('Site name','שם אתר התצפית'))+field('lat',t('Latitude (°)','קו רוחב (°)'),-90,90)+field('lon',t('Longitude (°)','קו אורך (°)'),-180,180)+
+   '<div class="zoneRow521"><label>'+t('Time zone','אזור זמן')+'<select dir="ltr" id="zone521"></select></label>'+field('bortle',t('Bortle (optional)','בורטל (לא חובה)'),1,9,false,1)+'</div></div>'+
+   '<p class="sub521">'+t('Use negative values for south or west. Bortle ranges from 1 (dark) to 9 (city).','הזינו מספר שלילי לדרום או למערב. סולם בורטל נע בין 1 (חשוך) ל־9 (עיר).')+'</p>'+
+   '<div class="row521">'+back+'<button class="primary" id="next521">'+t('Continue to equipment','המשך להגדרת הציוד')+icon5('arrow')+'</button></div></form>'+
+   '<form id="gear521" hidden autocomplete="off"><p>'+t('Pick a starting point and adjust it to match your optics and camera. You can edit it later in Rig.','בחרו דוגמה והתאימו אותה לאופטיקה ולמצלמה שלכם. ניתן לערוך בהמשך בלשונית הציוד.')+'</p>'+
+   '<div class="grid521"><label class="both521">'+t('Equipment preset','תבנית ציוד')+'<select id="preset521"></select></label>'+label('rigName',t('Profile name','שם המערך'))+
+   field('focal',t('Focal length (mm)','אורך מוקד (מ״מ)'),20,100000)+field('aperture',t('Aperture (mm)','קוטר מפתח (מ״מ)'),10,100000)+field('sensorW',t('Sensor width (mm)','רוחב חיישן (מ״מ)'),0.01,1000)+field('sensorH',t('Sensor height (mm)','גובה חיישן (מ״מ)'),0.01,1000)+field('pixel',t('Pixel size (µm)','גודל פיקסל (µm)'),0.01,1000)+
+   '<label>'+t('Primary filter','מסנן ראשי')+'<select id="filter521"><option value="broadband">'+t('Broadband','פס רחב')+'</option><option value="haoiii">Hα + OIII</option><option value="siioiii">SII + OIII</option><option value="mono">'+t('Mono narrowband','מונו צר פס')+'</option></select></label></div>'+
+   '<div class="fov521">'+t('Field of view','שדה ראייה')+'<b dir="ltr" id="fov521"></b></div>'+
+   '<div id="warn521" class="msg521" role="alert"></div><div class="row521">'+back+'<button class="primary" id="finish521">'+t('Save and start','שמירה והתחלה')+icon5('arrow')+'</button></div></form></div>';
+  const site=$('site521'),gear=$('gear521'),preset=$('preset521'),zoneField=$('zone521');
+  $('siteName521').value=t('My observing site','אתר התצפית שלי');
+  const zone=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC';
+  const zones=new Set([zone,'UTC',...(Intl.supportedValuesOf?.('timeZone')||[])]);
+  for(const z of zones){
+    const city=z.split('/').at(-1).replaceAll('_',' ');
+    const label=city==='Jerusalem'?t('Jerusalem','ירושלים'):city;
+    const opt=new Option(label,z);opt.title=z;zoneField.add(opt)
+  }
+  zoneField.onchange=()=>zoneField.title=zoneField.value;zoneField.onchange();
+  const optics=['focal','aperture','sensorW','sensorH','pixel'];
+  const get=k=>$(k+'521').value.trim(),n=k=>Number(get(k));
+  const preview=()=>{
+    const f=v=>(360/Math.PI*Math.atan(n(v)/(2*n('focal')))).toFixed(2)+'°';
+    $('fov521').textContent=['focal','sensorW','sensorH'].every(k=>n(k)>0)?f('sensorW')+' × '+f('sensorH'):'—'
+  };
+  presets.forEach(([name,f],i)=>preset.add(new Option(name+(f?' · '+f+t(' mm',' מ״מ'):''),String(i))));
+  preset.onchange=()=>{
+    const [name,...values]=presets[preset.selectedIndex];
+    $('rigName521').value=values[0]?name:t('My equipment','מערך הצילום שלי');
+    optics.forEach((k,i)=>$(k+'521').value=values[i]);preview()
+  };
+  preset.onchange();gear.oninput=preview;
+  const show=second=>{
+    site.hidden=second;gear.hidden=!second;
+    d.querySelector('.rail521').classList.toggle('second521',second);
+    d.querySelector('.tag521').textContent=second?t('2 of 2 · Equipment','שלב 2 מתוך 2 · ציוד'):t('1 of 2 · Location','שלב 1 מתוך 2 · מיקום');
+    $('title521').textContent=second?t('What do you shoot with?','באיזה ציוד אתם מצלמים?'):t('Where do you observe?','מאיפה אתם צופים?');
+    focus521()
+  };
+  function goBack(){if(gear.hidden)welcome521();else show(false)}
+  for(const b of d.querySelectorAll('.back521'))b.onclick=goBack;
+  d.oncancel=e=>{e.preventDefault();goBack()};
+  let seq=0;
+  const gps=$('geo521'),msg=$('gps521');
+  site.oninput=()=>{seq++;gps.disabled=false;msg.textContent=''};
+  gps.onclick=()=>{
+    const ticket=++seq;gps.disabled=true;
+    msg.textContent=t('Finding your location…','מאתרים את המיקום…');
+    const done=pos=>{
+      if(!site.isConnected||seq!==ticket||site.hidden)return;
+      gps.disabled=false;
+      if(!pos){msg.textContent=t('Location unavailable. Enter coordinates below.','המיקום אינו זמין. הזינו קואורדינטות למטה.');return}
+      $('lat521').value=pos.coords.latitude.toFixed(6);$('lon521').value=pos.coords.longitude.toFixed(6);
+      msg.textContent=t('Location filled. Check the coordinates before continuing.','המיקום התקבל. בדקו את הקואורדינטות לפני ההמשך.')
+    };
+    try{if(navigator.geolocation)navigator.geolocation.getCurrentPosition(done,()=>done(null),{timeout:11000,enableHighAccuracy:true});else done(null)}catch{done(null)}
+  };
+  site.onsubmit=e=>{e.preventDefault();seq++;gps.disabled=false;msg.textContent='';show(true)};
+  gear.onsubmit=e=>{
+    e.preventDefault();
+    if(!site.checkValidity()){show(false);site.reportValidity();return}
+    const id=Date.now(),siteData={id,name:get('siteName'),lat:n('lat'),lon:n('lon'),zone:get('zone'),
+      bortle:n('bortle')||null,sqm:null,window:{enabled:false,left:0,right:360,bottom:20,top:90}};
+    const rigData={id:id+1,name:get('rigName'),...Object.fromEntries(optics.map(k=>[k,n(k)])),filter:get('filter'),mount:+preset.value===1?'tracker':'medium',wind:20,minAlt:30};
+    const planner=personal521({places:[siteData],rigs:[rigData]});
+    try{
+      if(blocked521||!Sync52.canSave()||localStorage.getItem(STORE)!==savedRaw521||localStorage.getItem('astrowindow.sync.v1'))throw Error();
+      localStorage.setItem(STORE,JSON.stringify(planner))
+    }catch{$('warn521').textContent=saveError521();return}
+    enter521(planner);route51()
+  };
+  show(false)
+}
+function focus521(){
+  const d=$('setup521');
+  if(!d.open)d.showModal();
+  d.scrollTop=0;$('title521').focus({preventScroll:true})
+}
 
 </script>
 <template id="licenses">leaflet-license.txt

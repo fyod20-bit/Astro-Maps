@@ -1,10 +1,21 @@
-# AstroWindow 5.2.0
+# AstroWindow 5.2.1
 
 [Open AstroWindow](https://astrowindow.app/) · [Pair devices](https://astrowindow.app/#sync) · [User guide](https://astrowindow.app/guide.html) · [Privacy and cookies](https://astrowindow.app/privacy.html) · [Terms](https://astrowindow.app/terms.html) · [Accessibility](https://astrowindow.app/terms.html#accessibility)
 
 AstroWindow helps you decide **what to photograph, when to start and how much exposure time you can expect**. Trace the sky you can see from a balcony, garden or field. The planner checks when each target clears the surrounding buildings and trees, how it fits your camera and which parts of the night meet your weather limits.
 
 The app runs in a browser on a phone or computer. It supports English and right-to-left Hebrew, a red-light display and offline planning. There are no accounts, ads or analytics. Online services are off by default. To see live forecasts, maps or interactive sky imagery, enable the services you want in [Privacy settings](https://astrowindow.app/#privacy). [Device sync](https://astrowindow.app/#sync) has its own opt-in. You can map a balcony on your phone and use the saved opening to plan on a computer.
+
+## First visit
+
+Choose English or Hebrew on the welcome screen. The [English guide](https://astrowindow.app/guide.html?lang=en#start) and [מדריך בעברית](https://astrowindow.app/guide.html?lang=he#start) cover the same steps.
+
+- **Set up my sky** · **הגדרת השמיים שלי**. Name your site and type its coordinates. If you’re at the telescope, you can tap the location button to fill them in. The Bortle class is optional. Choose an equipment preset, edit the telescope and camera specifications and select your filter.
+- **Connect a device** · **חיבור מכשיר**. Already mapped your sky on your phone? Use your own private pairing link on the new browser. It can load the synced records without adding example sites or rigs.
+- **Try demo** · **התנסות בהדגמה**. Explore the planner with a clearly labelled, temporary example in Greenwich and generic equipment. Demo records stay out of sync. Choose **Set up my sky** before mapping your own view.
+- **Restore a backup**. If you saved a JSON file, review it before restoring. A restore replaces local records and disconnects this browser from sync. Keep the pairing link separately.
+
+**Already using AstroWindow?** Version 5.2.1 keeps saved work, including any starter settings from earlier versions. Those versions gave everyone the same initial sites and equipment. A matching preset alone does not indicate that two devices are connected. Check [Sites](https://astrowindow.app/#places) and [Rig](https://astrowindow.app/#settings) to update your settings. On a shared computer, use separate browser profiles to keep local records private.
 
 ## Plan your first night
 
@@ -21,9 +32,9 @@ For additional tools, open **My observatory → All tools** on Overview. Use **H
 
 Start on either device. You can pair two browsers that already contain plans. The app also includes a [pairing guide](https://astrowindow.app/guide.html#sync).
 
-1. Save the plans you want to share. On each device, use **Offline & backup** to download a separate JSON backup.
+1. Save the plans you want to share. On each device with saved work, use **Offline & backup** to download a separate JSON backup.
 2. Open **Device sync** in the top toolbar, **My observatory** or **Offline & backup**. Choose **Start sync**. Review the prompt and confirm to create the encrypted online copy.
-3. Choose **Pair a device**. Scan the QR code with the other phone’s usual camera or privately transfer the pairing link. Open it on the second device and choose **Connect**.
+3. Choose **Pair a device**. Scan the QR code with the other phone’s usual camera or privately transfer the pairing link. Open it on the second device or use **Connect a device** on the welcome screen to paste it. Choose **Connect**.
 4. The first connection combines both sets of records. If both devices made incompatible edits, choose which side to keep for the conflicts. Independent edits survive either choice. For example, a site rename on the computer and an outline drawn on the phone can both be kept.
 5. Choose the same site in **Sites** on each device to see the same opening. To find a saved plan, also select the matching rig and evening.
 
@@ -127,6 +138,7 @@ Open the **music note** in the header and press **Play** for *Night Drift*, an o
 
 | Symptom | First checks |
 | --- | --- |
+| An unfamiliar site or rig appears | Check for the demo label, older starter presets and a shared browser profile. Check the connection status in **Device sync**. If you see unexpected personal records, avoid editing them or sharing screenshots and pairing links. |
 | No targets qualify | Confirm the site, date and astronomical darkness. Temporarily disable the opening to isolate a boundary problem. Check minimum altitude, whole-frame clearance and weather limits. |
 | Times look shifted | Verify the site’s time zone and evening date. A site outside Israel without a resolved time zone can fall back to UTC. |
 | The camera or compass is unavailable | Use HTTPS, check browser permissions and try manual points. Recheck compass readings away from metal. |
@@ -170,7 +182,7 @@ The production client calls [the sync endpoint](https://astrowindow-sync.careful
 - **Local state.** The main planner uses `astrowindow.v2`. After pairing, `astrowindow.sync.v1` in localStorage holds a random 256-bit key and the last shared snapshot used as the merge base. Treat browser storage as private.
 - **Pairing and transport.** The reusable link carries the key in the `#pair=` URL fragment. The QR code represents that link. The client uses Web Crypto to encrypt planner data with AES-GCM before upload and HKDF to derive a separate access token. The service stores a hash of the token, the latest ciphertext, a random revision and the last write time.
 - **Scope and validation.** The shared snapshot contains `places`, `rigs`, `bookmarks`, `logs`, `plans`, `compositions`, `atlas5` and `limits`. The client caps planner JSON at **620,000 UTF-8 bytes** before encryption. Keep the backup validator and sync field checks aligned when adding fields.
-- **Merging.** First pairing uses app defaults to distinguish untouched settings from user changes. Later merges compare each device’s records with the last successful sync. Sky windows and camera layouts are treated as complete measurements. Identical log rows match by content. The service checks the expected revision on writes and deletes, so a stale client must reconcile a newer revision before replacing it.
+- **Merging.** A fresh browser downloads the paired records without sending any demo data. When both browsers have saved work, first pairing combines their records. A changed name on a legacy profile may require a choice even when the other side only changed the outline. Later merges compare each device’s records with the last successful sync. Sky windows and camera layouts are treated as complete measurements. Identical log rows match by content. The service checks the expected revision on writes and deletes, so a stale client must reconcile a newer revision before replacing it.
 
 ### Deploy with GitHub Pages
 
@@ -180,6 +192,9 @@ The production client calls [the sync endpoint](https://astrowindow-sync.careful
 
 ### Smoke tests before release
 
+- [ ] Confirm a new browser starts with a language and setup choice, no old presets and no location prompt. Complete setup with manual coordinates and verify the saved site and rig on reload.
+- [ ] Explore the Greenwich demo, exit to personal setup and check that no demo data enters the personal planner or sync. Pair a fresh browser and check that only the test records appear.
+- [ ] Update a previous installation with a custom site, an old preset and a mapped opening. Check all three and the active pairing after reloading.
 - [ ] Open Overview on a narrow phone and desktop. Switch English and Hebrew, then open the guide and privacy pages.
 - [ ] With online services disabled, confirm local planning works and check the network panel for third-party requests. Confirm no music downloads before Play and no QR script download until pairing.
 - [ ] Save a test opening, compare centre and full-frame visibility, then compare the same target on Overview and **View all**.
